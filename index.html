@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Stosy VR v0.8</title>
+<title>Stosy VR v0.9</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; height:100%; overflow:hidden; background:#101613; }
@@ -84,7 +84,7 @@
 
 <div class="hud" id="topbar">
   <div id="status"><span id="statusText">Stosy VR</span><div id="counts"></div></div>
-  <div id="versionBadge" aria-label="Wersja gry">v0.8</div>
+  <div id="versionBadge" aria-label="Wersja gry">v0.9</div>
   <div class="controls">
     <button id="vrBtn" class="primary" type="button">Wejdź w VR</button>
   </div>
@@ -93,16 +93,16 @@
 <div class="hud" id="bottombar">
   <div class="controls" id="menuBar" aria-label="Menu gry">
     <button type="button" data-menu-action="new">Nowa gra</button>
-    <button type="button" data-menu-action="draw">Dobierz 5</button>
     <button type="button" data-menu-action="difficulty">Poziom: Neutralny</button>
     <button type="button" data-menu-action="rules">Zasady</button>
     <button type="button" data-menu-action="updates">Aktualizacje</button>
     <button type="button" data-menu-action="instructions">Instrukcja</button>
     <button type="button" data-menu-action="options">Opcje</button>
     <button type="button" data-menu-action="environment">Otoczenie: dzień</button>
+    <button type="button" data-menu-action="spotify">Spotify</button>
     <button type="button" data-menu-action="exit">Wyjdź z gry</button>
   </div>
-  <div id="hint">Menu wisi na ścianie po twojej prawej stronie, a obok przycisków jest panel, na którym wyświetlają się Zasady, Aktualizacje, Instrukcja i Opcje (bez gogli działają przyciski powyżej). Panel między oknem a obrazem pokazuje tylko wersję i statystyki gry. W VR lewy grip trzyma wachlarz w lewej ręce, a puszczenie odkłada go na stół koszulkami do góry; prawy wskaźnik zostaje wtedy subtelny. Prawym gripem chwytasz kartę do ręki i kładziesz ją z bliska, a prawym triggerem grasz na odległość. Lewa gałka porusza tobą, prawa obraca (skokowo albo płynnie — w Opcjach) i zmienia wysokość, Y wraca do stołu. Wersja v0.8.</div>
+  <div id="hint">Menu wisi na ścianie po twojej prawej stronie, a obok przycisków jest panel, na którym wyświetlają się Zasady, Aktualizacje, Instrukcja i Opcje (bez gogli działają przyciski powyżej). Panel między oknem a obrazem pokazuje tylko wersję i statystyki gry. W VR lewy grip trzyma wachlarz w lewej ręce, a puszczenie odkłada go na stół koszulkami do góry; prawy wskaźnik zostaje wtedy subtelny. Prawym gripem chwytasz kartę do ręki i kładziesz ją z bliska, a prawym triggerem grasz na odległość (karta sięga maksymalnie do środka stołu). Panel menu przewijasz, przytrzymując go triggerem i przeciągając, a gramofon w kąciku włącza się przyciskiem on/off na froncie; przycisk Spotify powyżej otwiera playlistę w nowej karcie. Lewa gałka porusza tobą, prawa obraca (skokowo albo płynnie — w Opcjach) i zmienia wysokość, Y wraca do stołu. Wersja v0.9.</div>
 </div>
 
 <div id="rules" role="dialog" aria-modal="true" aria-label="Zasady gry Stosy">
@@ -117,7 +117,7 @@
       <li>Wszystkie kolumny muszą być pełne na koniec tury. Uzupełnienie pustej kolumny nie kończy tury — trzeba jeszcze położyć jedną kartę.</li>
       <li>Ręka uzupełnia się do pięciu kart dopiero na początku następnej tury. Wyjątek: zagranie wszystkich kart z ręki na środek pozwala dobrać kolejne pięć i grać dalej.</li>
     </ul>
-    <p><b>W goglach:</b> przytrzymaj <b>lewy grip</b>, żeby trzymać wachlarz kart w lewej ręce — puszczenie gripa odkłada wachlarz na stół koszulkami do góry. Kartę zagrywasz na dwa sposoby: <b>prawym gripem</b> chwytasz ją do ręki (obraca się z kontrolerem, rośnie przy zbliżaniu do stołu) i kładziesz z bliska, gdy cel zaświeci na zielono; <b>prawym triggerem</b> grasz na odległość — karta unosi się przed tobą i kładziesz ją na cel bez zbliżania ręki. Gdy w lewej ręce zostanie <b>jedna karta</b>, możesz położyć ją samą lewą ręką. <b>Menu</b> wisi na ścianie po twojej prawej stronie, a Zasady, Aktualizacje, Instrukcja i Opcje wyświetlają się na panelu obok przycisków; panel między oknem a obrazem pokazuje wersję i statystyki. W Opcjach ustawisz dobieranie automatyczne albo manualne i obrót skokowy albo płynny. Lewa gałka porusza tobą, prawa obraca i zmienia wysokość. Przyciski: <b>Y</b> — powrót do stołu, <b>X</b> — zasady, <b>A</b> — potwierdź albo dobierz, <b>B</b> — nowa gra (dwa naciśnięcia). <b>Bez gogli:</b> klikaj albo dotykaj kart, celów i przycisków menu, kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</p>
+    <p><b>W goglach:</b> przytrzymaj <b>lewy grip</b>, żeby trzymać wachlarz kart w lewej ręce — puszczenie gripa odkłada wachlarz na stół koszulkami do góry. Kartę zagrywasz na dwa sposoby: <b>prawym gripem</b> chwytasz ją do ręki (obraca się z kontrolerem, rośnie przy zbliżaniu do stołu) i kładziesz z bliska, gdy cel zaświeci na zielono; <b>prawym triggerem</b> grasz na odległość — karta unosi się przed tobą, sięgając maksymalnie do środka stołu, i kładziesz ją na cel bez zbliżania ręki. Gdy w lewej ręce zostanie <b>jedna karta</b>, możesz położyć ją samą lewą ręką. <b>Menu</b> wisi na ścianie po twojej prawej stronie, a Zasady, Aktualizacje, Instrukcja i Opcje wyświetlają się na panelu obok przycisków; panel między oknem a obrazem pokazuje wersję i statystyki. W Opcjach ustawisz dobieranie automatyczne albo manualne i obrót skokowy albo płynny. Lewa gałka porusza tobą, prawa obraca i zmienia wysokość. Przyciski: <b>Y</b> — powrót do stołu, <b>X</b> — zasady, <b>A</b> — potwierdź albo dobierz, <b>B</b> — nowa gra (dwa naciśnięcia). <b>Bez gogli:</b> klikaj albo dotykaj kart, celów i przycisków menu, kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</p>
     <button id="rulesClose" class="primary" type="button">Gram dalej</button>
   </div>
 </div>
@@ -162,10 +162,11 @@
     <ul>
       <li><b>Lewy grip</b> (przycisk pod środkowym palcem): przytrzymaj, żeby trzymać wachlarz kart w lewej ręce; puszczenie odkłada wachlarz na stół koszulkami do góry. Ostatnią kartę możesz położyć samą lewą ręką — zbliż ją nisko do celu i puść grip.</li>
       <li><b>Prawy grip</b>: chwyta wskazaną kartę do ręki — karta obraca się razem z kontrolerem i rośnie w miarę zbliżania do stołu. Kładziesz ją z bliska: zbliż rękę nisko nad cel, aż pierścień zaświeci na zielono, i puść grip.</li>
-      <li><b>Prawy trigger</b>: tryb na odległość — karta oddala się przed ciebie i możesz kłaść ją na kolumny i środek stołu bez zbliżania ręki. Puść trigger nad celem.</li>
+      <li><b>Prawy trigger</b>: tryb na odległość — karta oddala się przed ciebie, ale sięga maksymalnie do środka stołu, więc nie musisz cofać ręki. Możesz kłaść ją na kolumny i środek stołu bez zbliżania ręki; puść trigger nad celem. Przy zbliżaniu karty do wachlarza karta płynnie maleje do rozmiaru wachlarzowego.</li>
       <li>Po chwyceniu wachlarza lewy wskaźnik znika, a prawy zostaje bardzo subtelny, żeby precyzyjnie celować w karty. Najechanie na zakryte karty długiej kolumny rozsuwa ją w twoją stronę.</li>
       <li><b>Menu</b> wisi na ścianie po twojej prawej stronie; treści z menu (Zasady, Aktualizacje, Instrukcja, Opcje) wyświetlają się na panelu obok przycisków. Panel między oknem a obrazem pokazuje wersję i statystyki.</li>
-      <li><b>Opcje</b>: dobieranie automatyczne albo manualne (sam klikasz stosik do dobrania przed swoją turą) oraz obrót prawą gałką skokowy co 30° albo płynny.</li>
+      <li><b>Opcje</b>: dobieranie automatyczne albo manualne (sam dobierasz przed swoją turą, po jednej karcie na kliknięcie stosiku albo wzięcie jej gripem) oraz obrót prawą gałką skokowy co 30° albo płynny.</li>
+      <li><b>Panel menu</b> na prawej ścianie przewijasz, przytrzymując go triggerem i przeciągając; krótkie kliknięcie panelu zamyka treść. <b>Gramofon</b> w kąciku ma przycisk on/off — włącza wbudowaną muzykę i kręcącą się płytę; w trybie płaskim przycisk <b>Spotify</b> w menu otwiera twoją playlistę w nowej karcie.</li>
       <li>Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca, a w przód/tył zmienia wysokość. Przyciski: <b>Y</b> — powrót do stołu, <b>X</b> — zasady, <b>A</b> — potwierdź albo dobierz, <b>B</b> — nowa gra (dwa naciśnięcia).</li>
       <li><b>Bez gogli:</b> klikaj albo dotykaj kart, celów i przycisków menu; kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</li>
     </ul>
@@ -212,7 +213,7 @@ var difficulty = 'normal';
    turnMode 'snap' = obrót prawą gałką co 30°, 'smooth' = płynny. */
 var options = { drawMode:'auto', turnMode:'snap' };
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
-var VERSION = 'v0.8';
+var VERSION = 'v0.9';
 /* Historia wersji — dopisywać przy każdej kolejnej wersji (przycisk
    „Aktualizacje” w menu na ścianie pokazuje ją w VR i w trybie płaskim). */
 var VERSION_HISTORY = [
@@ -223,7 +224,8 @@ var VERSION_HISTORY = [
   { v:'v0.5', text:'Wachlarz jedna na drugiej i bardziej skondensowany, prawy grip chwyta kartę do ręki, cichy szelest kart zamiast kliknięć, numer wersji na ekranie.' },
   { v:'v0.6', text:'Odłożony wachlarz leży na stole jako wachlarz; kładzenie karty tylko z bliskiej odległości; ostatnia karta z lewej ręki prosto na stół; przeciwnik jako żywa postać osoby (Marta); menu przycisków płasko na stole; kulka na końcówce wskaźnika; opcje „Wyjdź z gry” i „Zmień otoczenie” (dzień); przycisk „Aktualizacje” z historią wersji.' },
   { v:'v0.7', text:'Wskaźniki kontrolerów znikają po chwyceniu kart i nie prześwietlają przez karty; podniesiona karta prawie przyklejona do dłoni, a układ kart na stole ściśnięty; menu przeniesione na ścianę po prawej obok regału, panel informacyjny na ścianę między oknem a obrazem; za oknem prawdziwe zdjęcie górskiego jeziora, na ścianie obraz „Między seriami 1”; Marta uproszczona, trzyma wachlarz w jednej ręce i drugą wykłada karty na stół; karty trzymane w ręku około połowy mniejsze, po odłożeniu wracają do rozmiaru stołowego; odłożony wachlarz leży pod stosem do zejścia; najechanie na zakryte karty długiej kolumny rozsuwa ją do odczytania.' },
-  { v:'v0.8', text:'Palma zamiast kwiatu w doniczce; animowane kawki na stole — Marty w prawym górnym rogu, gracza w lewym dolnym; menu przeniesione na ścianę po prawej stronie gracza z panelem treści obok przycisków; panel między oknem a obrazem pokazuje tylko wersję i statystyki (czas gry, talia, karty Marty i gracza), a Instrukcja ma własny przycisk; wachlarz Marty elegancki jak gracza; prawy wskaźnik subtelny przy trzymanym wachlarzu; karta w prawej ręce rośnie przy zbliżaniu do stołu i maleje przy oddalaniu; zdjęcia użytkownika jako obrazy na wolnych ścianach, gramofon z winylami i kwiatki; Opcje: dobieranie automatyczne albo manualne i obrót skokowy albo płynny; kolumny rozsuwają się w stronę gracza; prawy grip kładzie kartę z bliska, prawy trigger na odległość.' }
+  { v:'v0.8', text:'Palma zamiast kwiatu w doniczce; animowane kawki na stole — Marty w prawym górnym rogu, gracza w lewym dolnym; menu przeniesione na ścianę po prawej stronie gracza z panelem treści obok przycisków; panel między oknem a obrazem pokazuje tylko wersję i statystyki (czas gry, talia, karty Marty i gracza), a Instrukcja ma własny przycisk; wachlarz Marty elegancki jak gracza; prawy wskaźnik subtelny przy trzymanym wachlarzu; karta w prawej ręce rośnie przy zbliżaniu do stołu i maleje przy oddalaniu; zdjęcia użytkownika jako obrazy na wolnych ścianach, gramofon z winylami i kwiatki; Opcje: dobieranie automatyczne albo manualne i obrót skokowy albo płynny; kolumny rozsuwają się w stronę gracza; prawy grip kładzie kartę z bliska, prawy trigger na odległość.' },
+  { v:'v0.9', text:'Karta w trybie triggera sięga maksymalnie do środka stołu — nie trzeba cofać ręki, niezależnie od odległości od stołu; karta płynnie maleje też przy zbliżaniu do wachlarza; dobieranie manualne po jednej karcie na kliknięcie stosiku (albo wzięcie gripem); panel statystyk bez liczników kart w ręce, za to z komunikatem o turze i numerem tury; panel menu przewijany przeciąganiem triggerem i naprawiony ucięty napis na pustym panelu; zdjęcie znad półeczki gramofonu przeniesione na ścianę z menu; na półce muchołówka, paprotka i sukulent; Marta podczas tury gracza odkłada wachlarz na stół i popija kawę, a jej wachlarz w ręku układa się dokładnie jak gracza; gramofon ma przycisk on/off i gra wbudowaną muzykę, a w trybie płaskim przycisk Spotify otwiera playlistę.' }
 ];
 var animating = 0;
 
@@ -283,9 +285,11 @@ function newGame(){
     usedColumn: false,
     needsDraw: false,  // dobieranie manualne: gracz musi dobrać przed turą
     winner: -1,
-    moves: 0
+    moves: 0,
+    turnNumber: 1  // bieżąca tura gry (rośnie po turze Marty)
   };
   gameStartedAt = Date.now();
+  scheduleMartaSip();
   setStatus('Twoja tura. Zejdź ze swojego stosu (po lewej) — buduj środek od asa do króla.' +
     (renderer && renderer.xr && renderer.xr.isPresenting ? ' Przytrzymaj lewy grip, żeby podnieść karty.' : ''));
   refreshAll(true);
@@ -555,12 +559,14 @@ async function aiTurn(){
   state.turn = 0;
   state.phase = 'play';
   state.usedColumn = false;
+  state.turnNumber++;
+  scheduleMartaSip();  // Marta odkłada wachlarz i sięga po kawę
   if (options.drawMode === 'manual' && state.players[0].hand.length < 5 &&
       (state.draw.length || state.recycle.length)){
     /* Dobieranie manualne: gracz sam dobiera do pięciu, klikając stosik
-       do dobrania na środku stołu (albo przycisk „Dobierz 5” / A). */
+       do dobrania na środku stołu (albo przyciskiem A). */
     state.needsDraw = true;
-    setStatus('Twoja tura — najpierw dobierz karty do pięciu: kliknij stosik do dobrania na środku stołu.');
+    setStatus('Twoja tura — najpierw dobierz karty do pięciu, po jednej: klikaj stosik do dobrania na środku stołu albo bierz karty prawym gripem.');
   } else {
     state.needsDraw = false;
     refillHand(state.players[0]);
@@ -596,6 +602,89 @@ function beginMartaMove(card, fromPos, toPos){
     dur:640
   };
   return true;
+}
+
+/* Podczas tury gracza Marta odkłada wachlarz na stół (layoutCards) i sięga
+   po swoją filiżankę kawy: bierze łyka i odstawia ją z powrotem. Łyk
+   powtarza się, jeśli tura gracza trwa długo. Zwraca pozę lewej ręki
+   {sx, sz, ex, headTilt} albo null, gdy Marta trzyma wachlarz. */
+function scheduleMartaSip(){
+  martaSip = { start:performance.now() + 1700 };  // najpierw odkłada wachlarz
+}
+function smooth01(v){ v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
+function lerpNum(a, b, f){ return a + (b - a) * f; }
+function updateMartaSip(nowMs){
+  var rest = { x:0.72, y:TABLE_Y + 0.006, z:-1.02 };
+  if (!state || state.phase !== 'play'){
+    martaSip = null;
+    if (martaCoffee){
+      martaCoffee.position.set(rest.x, rest.y, rest.z);
+      martaCoffee.rotation.set(0, 0, 0);
+    }
+    martaCupOffset.x = martaCupOffset.y = martaCupOffset.z = 0;
+    return null;
+  }
+  var poseRest = { sx:-0.78, sz:0.34, ex:-0.6, headTilt:0 };
+  if (!martaSip) return poseRest;
+  var el = (nowMs - martaSip.start) / 1000;
+  if (el < 0) return poseRest;
+  var DUR = 4.4;
+  if (el >= DUR){
+    martaSip = { start:nowMs + 21000 };  // kolejny łyk przy długiej turze
+    if (martaCoffee){
+      martaCoffee.position.set(rest.x, rest.y, rest.z);
+      martaCoffee.rotation.set(0, 0, 0);
+    }
+    martaCupOffset.x = martaCupOffset.y = martaCupOffset.z = 0;
+    return poseRest;
+  }
+  var poseReach = { sx:-0.98, sz:0.66, ex:-0.38, headTilt:0.06 };
+  var poseMouth = { sx:-0.58, sz:0.3, ex:-2.3, headTilt:-0.14 };
+  var mouth = { x:0.06, y:1.07, z:-1.33 };
+  var pose, cupF = 0;  // cupF: 0 = na stole, 1 = przy ustach
+  if (el < 0.9){            // sięga po filiżankę
+    var f1 = smooth01(el / 0.9);
+    pose = { sx:lerpNum(poseRest.sx, poseReach.sx, f1),
+             sz:lerpNum(poseRest.sz, poseReach.sz, f1),
+             ex:lerpNum(poseRest.ex, poseReach.ex, f1),
+             headTilt:lerpNum(0, poseReach.headTilt, f1) };
+  } else if (el < 1.8){     // podnosi do ust
+    var f2 = smooth01((el - 0.9) / 0.9);
+    cupF = f2;
+    pose = { sx:lerpNum(poseReach.sx, poseMouth.sx, f2),
+             sz:lerpNum(poseReach.sz, poseMouth.sz, f2),
+             ex:lerpNum(poseReach.ex, poseMouth.ex, f2),
+             headTilt:lerpNum(poseReach.headTilt, poseMouth.headTilt, f2) };
+  } else if (el < 2.7){     // łyk
+    cupF = 1;
+    pose = { sx:poseMouth.sx, sz:poseMouth.sz, ex:poseMouth.ex,
+             headTilt:poseMouth.headTilt - Math.sin((el - 1.8) / 0.9 * Math.PI) * 0.05 };
+  } else if (el < 3.6){     // odstawia filiżankę
+    var f3 = smooth01((el - 2.7) / 0.9);
+    cupF = 1 - f3;
+    pose = { sx:lerpNum(poseMouth.sx, poseReach.sx, f3),
+             sz:lerpNum(poseMouth.sz, poseReach.sz, f3),
+             ex:lerpNum(poseMouth.ex, poseReach.ex, f3),
+             headTilt:lerpNum(poseMouth.headTilt, poseReach.headTilt, f3) };
+  } else {                  // ręka wraca do odłożonego wachlarza
+    var f4 = smooth01((el - 3.6) / 0.8);
+    pose = { sx:lerpNum(poseReach.sx, poseRest.sx, f4),
+             sz:lerpNum(poseReach.sz, poseRest.sz, f4),
+             ex:lerpNum(poseReach.ex, poseRest.ex, f4),
+             headTilt:lerpNum(poseReach.headTilt, 0, f4) };
+  }
+  if (martaCoffee){
+    var arc = Math.sin(cupF * Math.PI) * 0.07;
+    martaCoffee.position.set(
+      lerpNum(rest.x, mouth.x, cupF),
+      lerpNum(rest.y, mouth.y, cupF) + arc,
+      lerpNum(rest.z, mouth.z, cupF));
+    martaCoffee.rotation.x = -0.55 * cupF;  // przechyla filiżankę przy ustach
+    martaCupOffset.x = martaCoffee.position.x - rest.x;
+    martaCupOffset.y = martaCoffee.position.y - rest.y;
+    martaCupOffset.z = martaCoffee.position.z - rest.z;
+  }
+  return pose;
 }
 
 /* ============================== DŹWIĘK ============================== */
@@ -648,6 +737,129 @@ function playTone(freq, delay, dur, vol){
 function playClick(){ playSwish(0.65); }  // dawniej kliknięcie, teraz cichy szelest
 function playWin(){ [523,659,784,1046].forEach(function(f,i){ playTone(f, i*0.14, 0.5, 0.09); }); }
 function playLose(){ [392,330,262].forEach(function(f,i){ playTone(f, i*0.18, 0.55, 0.08); }); }
+
+/* Muzyka z gramofonu: wbudowany, generowany na żywo podkład instrumentalny
+   (WebAudio) — spokojna progresja Em–C–G–D w klimacie klasycznego rocka /
+   ambientu: miękki pad, bas, delikatne arpeggio i szum winylu. Prawdziwe
+   okienko Spotify nie może działać wewnątrz sesji VR, więc w goglach gra
+   ten podkład, a w trybie płaskim przycisk Spotify otwiera playlistę. */
+var music = { on:false, timer:null, master:null, bar:0, nextBarAt:0, sources:[] };
+var MUSIC_CHORDS = [
+  { bass:82.41,  tones:[164.81, 196.00, 246.94, 329.63] },  // Em
+  { bass:65.41,  tones:[130.81, 164.81, 196.00, 261.63] },  // C
+  { bass:98.00,  tones:[146.83, 196.00, 246.94, 293.66] },  // G
+  { bass:73.42,  tones:[146.83, 185.00, 220.00, 293.66] }   // D
+];
+var MUSIC_BAR = 3.4;  // sekund na akord — wolno i klimatycznie
+function musicNote(freq, at, dur, type, vol, attack){
+  var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.exponentialRampToValueAtTime(vol, at + (attack || 0.03));
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  osc.connect(gain); gain.connect(music.master);
+  osc.start(at); osc.stop(at + dur + 0.1);
+  music.sources.push(osc);
+}
+function scheduleMusicBar(at){
+  var chord = MUSIC_CHORDS[music.bar % MUSIC_CHORDS.length];
+  music.bar++;
+  /* pad: akord na trójkątnych oscylatorach przez miękki filtr */
+  chord.tones.forEach(function(f){
+    musicNote(f, at, MUSIC_BAR + 0.6, 'triangle', 0.028, 0.9);
+    musicNote(f * 1.003, at, MUSIC_BAR + 0.6, 'sine', 0.016, 1.1);
+  });
+  musicNote(chord.bass, at, MUSIC_BAR, 'sine', 0.075, 0.15);
+  musicNote(chord.bass * 2, at + MUSIC_BAR / 2, MUSIC_BAR / 2, 'sine', 0.03, 0.1);
+  /* arpeggio: ósemki po tonach akordu, ciche i przestrzenne */
+  var pattern = [0, 1, 2, 3, 2, 1, 2, 3];
+  pattern.forEach(function(ti, i){
+    musicNote(chord.tones[ti] * 2, at + i * MUSIC_BAR / 8, 0.9, 'sine', 0.02, 0.015);
+  });
+  /* rzadka, śpiewna nuta prowadząca co drugi takt */
+  if (music.bar % 2 === 0)
+    musicNote(chord.tones[3] * 2, at + MUSIC_BAR * 0.25, 1.8, 'triangle', 0.022, 0.25);
+}
+function startMusic(){
+  ensureAudio();
+  if (!audioCtx || music.on) return false;
+  music.on = true;
+  music.master = audioCtx.createGain();
+  music.master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  music.master.gain.exponentialRampToValueAtTime(0.85, audioCtx.currentTime + 1.2);
+  var filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass'; filter.frequency.value = 2600;
+  music.master.connect(filter); filter.connect(audioCtx.destination);
+  /* szum winylu pod muzyką */
+  var len = audioCtx.sampleRate * 2;
+  var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  var data = buf.getChannelData(0), last = 0;
+  for (var i = 0; i < len; i++){
+    var white = Math.random() * 2 - 1;
+    last = last * 0.82 + white * 0.18;
+    data[i] = last * 0.5 + (Math.random() < 0.0004 ? (Math.random() - 0.5) * 0.7 : 0);
+  }
+  var crackle = audioCtx.createBufferSource();
+  crackle.buffer = buf; crackle.loop = true;
+  var crackleGain = audioCtx.createGain(); crackleGain.gain.value = 0.012;
+  var crackleFilter = audioCtx.createBiquadFilter();
+  crackleFilter.type = 'highpass'; crackleFilter.frequency.value = 1800;
+  crackle.connect(crackleFilter); crackleFilter.connect(crackleGain);
+  crackleGain.connect(music.master);
+  crackle.start();
+  music.sources.push(crackle);
+  music.bar = 0;
+  music.nextBarAt = audioCtx.currentTime + 0.08;
+  scheduleMusicBar(music.nextBarAt);
+  music.nextBarAt += MUSIC_BAR;
+  music.timer = setInterval(function(){
+    if (!music.on || !audioCtx) return;
+    while (music.nextBarAt < audioCtx.currentTime + MUSIC_BAR){
+      scheduleMusicBar(music.nextBarAt);
+      music.nextBarAt += MUSIC_BAR;
+    }
+    if (music.sources.length > 220) music.sources.splice(0, 120);
+  }, 400);
+  return true;
+}
+function stopMusic(){
+  if (!music.on) return false;
+  music.on = false;
+  if (music.timer){ clearInterval(music.timer); music.timer = null; }
+  if (audioCtx && music.master){
+    var master = music.master, sources = music.sources;
+    master.gain.cancelScheduledValues(audioCtx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, audioCtx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+    setTimeout(function(){
+      sources.forEach(function(o){ try { o.stop(); } catch(e){} });
+      try { master.disconnect(); } catch(e){}
+    }, 650);
+  }
+  music.master = null;
+  music.sources = [];
+  return true;
+}
+function toggleMusic(){
+  ensureAudio();
+  if (music.on){
+    stopMusic();
+    setButtonLabel('gramophone', 'Włącz ♪', false);
+    if (gramoLampMat) gramoLampMat.color.setHex(0x5a4a38);
+    setStatus('Gramofon wyłączony — cisza przy stole.');
+  } else {
+    if (!startMusic()){
+      setStatus('Nie udało się uruchomić dźwięku gramofonu.');
+      return false;
+    }
+    setButtonLabel('gramophone', 'Wyłącz ♪', true);
+    if (gramoLampMat) gramoLampMat.color.setHex(0xffc98a);
+    setStatus('Gramofon gra — spokojny podkład z winylu. Przyciskiem on/off na gramofonie wyłączysz muzykę.');
+  }
+  playSwish(0.6);
+  refreshAll();
+  return music.on;
+}
 
 /* ============================== TEKSTURY KART ============================== */
 function makeCanvas(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -842,8 +1054,16 @@ var lampBaseIntensity = 30;
 var updatesPanel = null, updatesOpen = false;
 var menuContent = null;        // treść na panelu menu: rules|updates|instructions|options|null
 var menuPanel = null, menuPanelCanvas = null, menuPanelCtx = null, menuPanelTex = null;
-var steamPuffs = [];           // para znad kawek {mesh, phase, x, y, z}
-var vinylRecord = null;        // płyta na gramofonie (obraca się)
+var menuScroll = 0;          // przewinięcie treści panelu menu (px canvasu)
+var menuContentHeight = 0;   // wysokość treści panelu (px) — do suwaka
+var panelDrag = null;        // przeciąganie panelu triggerem {controller,startY,startScroll,moved}
+var steamPuffs = [];           // para znad kawek {mesh, phase, x, y, z, marta}
+var martaCoffee = null;        // filiżanka Marty (podnosi ją podczas tury gracza)
+var martaSip = null;           // animacja łyka kawy {start} albo null
+var martaCupOffset = { x:0, y:0, z:0 };  // przesunięcie filiżanki Marty (para podąża)
+var vinylRecord = null;        // płyta na gramofonie (obraca się, gdy gra muzyka)
+var gramoTonearm = null;       // ramię gramofonu (opada na płytę przy graniu)
+var gramoLampMat = null;       // lampka przycisku on/off gramofonu
 var hoveredButton = null;      // przycisk menu pod promieniem/kursorem (unosi się)
 var flatPointerNdc = null;     // pozycja kursora w trybie płaskim (hover menu)
 var lookYaw = 0, lookPitch = 0, camDist = 1;
@@ -976,11 +1196,12 @@ function framedPhoto(src, w, x, y, z, rotY){
   return g;
 }
 /* Sześć zdjęć użytkownika z wyjazdu „Między seriami” na wolnych ścianach:
-   trzy na lewej, trzy za graczem. */
+   dwa na lewej, jedno na ścianie z menu (za przyciskami, bez kolizji
+   z półeczką nad gramofonem), trzy za graczem. */
 function buildWallPhotos(){
   framedPhoto(PHOTO_DATA[0], 1.18, -3.0, 1.82, -1.55, Math.PI / 2);
   framedPhoto(PHOTO_DATA[1], 1.02, -3.0, 1.74, -0.18, Math.PI / 2);
-  framedPhoto(PHOTO_DATA[2], 1.18, -3.0, 1.82, 1.18, Math.PI / 2);
+  framedPhoto(PHOTO_DATA[2], 1.18, 3.0, 1.82, 1.85, -Math.PI / 2);
   framedPhoto(PHOTO_DATA[3], 1.18, -1.55, 1.82, 3.26, Math.PI);
   framedPhoto(PHOTO_DATA[4], 1.3, 0, 1.86, 3.26, Math.PI);
   framedPhoto(PHOTO_DATA[5], 1.18, 1.55, 1.82, 3.26, Math.PI);
@@ -1028,6 +1249,14 @@ function buildGramophoneCorner(){
   tonearm.rotation.z = Math.PI / 2 - 0.18;
   tonearm.rotation.y = 0.65;
   gramo.add(tonearm);
+  gramoTonearm = tonearm;
+  /* przycisk on/off na froncie gramofonu — klikany promieniem z bliska
+     i z daleka; lampka obok świeci, gdy muzyka gra */
+  makeButton3D('Włącz ♪', -2.565, 0.755, 2.45, 'gramophone', Math.PI / 2, 0.17, 0.075);
+  gramoLampMat = new THREE.MeshBasicMaterial({ color:0x5a4a38 });
+  var gramoLamp = new THREE.Mesh(new THREE.SphereGeometry(0.011, 12, 10), gramoLampMat);
+  gramoLamp.position.set(-2.572, 0.755, 2.585);
+  scene.add(gramoLamp);
   var horn = new THREE.Mesh(new THREE.ConeGeometry(0.21, 0.42, 28, 1, true),
     new THREE.MeshStandardMaterial({ color:0xc9973f, roughness:0.38, metalness:0.65, side:THREE.DoubleSide }));
   horn.position.set(0.16, 0.42, -0.16);
@@ -1060,17 +1289,99 @@ function buildGramophoneCorner(){
   /* półka z kwiatami nad komodą */
   box(1.15, 0.035, 0.24, wood, 0, 1.62, -0.08, corner).castShadow = true;
   [[-0.48],[0.48]].forEach(function(p){ box(0.035, 0.16, 0.2, woodDark, p[0], 1.53, -0.08, corner); });
+  /* różnorodne rośliny: muchołówka, paprotka i sukulent */
   [-0.38, 0.02, 0.4].forEach(function(px, i){
     var miniPot = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.052, 0.11, 14),
       mat([0x9a5638, 0x2e5d6e, 0xc9a15e][i], 0.85));
     miniPot.position.set(px, 1.695, -0.08);
     corner.add(miniPot);
-    for (var lf = 0; lf < 7; lf++){
-      var la = (lf / 7) * Math.PI * 2 + i;
-      var miniLeaf = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.2, 6), mat(0x3f7350, 0.9));
-      miniLeaf.position.set(px + Math.cos(la) * 0.035, 1.83, -0.08 + Math.sin(la) * 0.035);
-      miniLeaf.rotation.set(Math.sin(la) * 0.6, 0, Math.cos(la) * 0.6);
-      corner.add(miniLeaf);
+    var soilTop = new THREE.Mesh(new THREE.CircleGeometry(0.062, 14), mat(0x2e2118, 1));
+    soilTop.rotation.x = -Math.PI / 2;
+    soilTop.position.set(px, 1.748, -0.08);
+    corner.add(soilTop);
+    if (i === 0){
+      /* muchołówka: łodyżki z pułapkami — dwie zielone klapki z czerwonym
+         wnętrzem i ząbkami na brzegach, każda w inną stronę */
+      for (var tr = 0; tr < 6; tr++){
+        var ta = (tr / 6) * Math.PI * 2 + 0.4;
+        var trap = new THREE.Group();
+        trap.position.set(px + Math.cos(ta) * 0.045, 1.86 + (tr % 3) * 0.035,
+          -0.08 + Math.sin(ta) * 0.045);
+        trap.rotation.y = -ta;
+        trap.rotation.x = -0.5 - (tr % 2) * 0.35;
+        corner.add(trap);
+        var stem = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.13, 6),
+          mat(0x5d8a3c, 0.9));
+        stem.position.set(px + Math.cos(ta) * 0.022, 1.8 + (tr % 3) * 0.017,
+          -0.08 + Math.sin(ta) * 0.022);
+        stem.rotation.set(Math.sin(ta) * 0.5, 0, -Math.cos(ta) * 0.5);
+        corner.add(stem);
+        [-1, 1].forEach(function(side){
+          var lobe = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 8),
+            mat(0x6fae4a, 0.85));
+          lobe.scale.set(1, 0.28, 0.72);
+          lobe.position.set(side * 0.026, 0, 0);
+          lobe.rotation.z = side * 0.55;
+          trap.add(lobe);
+          var inner = new THREE.Mesh(new THREE.SphereGeometry(0.027, 12, 8),
+            mat(0xc23b4e, 0.8));
+          inner.scale.set(1, 0.2, 0.66);
+          inner.position.set(side * 0.026, 0.006, 0);
+          inner.rotation.z = side * 0.55;
+          trap.add(inner);
+          for (var tooth = 0; tooth < 5; tooth++){
+            var spike = new THREE.Mesh(new THREE.ConeGeometry(0.0028, 0.016, 5),
+              mat(0x8fce62, 0.85));
+            spike.position.set(side * 0.052, 0.012, -0.016 + tooth * 0.008);
+            spike.rotation.z = -side * 0.7;
+            trap.add(spike);
+          }
+        });
+      }
+    } else if (i === 1){
+      /* paprotka: łukowate, opadające liście z drobnymi listkami */
+      for (var fr2 = 0; fr2 < 9; fr2++){
+        var fa = (fr2 / 9) * Math.PI * 2 + 0.2;
+        var frondG = new THREE.Group();
+        frondG.position.set(px, 1.76, -0.08);
+        frondG.rotation.y = -fa;
+        corner.add(frondG);
+        var seg1 = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.2, 6), mat(0x3f8250, 0.9));
+        seg1.scale.set(1, 1, 0.3);
+        seg1.position.set(0.07, 0.07, 0);
+        seg1.rotation.z = -Math.PI / 2 + 0.75;
+        frondG.add(seg1);
+        var seg2 = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.18, 6), mat(0x2f6b3e, 0.9));
+        seg2.scale.set(1, 1, 0.3);
+        seg2.position.set(0.16, 0.1, 0);
+        seg2.rotation.z = -Math.PI / 2 - 0.25;
+        frondG.add(seg2);
+        for (var lf2 = 0; lf2 < 5; lf2++){
+          var leaflet = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.05, 5),
+            mat(0x4a9a5c, 0.9));
+          leaflet.scale.set(1, 1, 0.35);
+          leaflet.position.set(0.05 + lf2 * 0.028, 0.045 + lf2 * 0.014, 0.012);
+          leaflet.rotation.set(0.7, 0, -0.9);
+          frondG.add(leaflet);
+        }
+      }
+    } else {
+      /* sukulent: rozeta grubych, mięsistych liści */
+      for (var ring = 0; ring < 3; ring++){
+        var count = 8 - ring * 2;
+        for (var lf3 = 0; lf3 < count; lf3++){
+          var sa = (lf3 / count) * Math.PI * 2 + ring * 0.4;
+          var thick = new THREE.Mesh(new THREE.ConeGeometry(0.02 - ring * 0.003,
+            0.11 - ring * 0.018, 8),
+            mat(ring === 2 ? 0x7fb069 : 0x5d9463, 0.75));
+          thick.scale.set(1, 1, 0.62);
+          thick.position.set(px + Math.cos(sa) * (0.045 - ring * 0.014),
+            1.79 + ring * 0.028, -0.08 + Math.sin(sa) * (0.045 - ring * 0.014));
+          thick.rotation.set(Math.sin(sa) * (0.85 - ring * 0.3), 0,
+            -Math.cos(sa) * (0.85 - ring * 0.3));
+          corner.add(thick);
+        }
+      }
     }
   });
   /* kilka książek na półce między kwiatami */
@@ -1090,15 +1401,44 @@ function buildRoom(){
   floor.receiveShadow = true;
   scene.add(floor);
 
-  var rug = new THREE.Mesh(new THREE.CircleGeometry(1.55, 40), mat(0x6e3b2e, 1));
+  /* dywan pod stołem: prostokątny, tkany wzór w romby — bez okręgu
+     i obwódki, żeby nie kojarzył się z obszarem gry w goglach */
+  var rugCanvas = makeCanvas(512, 384);
+  var rctx = rugCanvas.getContext('2d');
+  rctx.fillStyle = '#6e3b2e';
+  rctx.fillRect(0, 0, 512, 384);
+  rctx.strokeStyle = 'rgba(201,161,94,.4)';
+  rctx.lineWidth = 3;
+  for (var rd = -8; rd < 16; rd++){
+    rctx.beginPath();
+    rctx.moveTo(rd * 64, 0); rctx.lineTo(rd * 64 + 384, 384);
+    rctx.stroke();
+    rctx.beginPath();
+    rctx.moveTo(rd * 64 + 384, 0); rctx.lineTo(rd * 64, 384);
+    rctx.stroke();
+  }
+  rctx.fillStyle = 'rgba(240,179,94,.55)';
+  for (var ry = 0; ry < 6; ry++)
+    for (var rx = 0; rx < 8; rx++){
+      var cx = 32 + rx * 64, cy = 32 + ry * 64;
+      rctx.beginPath();
+      rctx.moveTo(cx, cy - 9); rctx.lineTo(cx + 9, cy);
+      rctx.lineTo(cx, cy + 9); rctx.lineTo(cx - 9, cy);
+      rctx.closePath(); rctx.fill();
+    }
+  for (var rn = 0; rn < 2600; rn++){
+    rctx.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.07)' : 'rgba(255,235,200,.05)';
+    rctx.fillRect(Math.random() * 512, Math.random() * 384, 2, 2);
+  }
+  var rugTex = new THREE.CanvasTexture(rugCanvas);
+  rugTex.colorSpace = THREE.SRGBColorSpace;
+  rugTex.anisotropy = 4;
+  var rug = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 2.5),
+    new THREE.MeshStandardMaterial({ map:rugTex, roughness:1 }));
   rug.rotation.x = -Math.PI / 2;
   rug.position.set(0, 0.006, TABLE_Z);
   rug.receiveShadow = true;
   scene.add(rug);
-  var rugRing = new THREE.Mesh(new THREE.RingGeometry(1.32, 1.42, 40), mat(0xc9a15e, 1));
-  rugRing.rotation.x = -Math.PI / 2;
-  rugRing.position.set(0, 0.008, TABLE_Z);
-  scene.add(rugRing);
 
   var wallMat = mat(0x33473c, 0.95);
   var sideMat = mat(0x2c4036, 0.95);
@@ -1352,11 +1692,11 @@ function buildTable(){
   });
   /* kawki poza obszarem gry: Marty w prawym górnym rogu stołu (z perspektywy
      gracza), gracza w lewym dolnym; para unosi się w pętli animacji */
-  buildCoffee(0.72, -1.02, -0.7);
+  martaCoffee = buildCoffee(0.72, -1.02, -0.7, true);
   buildCoffee(-0.72, -0.22, 2.2);
 }
 /* Filiżanka kawy na spodku z łyżeczką i unoszącą się parą. */
-function buildCoffee(x, z, handleAngle){
+function buildCoffee(x, z, handleAngle, isMarta){
   var g = new THREE.Group();
   g.position.set(x, TABLE_Y + 0.006, z);
   scene.add(g);
@@ -1395,7 +1735,7 @@ function buildCoffee(x, z, handleAngle){
     puff.renderOrder = 6;
     scene.add(puff);
     steamPuffs.push({ mesh:puff, phase:i / 5 + Math.random() * 0.08, x:x, z:z,
-      drift:Math.random() * Math.PI * 2 });
+      drift:Math.random() * Math.PI * 2, marta:!!isMarta });
   }
   return g;
 }
@@ -1672,8 +2012,8 @@ function buildPanelAndButtons(){
   panelTex = new THREE.CanvasTexture(panelCanvas);
   panelTex.colorSpace = THREE.SRGBColorSpace;
   panelTex.anisotropy = 4;
-  /* Panel między oknem a obrazem „Między seriami”: tylko wersja i statystyki
-     (czas gry, talia, karty Marty i gracza) — jak tablica w ramie. */
+  /* Panel między oknem a obrazem „Między seriami”: wersja, komunikat o turze
+     z numerem tury, czas gry, talia i stosy (bez kart w ręce) — tablica w ramie. */
   var frame = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.52, 0.03), mat(0x4a3420, 0.7));
   frame.position.set(0.08, 1.82, -2.8);
   scene.add(frame);
@@ -1688,7 +2028,6 @@ function buildPanelAndButtons(){
      Najazd promieniem/kursorem wysuwa przycisk ze ściany. */
   var menu = [
     ['Nowa gra', 'new'],
-    ['Dobierz 5', 'draw'],
     ['Poziom: Neutralny', 'difficulty'],
     ['Zasady', 'rules'],
     ['Aktualizacje', 'updates'],
@@ -1698,7 +2037,7 @@ function buildPanelAndButtons(){
     ['Wyjdź z gry', 'exit']
   ];
   menu.forEach(function(item, i){
-    makeButton3D(item[0], 2.99, 2.18 - i * 0.152, 0.5, item[1], -Math.PI / 2);
+    makeButton3D(item[0], 2.99, 2.1 - i * 0.152, 0.5, item[1], -Math.PI / 2);
   });
   /* przyciski opcji na panelu treści (widoczne tylko przy otwartych Opcjach) */
   var optDraw = makeButton3D('Dobieranie: automatyczne', 2.965, 1.02, -0.85, 'optDraw', -Math.PI / 2, 0.78, 0.14);
@@ -1776,11 +2115,12 @@ var MENU_TEXTS = {
     'Prawy trigger: tryb na odległość — karta oddala się przed ciebie i możesz kłaść ją na kolumny i środek stołu bez zbliżania ręki. Puść trigger nad celem.',
     'Po chwyceniu wachlarza lewy wskaźnik znika, a prawy zostaje bardzo subtelny, żeby precyzyjnie celować w karty. Najechanie na zakryte karty długiej kolumny rozsuwa ją w twoją stronę.',
     'Menu wisi na tej ścianie po twojej prawej stronie; treści z menu wyświetlają się na tym panelu. Panel między oknem a obrazem pokazuje wersję i statystyki gry.',
-    'Opcje: dobieranie automatyczne albo manualne (sam klikasz stosik do dobrania przed swoją turą) oraz obrót prawą gałką skokowy co 30° albo płynny.',
-    'Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca, a w przód/tył zmienia wysokość. Przyciski: Y — powrót do stołu, X — zasady, A — potwierdź albo dobierz, B — nowa gra (dwa naciśnięcia).'
+    'Opcje: dobieranie automatyczne albo manualne (sam dobierasz przed swoją turą, po jednej karcie na kliknięcie stosiku albo wzięcie jej prawym gripem) oraz obrót prawą gałką skokowy co 30° albo płynny.',
+    'Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca, a w przód/tył zmienia wysokość. Przyciski: Y — powrót do stołu, X — zasady, A — potwierdź albo dobierz, B — nowa gra (dwa naciśnięcia).',
+    'Ten panel przewijasz, przytrzymując go triggerem i przeciągając; krótkie kliknięcie zamyka treść. Gramofon w kąciku pokoju ma przycisk on/off na froncie — włącza wbudowaną muzykę i kręcącą się płytę. W trybie płaskim przycisk Spotify w menu otwiera twoją playlistę w nowej karcie.'
   ]},
   options: { title:'Opcje', lines:[
-    'Dobieranie automatyczne: ręka sama uzupełnia się do pięciu na początku tury. Manualne: przed swoją turą sam dobierasz karty do pięciu, klikając stosik do dobrania na środku stołu.',
+    'Dobieranie automatyczne: ręka sama uzupełnia się do pięciu na początku tury. Manualne: przed swoją turą sam dobierasz karty do pięciu, po jednej na kliknięcie stosiku do dobrania albo wzięcie jej prawym gripem.',
     'Obrót skokowy: prawa gałka w bok obraca co 30° na jedno wychylenie. Obrót płynny: obraca tak długo, jak trzymasz gałkę wychyloną.',
     'Kliknij przycisk poniżej, żeby zmienić ustawienie.'
   ]}
@@ -1811,22 +2151,30 @@ function drawMenuPanel(){
   ctx.fillRect(0, 0, 1024, 1600);
   ctx.strokeStyle = 'rgba(240,179,94,.8)'; ctx.lineWidth = 6;
   ctx.strokeRect(12, 12, 1000, 1576);
-  ctx.textAlign = 'left';
+  /* Treść rysowana z przesunięciem menuScroll i przycięta do wnętrza panelu;
+     gdy jest jej za dużo (np. długa historia Aktualizacji), przewija się ją
+     przytrzymaniem triggera na panelu i przeciągnięciem — jak suwakiem. */
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(16, 16, 992, 1480);
+  ctx.clip();
+  ctx.translate(0, -menuScroll);
   var y = 92;
   if (!menuContent){
     ctx.textAlign = 'center';
     ctx.fillStyle = '#f0b35e';
     ctx.font = 'bold 56px Georgia, serif';
     ctx.fillText('STOSY  ' + VERSION, 512, 110);
+    ctx.textAlign = 'left';
     ctx.fillStyle = '#f3ead8';
     ctx.font = '40px Georgia, serif';
     y = wrapTextLeft(ctx, statusText || 'Miłej gry przy stole z Martą.', 72, 230, 880, 52) + 30;
     ctx.fillStyle = '#9fc3ae';
     ctx.font = '33px Georgia, serif';
-    y = wrapTextLeft(ctx, 'Menu jest na tej ścianie, obok tego panelu — najedź promieniem na przycisk, a wysunie się ze ściany. Zasady, Aktualizacje, Instrukcja i Opcje wyświetlą się tutaj.', 72, y + 20, 880, 44);
+    y = wrapTextLeft(ctx, 'Menu jest na tej ścianie, obok tego panelu — najedź promieniem na przycisk, a wysunie się ze ściany. Zasady, Aktualizacje, Instrukcja i Opcje wyświetlą się tutaj; dłuższą treść przewiniesz, przytrzymując panel triggerem i przeciągając go.', 72, y + 20, 880, 44);
     ctx.fillStyle = '#bcd2c2';
     ctx.font = '33px Georgia, serif';
-    wrapTextLeft(ctx, 'Lewy grip trzyma wachlarz, prawy grip kładzie kartę z bliska, prawy trigger na odległość. Lewa gałka: ruch, prawa: obrót i wysokość, Y: stół, X: zasady, A: potwierdź/dobierz, B: nowa gra.', 72, y + 70, 880, 44);
+    y = wrapTextLeft(ctx, 'Lewy grip trzyma wachlarz, prawy grip kładzie kartę z bliska, prawy trigger na odległość (karta sięga maksymalnie do środka stołu). Lewa gałka: ruch, prawa: obrót i wysokość, Y: stół, X: zasady, A: potwierdź/dobierz, B: nowa gra. Gramofon w kąciku włącza się przyciskiem on/off na jego froncie.', 72, y + 70, 880, 44);
   } else if (menuContent === 'updates'){
     ctx.textAlign = 'center';
     ctx.fillStyle = '#f0b35e';
@@ -1834,14 +2182,14 @@ function drawMenuPanel(){
     ctx.fillText('Aktualizacje', 512, 92);
     ctx.textAlign = 'left';
     y = 160;
-    /* od najnowszej; mniejszy font, żeby cała historia zmieściła się na panelu */
+    /* od najnowszej; cała historia przewijana suwakiem panelu */
     VERSION_HISTORY.slice().reverse().forEach(function(entry){
       ctx.fillStyle = '#f0b35e';
       ctx.font = 'bold 30px Georgia, serif';
       ctx.fillText(entry.v, 56, y);
       ctx.fillStyle = '#f3ead8';
-      ctx.font = '22px Georgia, serif';
-      y = wrapTextLeft(ctx, entry.text, 56, y + 34, 912, 27) + 12;
+      ctx.font = '23px Georgia, serif';
+      y = wrapTextLeft(ctx, entry.text, 56, y + 34, 900, 29) + 14;
     });
   } else {
     var content = MENU_TEXTS[menuContent];
@@ -1854,15 +2202,41 @@ function drawMenuPanel(){
     ctx.font = '34px Georgia, serif';
     y = 196;
     content.lines.forEach(function(line){
-      y = wrapTextLeft(ctx, '•  ' + line, 64, y, 896, 44) + 26;
+      y = wrapTextLeft(ctx, '•  ' + line, 64, y, 880, 44) + 26;
     });
+  }
+  ctx.restore();
+  menuContentHeight = y + 40;
+  var maxScroll = Math.max(0, menuContentHeight - 1480);
+  if (menuScroll > maxScroll){ menuScroll = maxScroll; drawMenuPanel(); return; }
+  if (menuScroll < 0){ menuScroll = 0; drawMenuPanel(); return; }
+  /* suwak po prawej krawędzi, gdy treść nie mieści się na panelu */
+  if (maxScroll > 0){
+    var trackY = 40, trackH = 1420;
+    ctx.fillStyle = 'rgba(243,234,216,.18)';
+    roundRect(ctx, 982, trackY, 14, trackH, 7); ctx.fill();
+    var thumbH = Math.max(90, trackH * 1480 / menuContentHeight);
+    var thumbY = trackY + (trackH - thumbH) * (menuScroll / maxScroll);
+    ctx.fillStyle = 'rgba(240,179,94,.9)';
+    roundRect(ctx, 982, thumbY, 14, thumbH, 7); ctx.fill();
   }
   ctx.textAlign = 'center';
   ctx.fillStyle = '#9fc3ae';
   ctx.font = '29px Georgia, serif';
-  ctx.fillText(menuContent ? 'Kliknij panel albo przycisk w menu, żeby zamknąć.'
-                           : 'Panel między oknem a obrazem pokazuje statystyki gry.', 512, 1548);
+  ctx.fillText(menuContent
+    ? (maxScroll > 0 ? 'Przytrzymaj panel triggerem i przeciągnij, żeby przewinąć. Klik zamyka.'
+                     : 'Kliknij panel albo przycisk w menu, żeby zamknąć.')
+    : 'Panel między oknem a obrazem pokazuje statystyki gry.', 512, 1548);
   menuPanelTex.needsUpdate = true;
+}
+/* Przewinięcie panelu o delta px canvasu (z ograniczeniem do treści). */
+function scrollMenuPanel(delta){
+  var maxScroll = Math.max(0, menuContentHeight - 1480);
+  var next = Math.max(0, Math.min(maxScroll, menuScroll + delta));
+  if (next === menuScroll) return menuScroll;
+  menuScroll = next;
+  drawMenuPanel();
+  return menuScroll;
 }
 function wrapTextLeft(ctx, text, x, y, maxWidth, lineHeight){
   var words = String(text).split(' '), line = '';
@@ -1879,6 +2253,7 @@ function wrapTextLeft(ctx, text, x, y, maxWidth, lineHeight){
 }
 function setMenuContent(content){
   menuContent = content || null;
+  menuScroll = 0;
   updatesOpen = menuContent === 'updates';
   ['rules','updates','instructions','options'].forEach(function(name){
     var labels = { rules:'Zasady', updates:'Aktualizacje', instructions:'Instrukcja', options:'Opcje' };
@@ -1955,17 +2330,21 @@ function drawPanel(){
   ctx.font = 'bold 52px Georgia, serif';
   ctx.fillText('STOSY  ' + VERSION, 512, 72);
   if (state){
+    /* Bez liczników kart w ręce — to widać na stole. Po środku komunikat
+       o turze i numer bieżącej tury, poniżej czas, talia i stosy. */
+    ctx.fillStyle = state.phase === 'play' ? '#7ee2a0' : '#f3ead8';
+    ctx.font = 'bold 58px Georgia, serif';
+    ctx.fillText(state.phase === 'play' ? 'Twoja tura'
+      : state.phase === 'ai' ? 'Tura Marty' : 'Koniec gry', 512, 168);
     ctx.fillStyle = '#f3ead8';
-    ctx.font = '42px Georgia, serif';
-    ctx.fillText('Czas gry: ' + gameTimeText() + '    •    Talia: ' + state.draw.length, 512, 158);
     ctx.font = '40px Georgia, serif';
-    ctx.fillText('Twój stos: ' + state.players[0].stock.length +
-      '   •   Stos Marty: ' + state.players[1].stock.length, 512, 232);
+    ctx.fillText('Tura nr ' + (state.turnNumber || 1) +
+      '    •    Czas gry: ' + gameTimeText() +
+      '    •    Talia: ' + state.draw.length, 512, 244);
     ctx.fillStyle = '#bcd2c2';
-    ctx.font = '36px Georgia, serif';
-    ctx.fillText('W ręce — ty: ' + state.players[0].hand.length +
-      '   •   Marta: ' + state.players[1].hand.length +
-      (state.phase === 'play' ? '   •   twoja tura' : state.phase === 'ai' ? '   •   tura Marty' : ''), 512, 306);
+    ctx.font = '38px Georgia, serif';
+    ctx.fillText('Twój stos: ' + state.players[0].stock.length +
+      '   •   Stos Marty: ' + state.players[1].stock.length, 512, 318);
   }
   panelTex.needsUpdate = true;
 }
@@ -2033,7 +2412,7 @@ function setTarget(card, x, y, z, rot, scale){
   if (drag && drag.cardId === card.id) return;  // przenoszona karta podąża za wskaźnikiem
   cardTargets[card.id] = {
     pos:new THREE.Vector3(x, y, z),
-    rot:new THREE.Euler(rot.x, rot.y, rot.z),
+    rot:new THREE.Euler(rot.x, rot.y, rot.z, rot.order || 'XYZ'),
     scale:scale || 1
   };
   ensureCardMesh(card);
@@ -2116,16 +2495,25 @@ function layoutCards(snap){
             0.03 + Math.abs(t) * 0.035 + (sel ? 0.02 : 0),
             { x:-0.52, y:0, z:-t * 0.34 }, sel ? 1.16 : 1.08);
         }
+      } else if (state.phase === 'play' || state.phase === 'over') {
+        /* Tura gracza: Marta odkłada wachlarz na stół po swojej stronie,
+           tak jak gracz odkłada swój — wachlarz koszulkami do góry,
+           jedna karta na drugiej w kolejności. */
+        var foff = idx - (n - 1) / 2;
+        setTarget(card, 0.42 - foff * 0.036,
+          TABLE_Y + 0.016 + idx * 0.0016,
+          -1.04 - Math.abs(foff) * 0.009,
+          { x:Math.PI / 2, y:0, z:Math.PI - foff * 0.07 }, 1.08);
       } else {
-        /* Wachlarz w lewej ręce Marty (po prawej stronie z perspektywy
-           gracza), jedna karta na drugiej w kolejności, koszulki do gracza;
-           liczba kart widoczna po paskach. Prawą ręką wykłada karty. */
-        /* Wachlarz dokładnie jak gracza: jedna karta na drugiej w kolejności,
-           równy krok i łuk — ładny, elegancki, bez nieładu. */
+        /* Wachlarz w lewej ręce Marty dokładnie jak wachlarz gracza
+           (lustrzane odbicie): ten sam krok kart, to samo pochylenie
+           i wachlarzowe rozchylenie, jedna karta na drugiej w kolejności,
+           koszulki do gracza. Kolejność rotacji YXZ = obrót do gracza,
+           potem pochylenie i rozchylenie jak u gracza — bez chaosu. */
         var moff = idx - (n - 1) / 2;
-        setTarget(card, 0.2 - moff * 0.03, 0.945 - Math.abs(moff) * 0.01,
-          -1.12 - idx * 0.0022,
-          { x:0.42, y:Math.PI, z:moff * 0.045 }, 0.82);
+        setTarget(card, 0.2 - moff * 0.031, 0.95,
+          -1.12 - idx * 0.0028,
+          { x:-0.38, y:Math.PI, z:-moff * 0.06, order:'YXZ' }, 0.82);
       }
     });
   });
@@ -2211,8 +2599,8 @@ function refreshAll(snap){
     sp.visible = !state.players[pl].stock.length;
   });
   drawPlaceholder(placeholders.deck,
-    canDrawNow() ? String(state.needsDraw ? missingCards() : 5) : '',
-    canDrawNow() ? 'dobierz' : '', canDrawNow());
+    canDrawNow() ? String(options.drawMode === 'manual' || state.needsDraw ? missingCards() : 5) : '',
+    canDrawNow() ? (options.drawMode === 'manual' ? 'dobierz 1' : 'dobierz') : '', canDrawNow());
   placeholders.deck.visible = !state.draw.length || canDrawNow();
   placeholders.deck.userData.action = { type:'deck' };
   drawPlaceholder(placeholders.recycle, '', '', false);
@@ -2241,14 +2629,13 @@ function refreshAll(snap){
   buildInteractables();
   updateHud();
   drawPanel();
-  setButtonLabel('draw', state.needsDraw ? 'Dobierz ' + missingCards() + '!' :
-    (canDrawNow() ? 'Dobierz 5!' : 'Dobierz 5'), canDrawNow());
 }
 
 function updateHud(){
   var counts = document.getElementById('counts');
   if (!state){ counts.textContent = ''; return; }
-  counts.textContent = 'Twój stos: ' + state.players[0].stock.length +
+  counts.textContent = 'Tura nr ' + (state.turnNumber || 1) +
+    '  •  twój stos: ' + state.players[0].stock.length +
     '  •  Marta: ' + state.players[1].stock.length +
     '  •  talia: ' + state.draw.length +
     (state.phase === 'play' ? '  •  twoja tura' : state.phase === 'ai' ? '  •  tura Marty' : '');
@@ -2359,16 +2746,20 @@ function handleAction(action){
 
   if (action.type === 'deck'){
     if (canDrawNow()){
-      var manualStart = !!state.needsDraw;
-      var n = drawCards(p, manualStart ? missingCards() : 5);
-      state.needsDraw = false;
+      /* Dobieranie manualne: jedna karta na jedno kliknięcie stosiku
+         (albo fizyczne wzięcie jej prawym gripem) — dwie karty do
+         dobrania to dwa kliknięcia. Automatyczne dobiera pięć naraz
+         tylko po zagraniu wszystkich kart z ręki na środek. */
+      var manual = options.drawMode === 'manual' || state.needsDraw;
+      var n = drawCards(p, manual ? 1 : 5);
       playSwish();
-      if (!n && manualStart){
-        setStatus('Talia jest pusta — grasz tym, co masz w ręce. Twoja tura.');
-        refreshAll();
-        return;
-      }
       if (!n){
+        state.needsDraw = false;
+        if (p.hand.length){
+          setStatus('Talia jest pusta — grasz tym, co masz w ręce. Twoja tura.');
+          refreshAll();
+          return;
+        }
         setStatus('Talia jest pusta i nie masz kart w ręce — pasujesz. Teraz Marta.');
         state.selected = null;
         state.turn = 1;
@@ -2376,16 +2767,23 @@ function handleAction(action){
         setTimeout(function(){ aiTurn(); }, 650);
         return;
       }
-      setStatus(manualStart
-        ? 'Dobrałeś ' + n + ' kart do pięciu. Twoja tura — zejdź ze swojego stosu, buduj środek od asa do króla.'
-        : 'Dobrałeś ' + n + ' kart. Graj dalej — turę kończysz kartą z ręki na kolumnę.');
+      if (manual && p.hand.length < 5 && (state.draw.length || state.recycle.length)){
+        state.needsDraw = true;
+        setStatus('Dobrałeś kartę ' + cardName(p.hand[p.hand.length - 1]) +
+          '. Dobierz jeszcze ' + missingCards() + ' — kliknij stosik ponownie albo weź kartę prawym gripem.');
+      } else {
+        state.needsDraw = false;
+        setStatus(manual
+          ? 'Masz pięć kart w ręce. Twoja tura — zejdź ze swojego stosu, buduj środek od asa do króla.'
+          : 'Dobrałeś ' + n + ' kart. Graj dalej — turę kończysz kartą z ręki na kolumnę.');
+      }
       refreshAll();
     }
     return;
   }
 
   if (state.needsDraw && action.type !== 'deck'){
-    setStatus('Najpierw dobierz karty do pięciu — kliknij stosik do dobrania na środku stołu.');
+    setStatus('Najpierw dobierz karty do pięciu, po jednej — klikaj stosik do dobrania na środku stołu albo bierz karty prawym gripem.');
     refreshAll();
     return;
   }
@@ -2445,7 +2843,7 @@ function handleAction(action){
     if (res.won){ refreshAll(); finishGame(0); return; }
     var empties = emptyColumns(p);
     if (!p.hand.length){
-      setStatus('Zagrałeś wszystkie karty z ręki na środek! Dobierz pięć kolejnych — kliknij talię albo przycisk „Dobierz 5 kart”.');
+      setStatus('Zagrałeś wszystkie karty z ręki na środek! Dobierz pięć kolejnych — kliknij stosik do dobrania na środku stołu.');
     } else if (empties.length){
       setStatus('Zagrywasz ' + cardName(res.card) + (res.closed ? ' i zamykasz stos!' : '.') +
         ' Kolumna jest pusta — uzupełnij ją kartą z ręki (to nie kończy tury).');
@@ -2524,7 +2922,7 @@ function handleButton(action){
     if (canDrawNow()) handleAction({ type:'deck' });
     else setStatus(state && state.phase === 'play'
       ? (options.drawMode === 'manual'
-          ? 'Dobierasz przed swoją turą (klikając stosik do dobrania) albo po zagraniu wszystkich kart z ręki na środek.'
+          ? 'Dobierasz przed swoją turą (po jednej karcie ze stosiku) albo po zagraniu wszystkich kart z ręki na środek.'
           : 'Dobierasz tylko po zagraniu wszystkich kart z ręki na środek. Rękę uzupełnisz do pięciu na początku następnej tury.')
       : statusText);
     refreshAll();
@@ -2559,6 +2957,13 @@ function handleButton(action){
   if (action === 'panelClose'){ setMenuContent(null); playSwish(0.6); refreshAll(); return; }
   if (action === 'updates'){ toggleUpdates(); return; }
   if (action === 'environment'){ toggleEnvironment(); return; }
+  if (action === 'gramophone'){ toggleMusic(); return; }
+  if (action === 'spotify'){
+    /* tylko tryb płaski: playlista użytkownika w nowej karcie */
+    window.open('https://open.spotify.com/playlist/37i9dQZEVXcHGelsOLiX5R', '_blank', 'noopener');
+    setStatus('Spotify otwarty w nowej karcie — wybierz swoją playlistę i włącz ją tam. W goglach gramofon gra wbudowaną muzykę przyciskiem on/off.');
+    return;
+  }
   if (action === 'exit'){ exitGame(); return; }
 }
 
@@ -2579,7 +2984,7 @@ function toggleDrawMode(){
     setStatus('Dobieranie automatyczne — ręka uzupełniona do pięciu. Twoja tura.');
   } else {
     setStatus(options.drawMode === 'manual'
-      ? 'Dobieranie manualne: przed swoją turą sam dobierasz karty do pięciu, klikając stosik do dobrania na środku stołu.'
+      ? 'Dobieranie manualne: przed swoją turą sam dobierasz karty do pięciu, po jednej na kliknięcie stosiku albo wzięcie jej prawym gripem.'
       : 'Dobieranie automatyczne: ręka sama uzupełnia się do pięciu na początku tury.');
   }
   refreshOptionLabels();
@@ -2703,10 +3108,14 @@ function buildControllers(){
       ensureAudio();
       if (this.userData.handedness === 'right'){ rightTriggerPress(this); return; }
       if (drag) return;
-      var action = pickFromController(this);
-      if (action) handleAction(action);
+      var hit = pickHitFromController(this);
+      if (!hit) return;
+      if (hit.action.type === 'button' && hit.action.action === 'panelClose')
+        beginPanelDrag(this, hit.point);
+      else handleAction(hit.action);
     });
     controller.addEventListener('selectend', function(){
+      if (panelDrag && panelDrag.controller === this) endPanelDrag();
       if (drag && drag.via === 'trigger' && this.userData.handedness === 'right')
         endDragFromController(this);
     });
@@ -3083,12 +3492,50 @@ function updateDropRing(){
   dropRing.material.color.setHex(legal ? 0x7ee2a0 : 0xe26a5a);
   dropRing.visible = true;
 }
+/* Przeciąganie panelu menu triggerem: przytrzymaj panel i przeciągnij
+   w górę/dół, żeby przewinąć treść (jak suwak). Krótkie kliknięcie bez
+   przeciągnięcia zamyka treść, jak dotąd. */
+function beginPanelDrag(controller, hitPoint){
+  panelDrag = { controller:controller, startY:hitPoint ? hitPoint.y : 0,
+    startScroll:menuScroll, moved:false };
+  return true;
+}
+function updatePanelDrag(){
+  if (!panelDrag || !panelDrag.controller) return;
+  var hit = pickHitFromController(panelDrag.controller);
+  var y = null;
+  if (hit && hit.object === menuPanel) y = hit.point.y;
+  else {
+    /* promień zjechał z panelu — licz z położenia kontrolera względem startu */
+    var pos = new THREE.Vector3();
+    panelDrag.controller.getWorldPosition(pos);
+    if (panelDrag.startCtlY == null) panelDrag.startCtlY = pos.y;
+    y = panelDrag.startY + (pos.y - panelDrag.startCtlY);
+  }
+  /* panel ma 2,03 m wysokości = 1600 px canvasu; treść podąża za ręką */
+  var delta = (y - panelDrag.startY) * (1600 / 2.03);
+  if (Math.abs(delta) > 14) panelDrag.moved = true;
+  if (panelDrag.moved){
+    menuScroll = panelDrag.startScroll + delta;
+    drawMenuPanel();
+  }
+}
+function endPanelDrag(){
+  if (!panelDrag) return false;
+  var wasMoved = panelDrag.moved;
+  panelDrag = null;
+  if (!wasMoved){ setMenuContent(null); playSwish(0.6); refreshAll(); }
+  return true;
+}
 /* Prawy trigger: na karcie zaczyna przenoszenie, na reszcie działa jak klik. */
 function rightTriggerPress(controller){
   if (drag) return;
-  var action = pickFromController(controller);
-  if (!action) return;
-  if (action.type === 'source') beginDrag(action, controller, 'trigger');
+  var hit = pickHitFromController(controller);
+  if (!hit) return;
+  var action = hit.action;
+  if (action.type === 'button' && action.action === 'panelClose')
+    beginPanelDrag(controller, hit.point);
+  else if (action.type === 'source') beginDrag(action, controller, 'trigger');
   else handleAction(action);
 }
 /* Prawy grip: chwyta wskazaną (podświetloną) kartę do prawej ręki;
@@ -3099,6 +3546,7 @@ function rightGripPress(controller){
   var action = pickFromController(controller);
   if (!action) return false;
   if (action.type === 'button'){ handleButton(action.action); return true; }
+  if (action.type === 'deck'){ handleAction(action); return true; }  // grip bierze jedną kartę ze stosiku
   if (!state || state.phase !== 'play' || action.type !== 'source') return false;
   return beginDrag(action, controller, 'grip');
 }
@@ -3252,14 +3700,27 @@ function animateMenuButtons(dt){
     btn.mesh.material.color.setHex(btn === hoveredButton ? 0x3d5c48 : 0x24352c);
   });
 }
-/* Pozycja karty przenoszonej triggerem (tryb na odległość, jak w pierwszych
-   wersjach): karta oddala się od gracza wzdłuż promienia kontrolera i unosi
-   nad stołem, więc można kłaść ją na kolumny i środek bez zbliżania ręki. */
+/* Pozycja karty przenoszonej triggerem (tryb na odległość): karta oddala się
+   od gracza wzdłuż promienia kontrolera i unosi nad stołem, ale sięga
+   MAKSYMALNIE do środka stołu (rząd środkowych stosów, TABLE_Z) — nigdy aż
+   do Marty, więc nie trzeba cofać ręki, żeby położyć ją na środek. Gdy
+   gracz stoi dalej od stołu, karta jest dalej od stołu (promień kończy się
+   przed środkiem); gdy podejdzie bliżej, zasięg nadal kończy się na środku
+   stołu. Promień przecinamy z płaszczyzną środka stołu, więc karta ślizga
+   się wzdłuż niej zamiast przeskakiwać. */
 function carryPose(controller, out){
   controller.updateWorldMatrix(true, false);
-  out.set(0, 0, -0.85).applyMatrix4(controller.matrixWorld);
+  var origin = new THREE.Vector3(), dir = new THREE.Vector3(0, 0, -1);
+  controller.getWorldPosition(origin);
+  dir.transformDirection(controller.matrixWorld);
+  var dist = 0.85;
+  if (dir.z < -0.02){
+    var tCenter = (TABLE_Z - origin.z) / dir.z;  // odległość do środka stołu
+    if (tCenter > 0) dist = Math.min(dist, Math.max(0.3, tCenter));
+  }
+  out.copy(origin).addScaledVector(dir, dist);
   out.x = clampNum(out.x, -0.82, 0.82);
-  out.z = clampNum(out.z, -1.28, 0.12);
+  out.z = clampNum(out.z, TABLE_Z, 0.12);
   out.y = clampNum(out.y, TABLE_Y + 0.07, 1.55);
   return out;
 }
@@ -3395,13 +3856,18 @@ function pollVrInput(dt){
       var trigPressed = !!(gp.buttons[0] && gp.buttons[0].pressed);
       var trigWas = !!vrPrevButtons['right:0'];
       vrPrevButtons['right:0'] = trigPressed;
-      if (trigPressed && !trigWas && !drag){
+      if (trigPressed && !trigWas && !drag && !panelDrag){
         ensureAudio();
-        var trigAction = pickFromController(controllerForHand('right'));
-        if (trigAction && trigAction.type === 'source')
-          beginDrag(trigAction, controllerForHand('right'), 'trigger');
-      } else if (!trigPressed && trigWas && drag && drag.via === 'trigger'){
-        endDragFromController(controllerForHand('right'));
+        var trigHit = pickHitFromController(controllerForHand('right'));
+        if (trigHit && trigHit.action.type === 'source')
+          beginDrag(trigHit.action, controllerForHand('right'), 'trigger');
+        else if (trigHit && trigHit.action.type === 'button' &&
+                 trigHit.action.action === 'panelClose')
+          beginPanelDrag(controllerForHand('right'), trigHit.point);
+      } else if (!trigPressed && trigWas){
+        if (panelDrag) endPanelDrag();
+        if (drag && drag.via === 'trigger')
+          endDragFromController(controllerForHand('right'));
       }
       /* prawy grip: trzymany chwyta wskazaną kartę do prawej ręki,
          puszczenie kładzie ją nad celem (zdarzenia squeeze działają
@@ -3451,10 +3917,16 @@ function pollFlatKeys(dt){
 function setupPointer(){
   var el = renderer.domElement;
   var downX = 0, downY = 0, dragging = false, moved = false;
+  var panelPointer = null;  // przeciąganie panelu menu w trybie płaskim
   el.addEventListener('pointerdown', function(e){
     ensureAudio();
     downX = e.clientX; downY = e.clientY;
     dragging = true; moved = false;
+    if (!renderer.xr.isPresenting){
+      var hit = pickHitFromPointer(e);
+      if (hit && hit.action.type === 'button' && hit.action.action === 'panelClose')
+        panelPointer = { startY:e.clientY, startScroll:menuScroll };
+    }
   });
   el.addEventListener('pointermove', function(e){
     if (!dragging){
@@ -3471,6 +3943,11 @@ function setupPointer(){
     }
     var dx = e.clientX - downX, dy = e.clientY - downY;
     if (Math.abs(dx) + Math.abs(dy) > 7) moved = true;
+    if (panelPointer && moved){
+      menuScroll = panelPointer.startScroll - (e.clientY - panelPointer.startY) * 2.4;
+      drawMenuPanel();
+      return;
+    }
     if (moved && !renderer.xr.isPresenting){
       lookYaw = Math.max(-0.65, Math.min(0.65, lookYaw - dx * 0.00045));
       lookPitch = Math.max(-0.35, Math.min(0.4, lookPitch + dy * 0.00035));
@@ -3480,13 +3957,21 @@ function setupPointer(){
   });
   el.addEventListener('pointerup', function(e){
     dragging = false;
+    var wasPanel = !!panelPointer;
+    panelPointer = null;
     if (moved) return;
+    if (wasPanel){ handleAction({ type:'button', action:'panelClose' }); return; }
     var action = pickFromPointer(e);
     if (action) handleAction(action);
   });
   el.addEventListener('pointerleave', function(){ setSpreadColumn(null); });
   el.addEventListener('wheel', function(e){
     if (renderer.xr.isPresenting) return;
+    var hit = pickHitFromPointer(e);
+    if (hit && hit.action.type === 'button' && hit.action.action === 'panelClose'){
+      scrollMenuPanel(e.deltaY * 1.6);
+      return;
+    }
     camDist = Math.max(0.72, Math.min(1.45, camDist + Math.sign(e.deltaY) * 0.07));
     positionFlatCamera();
   }, { passive:true });
@@ -3778,20 +4263,25 @@ function animate(){
           tmpQuat.setFromEuler(tmpEuler.set(-0.55, 0, 0));
           dragMesh.quaternion.slerp(tmpQuat, 0.32);
         }
-        /* Karta z wachlarza jest mała jak w wachlarzu i w miarę zbliżania
-           ręki do stołu proporcjonalnie rośnie do rozmiaru stołowego;
-           przy oddalaniu znad stołu płynnie wraca do rozmiaru wachlarzowego.
-           W trybie triggera karta wisi nad stołem w rozmiarze stołowym. */
-        var targetScale = 1;
-        if (drag.via === 'grip'){
-          var hAbove = dragMesh.position.y - TABLE_Y;
-          var f = clampNum((hAbove - 0.1) / 0.45, 0, 1);
-          targetScale = 1 - f * 0.42;  // 1,0 przy stole -> 0,58 wysoko (jak wachlarz)
-        }
+        /* Płynna zmiana rozmiaru w obie strony: karta z wachlarza jest mała
+           jak w wachlarzu i rośnie do rozmiaru stołowego przy zbliżaniu do
+           stołu, a trzymana pośrodku tak samo płynnie MALEJE z powrotem do
+           rozmiaru wachlarzowego, gdy zbliża się do wachlarza gracza (lewej
+           ręki albo odłożonego wachlarza na stole). */
+        var hAbove = dragMesh.position.y - TABLE_Y;
+        var fTable = drag.via === 'grip'
+          ? clampNum((hAbove - 0.1) / 0.45, 0, 1) : 0;
+        var fanCenter = tmpVecB.set(-0.46, TABLE_Y + 0.1, -0.15);
+        var leftCtl2 = leftControllerConnected();
+        if (handHeld && leftCtl2) leftCtl2.getWorldPosition(fanCenter);
+        var dFan = dragMesh.position.distanceTo(fanCenter);
+        var fFan = 1 - clampNum((dFan - 0.1) / 0.42, 0, 1);
+        var targetScale = 1 - Math.max(fTable, fFan) * 0.42;  // 1,0 stół -> 0,58 wachlarz
         dragMesh.scale.setScalar(dragMesh.scale.x + (targetScale - dragMesh.scale.x) * 0.22);
       }
     }
   }
+  if (panelDrag) updatePanelDrag();
   updateHoverHighlight();
   updatePointerTips();
   animateMenuButtons(dt);
@@ -3800,6 +4290,7 @@ function animate(){
      drobne gesty; w swojej turze jest bardziej ożywiona. */
   if (opponent){
     var excited = state && state.phase === 'ai';
+    var sipPose = updateMartaSip(nowMs);
     var breathe = Math.sin(t * 1.5);
     opponent.position.y = 0.48 + breathe * 0.004;
     if (opponentTorso){
@@ -3811,6 +4302,7 @@ function animate(){
       var lookCycle = t % 9;
       var lookAtPlayer = lookCycle > 6.8 && lookCycle < 8.4;
       var targetPitch = lookAtPlayer ? -0.02 : 0.22 + Math.sin(t * 0.7) * 0.05;
+      if (sipPose) targetPitch += sipPose.headTilt;
       var targetYaw = lookAtPlayer ? Math.sin(t * 0.9) * 0.08
         : Math.sin(t * 0.45) * 0.22;
       opponentHead.rotation.x += (targetPitch - opponentHead.rotation.x) * Math.min(1, dt * 3.5);
@@ -3826,9 +4318,24 @@ function animate(){
     });
     /* Lewa ręka Marty (opponentArmR, po prawej stronie gracza) spokojnie
        trzyma wachlarz; prawa (opponentArmL) wykłada karty na stół. */
-    if (opponentArmR) opponentArmR.rotation.x = -0.48 + Math.sin(t * 1.5) * 0.02;
-    if (opponent.userData.elbowR)
-      opponent.userData.elbowR.rotation.x = -1.5 + Math.cos(t * 1.5) * 0.03;
+    if (sipPose){
+      /* tura gracza: wachlarz leży na stole, lewa ręka przy filiżance */
+      var armK = Math.min(1, dt * 6);
+      if (opponentArmR){
+        opponentArmR.rotation.x += (sipPose.sx - opponentArmR.rotation.x) * armK;
+        opponentArmR.rotation.z += (sipPose.sz - opponentArmR.rotation.z) * armK;
+      }
+      if (opponent.userData.elbowR)
+        opponent.userData.elbowR.rotation.x +=
+          (sipPose.ex - opponent.userData.elbowR.rotation.x) * armK;
+    } else {
+      if (opponentArmR){
+        opponentArmR.rotation.x = -0.48 + Math.sin(t * 1.5) * 0.02;
+        opponentArmR.rotation.z += (0.18 - opponentArmR.rotation.z) * Math.min(1, dt * 6);
+      }
+      if (opponent.userData.elbowR)
+        opponent.userData.elbowR.rotation.x = -1.5 + Math.cos(t * 1.5) * 0.03;
+    }
     var reach = 0;
     opponent.position.z = -1.5;
     if (martaMove){
@@ -3865,15 +4372,20 @@ function animate(){
   /* para znad kawek: kłębki unoszą się, rosną i znikają w pętli */
   steamPuffs.forEach(function(p){
     var cyc = (t * 0.22 + p.phase) % 1;
+    var off = p.marta ? martaCupOffset : null;
     p.mesh.position.set(
-      p.x + Math.sin(p.drift + cyc * 5.2) * 0.012 * cyc,
-      TABLE_Y + 0.085 + cyc * 0.17,
-      p.z + Math.cos(p.drift + cyc * 4.1) * 0.01 * cyc);
+      p.x + (off ? off.x : 0) + Math.sin(p.drift + cyc * 5.2) * 0.012 * cyc,
+      TABLE_Y + 0.085 + (off ? off.y : 0) + cyc * 0.17,
+      p.z + (off ? off.z : 0) + Math.cos(p.drift + cyc * 4.1) * 0.01 * cyc);
     var sc = 0.5 + cyc * 1.1;
     p.mesh.scale.set(sc, sc * 1.35, sc);
     p.mesh.material.opacity = Math.sin(cyc * Math.PI) * 0.18;
   });
-  if (vinylRecord) vinylRecord.rotation.y -= dt * 1.6;  // płyta kręci się na gramofonie
+  if (vinylRecord && music.on) vinylRecord.rotation.y -= dt * 1.9;  // płyta kręci się, gdy gra
+  if (gramoTonearm){
+    var armTarget = music.on ? 0.42 : 0.65;
+    gramoTonearm.rotation.y += (armTarget - gramoTonearm.rotation.y) * Math.min(1, dt * 2.5);
+  }
   /* licznik czasu gry na panelu statystyk — odświeżany co sekundę */
   var secNow = Math.floor((Date.now() - gameStartedAt) / 1000);
   if (secNow !== animate._lastSec){ animate._lastSec = secNow; drawPanel(); }
@@ -3949,6 +4461,14 @@ window.__stosy = {
   updateColumnSpread:updateColumnSpread,
   get spreadColumn(){ return spreadColumn; },
   carryPose:carryPose,
+  toggleMusic:toggleMusic,
+  get musicOn(){ return music.on; },
+  scrollMenuPanel:scrollMenuPanel,
+  drawMenuPanel:drawMenuPanel,
+  get menuScroll(){ return menuScroll; },
+  get menuContentHeight(){ return menuContentHeight; },
+  scheduleMartaSip:scheduleMartaSip,
+  updateMartaSip:updateMartaSip,
   gripCarryPose:gripCarryPose,
   CENTER_X:CENTER_X,
   get handHeld(){ return handHeld; },
