@@ -91,7 +91,7 @@
 </div>
 
 <div class="hud" id="bottombar">
-  <div id="hint">Wybierz kartę z ręki, kolumny albo stosu do zejścia, potem cel na środku stołu. Turę kończysz kartą z ręki położoną na własną kolumnę. Przeciągnij pusty fragment sceny, żeby rozejrzeć się po pokoju.</div>
+  <div id="hint">Wybierz kartę z ręki, kolumny albo stosu do zejścia, potem cel na środku stołu. Turę kończysz kartą z ręki położoną na własną kolumnę. Przeciągnij pusty fragment sceny, żeby rozejrzeć się, a WASD/strzałkami przesuniesz kamerę (Q/E — wysokość). W VR poruszasz się lewą gałką, prawa obraca i zmienia wysokość, Y wraca do stołu.</div>
 </div>
 
 <div id="rules" role="dialog" aria-modal="true" aria-label="Zasady gry Stosy">
@@ -106,7 +106,7 @@
       <li>Wszystkie kolumny muszą być pełne na koniec tury. Uzupełnienie pustej kolumny nie kończy tury — trzeba jeszcze położyć jedną kartę.</li>
       <li>Ręka uzupełnia się do pięciu kart dopiero na początku następnej tury. Wyjątek: zagranie wszystkich kart z ręki na środek pozwala dobrać kolejne pięć i grać dalej.</li>
     </ul>
-    <p><b>W goglach:</b> celuj kontrolerem i zatwierdzaj triggerem. <b>Bez gogli:</b> klikaj albo dotykaj kart i celów na stole.</p>
+    <p><b>W goglach:</b> celuj kontrolerem i zatwierdzaj triggerem. Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca (skok co 30°), a w przód/tył podnosi i obniża pozycję. Przyciski: <b>Y</b> — powrót do stołu, <b>X</b> — zasady, <b>A</b> — potwierdź albo dobierz karty, <b>B</b> — nowa gra (dwa naciśnięcia). <b>Bez gogli:</b> klikaj albo dotykaj kart i celów na stole, kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</p>
     <button id="rulesClose" class="primary" type="button">Gram dalej</button>
   </div>
 </div>
@@ -119,6 +119,7 @@
       <li>Załóż Meta Quest 3 i otwórz w goglach przeglądarkę Meta Quest.</li>
       <li>Jeśli gra działa w ramce aplikacji, otwórz ją przyciskiem poniżej w nowej karcie — bez ramki przeglądarka pozwoli wejść w VR.</li>
       <li>W nowej karcie kliknij „Wejdź w VR” i potwierdź komunikat przeglądarki, jeśli się pokaże.</li>
+      <li>Po wejściu siedzisz odsunięty od stołu, z kartami przed sobą. Lewa gałka kontrolera porusza tobą swobodnie po pokoju, prawa obraca i zmienia wysokość pozycji, a przycisk Y w każdej chwili wraca do miejsca przy stole.</li>
     </ul>
     <p id="vrHelpDiag"></p>
     <button id="vrOpenTop" class="primary" type="button" style="display:none">Otwórz grę bez ramki (nowa karta)</button>
@@ -690,6 +691,7 @@ var buttonMeshes = [];
 var opponent, opponentEyes = [], opponentArmL, opponentArmR;
 var lampLight;
 var lookYaw = 0, lookPitch = 0, camDist = 1;
+var flatOffset = { x:0, y:0, z:0 };
 var hovered = null;
 
 function initScene(){
@@ -747,8 +749,12 @@ function positionFlatCamera(){
   camera.aspect = aspect;
   camera.updateProjectionMatrix();
   var base = portrait ? { y:1.74, z:1.22 } : { y:1.62, z:0.72 };
-  camera.position.set(Math.sin(lookYaw) * 0.55 * camDist, base.y + lookPitch * 0.5, base.z * camDist + Math.cos(lookYaw) * 0.12);
-  camera.lookAt(Math.sin(lookYaw) * -0.4, (portrait ? 1.02 : 0.72) + lookPitch * 0.35, TABLE_Z - 0.08);
+  camera.position.set(Math.sin(lookYaw) * 0.55 * camDist + flatOffset.x,
+    base.y + lookPitch * 0.5 + flatOffset.y,
+    base.z * camDist + Math.cos(lookYaw) * 0.12 + flatOffset.z);
+  camera.lookAt(Math.sin(lookYaw) * -0.4 + flatOffset.x,
+    (portrait ? 1.02 : 0.72) + lookPitch * 0.35 + flatOffset.y,
+    TABLE_Z - 0.08 + flatOffset.z);
 }
 function onResize(){
   renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1064,16 +1070,16 @@ function buildPlaceholders(){
 
 /* Panel informacyjny widoczny także w VR + przyciski 3D. */
 function buildPanelAndButtons(){
-  panelCanvas = makeCanvas(1024, 300);
+  panelCanvas = makeCanvas(1024, 400);
   panelCtx = panelCanvas.getContext('2d');
   panelTex = new THREE.CanvasTexture(panelCanvas);
   panelTex.colorSpace = THREE.SRGBColorSpace;
   panelTex.anisotropy = 4;
-  var frame = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.34, 0.03), mat(0x4a3420, 0.7));
+  var frame = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.44, 0.03), mat(0x4a3420, 0.7));
   frame.position.set(0, 1.62, -1.86);
   frame.rotation.x = 0.1;
   scene.add(frame);
-  panelMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.293),
+  panelMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.02, 0.398),
     new THREE.MeshBasicMaterial({ map:panelTex }));
   panelMesh.position.set(0, 1.62, -1.842);
   panelMesh.rotation.x = 0.1;
@@ -1134,23 +1140,27 @@ function drawPanel(){
   if (!panelCtx) return;
   var ctx = panelCtx;
   ctx.fillStyle = '#1b2620';
-  ctx.fillRect(0, 0, 1024, 300);
+  ctx.fillRect(0, 0, 1024, 400);
   ctx.strokeStyle = 'rgba(240,179,94,.65)'; ctx.lineWidth = 5;
-  ctx.strokeRect(10, 10, 1004, 280);
+  ctx.strokeRect(10, 10, 1004, 380);
   ctx.fillStyle = '#f0b35e';
   ctx.textAlign = 'center';
   ctx.font = 'bold 44px Georgia, serif';
-  ctx.fillText('STOSY', 512, 62);
+  ctx.fillText('STOSY', 512, 58);
   ctx.fillStyle = '#f3ead8';
   ctx.font = '37px Georgia, serif';
-  wrapText(ctx, statusText, 512, 128, 920, 46, 3);
+  wrapText(ctx, statusText, 512, 122, 920, 44, 3);
   if (state){
     ctx.font = '31px Georgia, serif';
     ctx.fillStyle = '#bcd2c2';
     ctx.fillText('Twój stos: ' + state.players[0].stock.length +
       '   •   Niesporczak: ' + state.players[1].stock.length +
-      '   •   Talia: ' + state.draw.length, 512, 268);
+      '   •   Talia: ' + state.draw.length, 512, 262);
   }
+  ctx.font = '25px Georgia, serif';
+  ctx.fillStyle = '#9fc3ae';
+  ctx.fillText('Lewa gałka: ruch  •  Prawa: obrót i wysokość  •  Trigger: wybór', 512, 316);
+  ctx.fillText('Y: do stołu  •  X: zasady  •  A: potwierdź/dobierz  •  B: nowa gra', 512, 354);
   panelTex.needsUpdate = true;
 }
 function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
@@ -1606,6 +1616,7 @@ function handleButton(action){
   if (action === 'new'){
     if (!newGameArmed){
       newGameArmed = true;
+      setStatus('Nowa gra? Naciśnij jeszcze raz (przycisk B w VR albo „Na pewno?”), żeby zacząć od nowa.');
       document.getElementById('newBtn').textContent = 'Na pewno? Kliknij jeszcze raz';
       setButtonLabel('new', 'Na pewno?', true);
       clearTimeout(newGameTimer);
@@ -1643,7 +1654,7 @@ function handleButton(action){
   }
   if (action === 'rules'){
     if (renderer.xr.isPresenting){
-      setStatus('Zasady: zejdź z 20 kart. Środek budujesz as→król, joker nie zastępuje asa. Turę kończy karta z ręki na kolumnę.');
+      setStatus('Zasady: zejdź z 20 kart, środek as→król, joker nie zastępuje asa, turę kończy karta z ręki na kolumnę. Y wraca do stołu.');
       refreshAll();
     } else {
       document.getElementById('rules').className = 'open';
@@ -1680,18 +1691,196 @@ function buildControllers(){
     var tip = new THREE.Mesh(new THREE.SphereGeometry(0.008, 10, 8),
       new THREE.MeshBasicMaterial({ color:0xf0b35e }));
     controller.add(tip);
+    controller.addEventListener('connected', function(e){
+      if (e.data && e.data.handedness) this.userData.handedness = e.data.handedness;
+    });
+    controller.addEventListener('disconnected', function(){
+      this.userData.handedness = null;
+    });
     controller.addEventListener('selectstart', function(){
       ensureAudio();
-      var origin = new THREE.Vector3(), dir = new THREE.Vector3();
-      this.getWorldPosition(origin);
-      this.getWorldDirection(dir);
-      dir.multiplyScalar(-1);
-      var action = pickFromRay(origin, dir);
+      var action = pickFromController(this);
       if (action) handleAction(action);
     });
     rig.add(controller);
     controllers.push(controller);
   }
+}
+
+/* ============================== RUCH I PRZYCISKI VR ==============================
+   Pozycja gracza to przesunięcie całego riga (kamera + kontrolery), stół stoi
+   w miejscu. Start i przycisk Y ustawiają głowę w VR_HOME — odsuniętą od stołu
+   tak, żeby karty w ręce, kolumny i środek były widoczne bez wychylania się.
+   Lewa gałka: płynny ruch względem kierunku patrzenia głowy.
+   Prawa gałka: w bok snap turn co 30°, w przód/tył wysokość pozycji.
+   Przyciski (mapowanie WebXR Questa): prawy A=4, B=5; lewy X=4, Y=5. */
+var VR_HOME = { x:0, y:1.45, z:0.58 };
+var MOVE_SPEED = 1.2;      // m/s
+var HEIGHT_SPEED = 0.55;   // m/s
+var vrPrevButtons = {};
+var snapState = { armed:true };
+var vrCalibrateIn = -1;    // klatki do ustawienia pozycji startowej po wejściu w VR
+var keysDown = {};
+var tmpVecA = new THREE.Vector3(), tmpVecB = new THREE.Vector3();
+
+function clampNum(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+/* Martwa strefa gałki z przeskalowaniem reszty zakresu do 0..1. */
+function dzAxis(v){
+  var dz = 0.18, a = Math.abs(v || 0);
+  if (a <= dz) return 0;
+  return Math.sign(v) * (a - dz) / (1 - dz);
+}
+/* Przesunięcie na klatkę: fx,fz = poziomy kierunek patrzenia, sx,sy = gałka
+   (sy ujemne = pchnięcie w przód). Zwraca {x,z} w metrach. */
+function stickMove(fx, fz, sx, sy, dt, speed){
+  var len = Math.hypot(fx, fz);
+  if (!len || !dt) return { x:0, z:0 };
+  fx /= len; fz /= len;
+  var ax = dzAxis(sx), ay = dzAxis(sy);
+  var rx = -fz, rz = fx;                 // wektor w prawo od kierunku patrzenia
+  var mx = fx * (-ay) + rx * ax;
+  var mz = fz * (-ay) + rz * ax;
+  var m = Math.hypot(mx, mz);
+  if (m > 1){ mx /= m; mz /= m; }
+  return { x:mx * speed * dt, z:mz * speed * dt };
+}
+/* Snap turn: jeden obrót o 30° na wychylenie, ponowne uzbrojenie po powrocie
+   gałki w okolice środka. Zwraca zmianę kąta riga (rad) albo 0. */
+function snapStep(state, x){
+  if (Math.abs(x) < 0.35) state.armed = true;
+  if (state.armed && Math.abs(x) > 0.65){
+    state.armed = false;
+    return x > 0 ? -Math.PI / 6 : Math.PI / 6;  // w prawo = obrót w prawo
+  }
+  return 0;
+}
+/* Transformacja riga, przy której głowa (pozycja lokalna headLocal, obrót
+   headYawLocal) ląduje dokładnie w target i patrzy w stronę stołu (-Z). */
+function rigHomeTransform(headLocal, headYawLocal, target){
+  var yaw = -headYawLocal;
+  var cos = Math.cos(yaw), sin = Math.sin(yaw);
+  return {
+    yaw:yaw,
+    x:target.x - (cos * headLocal.x + sin * headLocal.z),
+    y:target.y - headLocal.y,
+    z:target.z - (-sin * headLocal.x + cos * headLocal.z)
+  };
+}
+/* Pozycja riga po zmianie jego obrotu na newYaw, bez ruszania głowy w świecie. */
+function rigPosAfterYaw(headWorld, headLocal, newYaw){
+  var cos = Math.cos(newYaw), sin = Math.sin(newYaw);
+  return {
+    x:headWorld.x - (cos * headLocal.x + sin * headLocal.z),
+    z:headWorld.z - (-sin * headLocal.x + cos * headLocal.z)
+  };
+}
+function pickFromController(controller){
+  if (!controller) return null;
+  var origin = new THREE.Vector3(), dir = new THREE.Vector3();
+  controller.getWorldPosition(origin);
+  controller.getWorldDirection(dir);
+  dir.multiplyScalar(-1);
+  return pickFromRay(origin, dir);
+}
+function controllerForHand(hand){
+  for (var i = 0; i < controllers.length; i++)
+    if (controllers[i].userData.handedness === hand) return controllers[i];
+  return hand === 'right' ? controllers[1] : controllers[0];
+}
+/* Powrót do pozycji przy stole (start VR i przycisk Y). */
+function recenterVr(silent){
+  if (!renderer.xr.isPresenting) return false;
+  var head = camera.position;  // pozycja głowy w przestrzeni odniesienia
+  if (!head) return false;
+  /* Bez local-floor (przestrzeń local) początek układu jest na wysokości oczu,
+     więc y głowy oscyluje wokół 0 — wtedy rig podnosi głowę na VR_HOME.y. */
+  var headEff = { x:head.x, y:(head.y < 0.5 ? 0 : head.y), z:head.z };
+  tmpVecA.set(0, 0, -1).applyQuaternion(camera.quaternion);
+  var headYaw = (Math.abs(tmpVecA.x) + Math.abs(tmpVecA.z)) > 0.05
+    ? Math.atan2(-tmpVecA.x, -tmpVecA.z) : 0;
+  var t = rigHomeTransform(headEff, headYaw, VR_HOME);
+  rig.rotation.set(0, t.yaw, 0);
+  rig.position.set(clampNum(t.x, -2.3, 2.3), clampNum(t.y, -0.6, 1.5), clampNum(t.z, -2.1, 2.1));
+  if (!silent){
+    playClick();
+    setStatus('Jesteś z powrotem przy stole. Lewa gałka porusza tobą, prawa obraca i zmienia wysokość.');
+  }
+  return true;
+}
+function rotateRigAroundHead(deltaYaw){
+  camera.getWorldPosition(tmpVecB);
+  var newYaw = rig.rotation.y + deltaYaw;
+  var pos = rigPosAfterYaw(tmpVecB, camera.position, newYaw);
+  rig.rotation.y = newYaw;
+  rig.position.x = clampNum(pos.x, -2.3, 2.3);
+  rig.position.z = clampNum(pos.z, -2.1, 2.1);
+}
+/* Przycisk A: dobierz karty, gdy gra na to czeka, inaczej potwierdź cel prawego kontrolera. */
+function confirmWithRightController(){
+  if (canDrawNow()){ handleAction({ type:'deck' }); return; }
+  var action = pickFromController(controllerForHand('right'));
+  if (action) handleAction(action);
+}
+function pollVrInput(dt){
+  if (!renderer.xr.isPresenting || !dt) return;
+  var session = renderer.xr.getSession();
+  if (!session || !session.inputSources) return;
+  /* poziomy kierunek patrzenia głowy w świecie */
+  camera.getWorldDirection(tmpVecA);
+  var fx = tmpVecA.x, fz = tmpVecA.z;
+  if (Math.hypot(fx, fz) < 0.15){  // głowa skierowana pionowo w dół/górę
+    fx = -Math.sin(rig.rotation.y); fz = -Math.cos(rig.rotation.y);
+  }
+  for (var i = 0; i < session.inputSources.length; i++){
+    var src = session.inputSources[i];
+    var gp = src.gamepad;
+    if (!gp || (src.handedness !== 'left' && src.handedness !== 'right')) continue;
+    var hand = src.handedness;
+    /* gałka Questa: osie 2 i 3 (0 i 1 to dawny touchpad) */
+    var ax = gp.axes.length >= 4 ? gp.axes[2] : (gp.axes[0] || 0);
+    var ay = gp.axes.length >= 4 ? gp.axes[3] : (gp.axes[1] || 0);
+    if (hand === 'left'){
+      var mv = stickMove(fx, fz, ax, ay, dt, MOVE_SPEED);
+      if (mv.x || mv.z){
+        rig.position.x = clampNum(rig.position.x + mv.x, -2.3, 2.3);
+        rig.position.z = clampNum(rig.position.z + mv.z, -2.1, 2.1);
+      }
+    } else {
+      var deltaYaw = snapStep(snapState, ax);
+      if (deltaYaw){ rotateRigAroundHead(deltaYaw); playTone(520, 0, 0.07, 0.04); }
+      var vy = dzAxis(ay);
+      if (vy) rig.position.y = clampNum(rig.position.y - vy * HEIGHT_SPEED * dt, -0.9, 1.6);
+    }
+    /* przyciski A/B/X/Y: akcja tylko na zbocze naciśnięcia */
+    for (var b = 4; b <= 5; b++){
+      var pressed = !!(gp.buttons[b] && gp.buttons[b].pressed);
+      var key = hand + ':' + b;
+      var was = !!vrPrevButtons[key];
+      vrPrevButtons[key] = pressed;
+      if (!pressed || was) continue;
+      ensureAudio();
+      if (hand === 'right' && b === 4) confirmWithRightController();       // A
+      else if (hand === 'right' && b === 5) handleButton('new');            // B
+      else if (hand === 'left' && b === 4) handleButton('rules');           // X
+      else if (hand === 'left' && b === 5) recenterVr(false);               // Y
+    }
+  }
+}
+/* Tryb płaski: WASD/strzałki przesuwają kamerę, Q/E zmienia wysokość. */
+function pollFlatKeys(dt){
+  if (renderer.xr.isPresenting || !dt) return;
+  var sx = ((keysDown.KeyD || keysDown.ArrowRight) ? 1 : 0) - ((keysDown.KeyA || keysDown.ArrowLeft) ? 1 : 0);
+  var sy = ((keysDown.KeyS || keysDown.ArrowDown) ? 1 : 0) - ((keysDown.KeyW || keysDown.ArrowUp) ? 1 : 0);
+  var vy = (keysDown.KeyE ? 1 : 0) - (keysDown.KeyQ ? 1 : 0);
+  if (!sx && !sy && !vy) return;
+  camera.getWorldDirection(tmpVecA);
+  var fx = tmpVecA.x, fz = tmpVecA.z;
+  if (Math.hypot(fx, fz) < 0.15){ fx = 0; fz = -1; }
+  var mv = stickMove(fx, fz, sx, sy, dt, MOVE_SPEED);
+  flatOffset.x = clampNum(flatOffset.x + mv.x, -2.2, 2.2);
+  flatOffset.z = clampNum(flatOffset.z + mv.z, -1.8, 1.8);
+  flatOffset.y = clampNum(flatOffset.y + vy * HEIGHT_SPEED * dt, -0.7, 0.9);
+  positionFlatCamera();
 }
 
 function setupPointer(){
@@ -1767,6 +1956,12 @@ function setupHud(){
     setStatus('Poziom Niesporczaka: ' + labels[difficulty] + '.');
     refreshAll();
   });
+  document.addEventListener('keydown', function(e){
+    keysDown[e.code] = true;
+    if (e.code.indexOf('Arrow') === 0) e.preventDefault();
+  });
+  document.addEventListener('keyup', function(e){ delete keysDown[e.code]; });
+  window.addEventListener('blur', function(){ keysDown = {}; });
   document.addEventListener('keydown', function(e){
     if (!state || state.phase !== 'play') return;
     if (e.key >= '1' && e.key <= '9'){
@@ -1870,7 +2065,7 @@ function setupHud(){
       .then(startVrSession)
       .then(function(){
         vrMinimalNext = false;
-        setStatus('Jesteś przy stole. Celuj kontrolerem w kartę i zatwierdzaj triggerem. Turę kończysz kartą z ręki na własną kolumnę.');
+        setStatus('Jesteś przy stole. Lewa gałka: ruch, prawa: obrót i wysokość, Y: powrót do stołu. Trigger wybiera karty.');
         refreshAll();
       }).catch(function(err){
         var name = (err && err.name) ? err.name : 'błąd';
@@ -1889,7 +2084,17 @@ function setupHud(){
         vrBtn.textContent = 'Wejdź w VR';
       });
   });
+  renderer.xr.addEventListener('sessionstart', function(){
+    /* pozycję głowy znamy dopiero po pierwszych klatkach sesji */
+    vrCalibrateIn = 3;
+    vrPrevButtons = {};
+    snapState.armed = true;
+  });
   renderer.xr.addEventListener('sessionend', function(){
+    vrCalibrateIn = -1;
+    vrPrevButtons = {};
+    rig.position.set(0, 0, 0);
+    rig.rotation.set(0, 0, 0);
     positionFlatCamera();
     setStatus('Wróciłeś z VR. Gra toczy się dalej — możesz grać myszą lub dotykiem.');
     refreshAll();
@@ -1898,10 +2103,20 @@ function setupHud(){
 
 /* ============================== PĘTLA ============================== */
 var clockStart = performance.now();
+var lastFrameMs = 0;
 var tmpQuat = new THREE.Quaternion();
 var tmpEuler = new THREE.Euler();
 function animate(){
-  var t = (performance.now() - clockStart) / 1000;
+  var nowMs = performance.now();
+  var t = (nowMs - clockStart) / 1000;
+  var dt = lastFrameMs ? Math.min(0.05, (nowMs - lastFrameMs) / 1000) : 0.016;
+  lastFrameMs = nowMs;
+  if (renderer.xr.isPresenting){
+    if (vrCalibrateIn > 0 && --vrCalibrateIn === 0) recenterVr(true);
+    pollVrInput(dt);
+  } else {
+    pollFlatKeys(dt);
+  }
   /* karty płyną do swoich miejsc */
   Object.keys(cardTargets).forEach(function(id){
     var m = cardMeshes[id], target = cardTargets[id];
@@ -1953,7 +2168,16 @@ window.__stosy = {
   get state(){ return state; },
   newGame:newGame,
   handleAction:handleAction,
-  handleButton:handleButton
+  handleButton:handleButton,
+  dzAxis:dzAxis,
+  stickMove:stickMove,
+  snapStep:snapStep,
+  rigHomeTransform:rigHomeTransform,
+  rigPosAfterYaw:rigPosAfterYaw,
+  recenterVr:recenterVr,
+  pollVrInput:pollVrInput,
+  VR_HOME:VR_HOME,
+  get rig(){ return rig; }
 };
 })();
 </script>
