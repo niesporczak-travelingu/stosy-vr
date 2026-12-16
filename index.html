@@ -978,8 +978,8 @@ function buildOpponent(){
     var hand = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), belly);
     hand.position.y = -0.28;
     g.add(hand);
-    g.rotation.z = side * 0.5;
-    g.rotation.x = -0.7;
+    g.rotation.z = side * 0.38;
+    g.rotation.x = -1.02;
     opponent.add(g);
     return g;
   }
@@ -1197,10 +1197,13 @@ function ensureCardMesh(card){
   if (cardMeshes[card.id]) return cardMeshes[card.id];
   if (!cardGeo) cardGeo = makeCardGeometry();
   var atlas = cardAtlasTexture(card);
-  var material = new THREE.MeshStandardMaterial({ map:atlas, emissive:0x4d4d4d, emissiveMap:atlas, roughness:0.55 });
+  /* Materiał niezależny od światła: karty wyglądają jak nadruk w rozproszonym
+     świetle — lampa nad stołem nie daje na nich odblasków ani prześwietleń,
+     więc awersy są czytelne pod każdym kątem. Lekki ciepły odcień zamiast
+     czystej bieli, żeby nie raziły w ciemnym pokoju. */
+  var material = new THREE.MeshBasicMaterial({ map:atlas, color:0xf2ead9, toneMapped:false });
   var m = new THREE.Mesh(cardGeo, material);
   m.castShadow = true;
-  m.receiveShadow = true;
   m.userData.card = card;
   m.userData.mat = material;
   m.position.set(-0.545, TABLE_Y + 0.03, TABLE_Z);
@@ -1213,7 +1216,6 @@ function refreshCardFace(card){
   var m = ensureCardMesh(card);
   var atlas = cardAtlasTexture(card);
   m.userData.mat.map = atlas;
-  m.userData.mat.emissiveMap = atlas;
   m.userData.mat.needsUpdate = true;
 }
 
@@ -1282,8 +1284,10 @@ function layoutCards(snap){
           0.03 + Math.abs(t) * 0.035 + (sel ? 0.02 : 0),
           { x:-0.52, y:0, z:-t * 0.34 }, sel ? 1.16 : 1.08);
       } else {
-        setTarget(card, t * 0.5, 1.06 - Math.abs(t) * 0.03, -1.24 - Math.abs(t) * 0.03,
-          { x:0.5, y:Math.PI, z:t * 0.3 }, 1.08);
+        /* Wachlarz nisko nad stołem, w łapkach przed niesporczakiem —
+           odsunięty od pyska, żeby nie zasłaniał mu twarzy. */
+        setTarget(card, t * 0.44, 0.92 - Math.abs(t) * 0.03, -1.1 - Math.abs(t) * 0.03,
+          { x:0.42, y:Math.PI, z:t * 0.3 }, 1.08);
       }
     });
   });
@@ -1410,7 +1414,7 @@ function buildInteractables(){
   Object.keys(cardMeshes).forEach(function(id){
     var m = cardMeshes[id];
     m.userData.action = null;
-    if (m.userData.mat && m.userData.mat.emissive) m.userData.mat.emissive.setHex(0x4d4d4d);
+    if (m.userData.mat) m.userData.mat.color.setHex(0xf2ead9);
   });
   if (!state) return;
   var p = state.players[0];
@@ -1476,7 +1480,7 @@ function buildInteractables(){
   var selCard = selectedCard();
   if (selCard && state.phase === 'play'){
     var m2 = ensureCardMesh(selCard);
-    m2.userData.mat.emissive.setHex(0xcc8833);
+    m2.userData.mat.color.setHex(0xffb45e);
   }
 }
 
@@ -2138,8 +2142,8 @@ function animate(){
     opponent.rotation.y = Math.sin(t * 0.5) * 0.06;
     var blink = (t % 3.7) > 3.58 ? 0.12 : 1;
     opponentEyes.forEach(function(e){ e.scale.y = blink; });
-    if (opponentArmL) opponentArmL.rotation.x = -0.7 + Math.sin(t * (excited ? 4 : 1.4)) * (excited ? 0.3 : 0.07);
-    if (opponentArmR) opponentArmR.rotation.x = -0.7 + Math.cos(t * (excited ? 4 : 1.4)) * (excited ? 0.3 : 0.07);
+    if (opponentArmL) opponentArmL.rotation.x = -1.02 + Math.sin(t * (excited ? 4 : 1.4)) * (excited ? 0.3 : 0.07);
+    if (opponentArmR) opponentArmR.rotation.x = -1.02 + Math.cos(t * (excited ? 4 : 1.4)) * (excited ? 0.3 : 0.07);
     if (state && state.phase === 'over'){
       opponent.rotation.z = state.winner === 1 ? Math.sin(t * 5) * 0.08 : 0.1;
     } else opponent.rotation.z = 0;
