@@ -91,7 +91,7 @@
 </div>
 
 <div class="hud" id="bottombar">
-  <div id="hint">Wybierz kartę z ręki, kolumny albo stosu do zejścia, potem cel na środku stołu. Turę kończysz kartą z ręki położoną na własną kolumnę. Przeciągnij pusty fragment sceny, żeby rozejrzeć się, a WASD/strzałkami przesuniesz kamerę (Q/E — wysokość). W VR poruszasz się lewą gałką, prawa obraca i zmienia wysokość, Y wraca do stołu.</div>
+  <div id="hint">Wybierz kartę z ręki, kolumny albo stosu do zejścia, potem cel na środku stołu. Turę kończysz kartą z ręki położoną na własną kolumnę. Przeciągnij pusty fragment sceny, żeby rozejrzeć się, a WASD/strzałkami przesuniesz kamerę (Q/E — wysokość). W VR lewy grip trzyma karty w lewej ręce (puszczenie odkłada je na stół koszulkami do góry), prawym triggerem przenosisz kartę nad cel, lewa gałka porusza tobą, prawa obraca i zmienia wysokość, Y wraca do stołu.</div>
 </div>
 
 <div id="rules" role="dialog" aria-modal="true" aria-label="Zasady gry Stosy">
@@ -106,7 +106,7 @@
       <li>Wszystkie kolumny muszą być pełne na koniec tury. Uzupełnienie pustej kolumny nie kończy tury — trzeba jeszcze położyć jedną kartę.</li>
       <li>Ręka uzupełnia się do pięciu kart dopiero na początku następnej tury. Wyjątek: zagranie wszystkich kart z ręki na środek pozwala dobrać kolejne pięć i grać dalej.</li>
     </ul>
-    <p><b>W goglach:</b> celuj kontrolerem i zatwierdzaj triggerem. Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca (skok co 30°), a w przód/tył podnosi i obniża pozycję. Przyciski: <b>Y</b> — powrót do stołu, <b>X</b> — zasady, <b>A</b> — potwierdź albo dobierz karty, <b>B</b> — nowa gra (dwa naciśnięcia). <b>Bez gogli:</b> klikaj albo dotykaj kart i celów na stole, kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</p>
+    <p><b>W goglach:</b> przytrzymaj <b>lewy grip</b> (przycisk pod środkowym palcem), żeby trzymać wachlarz kart w lewej ręce — puszczenie gripa odkłada karty na stół koszulkami do góry, jak w prawdziwej grze. Kartę zagrywasz <b>prawym triggerem</b>: wciśnij go na karcie z ręki, kolumny albo stosu do zejścia, trzymając przenieś ją nad podświetlony cel i puść; poza legalnym celem karta wraca na swoje miejsce. Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca (skok co 30°), a w przód/tył podnosi i obniża pozycję. Przyciski: <b>Y</b> — powrót do stołu, <b>X</b> — zasady, <b>A</b> — potwierdź albo dobierz karty, <b>B</b> — nowa gra (dwa naciśnięcia). <b>Bez gogli:</b> klikaj albo dotykaj kart i celów na stole, kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</p>
     <button id="rulesClose" class="primary" type="button">Gram dalej</button>
   </div>
 </div>
@@ -119,7 +119,7 @@
       <li>Załóż Meta Quest 3 i otwórz w goglach przeglądarkę Meta Quest.</li>
       <li>Jeśli gra działa w ramce aplikacji, otwórz ją przyciskiem poniżej w nowej karcie — bez ramki przeglądarka pozwoli wejść w VR.</li>
       <li>W nowej karcie kliknij „Wejdź w VR” i potwierdź komunikat przeglądarki, jeśli się pokaże.</li>
-      <li>Po wejściu siedzisz odsunięty od stołu, z kartami przed sobą. Lewa gałka kontrolera porusza tobą swobodnie po pokoju, prawa obraca i zmienia wysokość pozycji, a przycisk Y w każdej chwili wraca do miejsca przy stole.</li>
+      <li>Po wejściu siedzisz odsunięty od stołu, a twoje karty leżą przed tobą koszulkami do góry. Przytrzymaj lewy grip, żeby podnieść je do ręki, a prawym triggerem chwytaj i przenoś karty nad cele. Lewa gałka kontrolera porusza tobą swobodnie po pokoju, prawa obraca i zmienia wysokość pozycji, a przycisk Y w każdej chwili wraca do miejsca przy stole.</li>
     </ul>
     <p id="vrHelpDiag"></p>
     <button id="vrOpenTop" class="primary" type="button" style="display:none">Otwórz grę bez ramki (nowa karta)</button>
@@ -179,6 +179,7 @@ function canPlayCenter(card, pile){
 }
 
 function newGame(){
+  drag = null;
   var deck = shuffle(buildDeck());
   var players = [
     { stock:[], columns:[[],[],[],[]], hand:[] },
@@ -200,7 +201,8 @@ function newGame(){
     winner: -1,
     moves: 0
   };
-  setStatus('Twoja tura. Zejdź ze swojego stosu (po prawej) — buduj środek od asa do króla.');
+  setStatus('Twoja tura. Zejdź ze swojego stosu (po lewej) — buduj środek od asa do króla.' +
+    (renderer && renderer.xr && renderer.xr.isPresenting ? ' Przytrzymaj lewy grip, żeby podnieść karty.' : ''));
   refreshAll(true);
 }
 
@@ -693,6 +695,9 @@ var lampLight;
 var lookYaw = 0, lookPitch = 0, camDist = 1;
 var flatOffset = { x:0, y:0, z:0 };
 var hovered = null;
+var handHeld = false;      // lewy grip trzymany: wachlarz kart w lewej ręce (VR)
+var drag = null;           // karta przenoszona prawym triggerem: {kind,index,cardId,controller}
+var gripHintShown = false;
 
 function initScene(){
   scene = new THREE.Scene();
@@ -1043,7 +1048,7 @@ function buildPlaceholders(){
       placeholders.columns[pl].push(cp);
     }
     var sp = placeholderMesh(CARD_W + 0.01, CARD_H + 0.01);
-    sp.position.set(pl === 0 ? 0.545 : -0.545, TABLE_Y + 0.007, pl === 0 ? -0.335 : -0.905);
+    sp.position.set(-0.545, TABLE_Y + 0.007, pl === 0 ? -0.335 : -0.905);
     placeholders.stock[pl] = sp;
   }
   var dp = placeholderMesh(CARD_W + 0.01, CARD_H + 0.01);
@@ -1052,6 +1057,32 @@ function buildPlaceholders(){
   var rp = placeholderMesh(CARD_W + 0.01, CARD_H + 0.01);
   rp.position.set(0.545, TABLE_Y + 0.007, TABLE_Z);
   placeholders.recycle = rp;
+
+  /* ramka miejsca, w którym karty gracza leżą koszulkami do góry (VR) */
+  var hc = makeCanvas(576, 192), hctx = hc.getContext('2d');
+  hctx.fillStyle = 'rgba(255,255,255,.04)';
+  roundRect(hctx, 8, 8, 560, 176, 28); hctx.fill();
+  hctx.strokeStyle = 'rgba(243,234,216,.45)'; hctx.lineWidth = 4;
+  hctx.setLineDash([16, 12]);
+  roundRect(hctx, 8, 8, 560, 176, 28); hctx.stroke();
+  hctx.setLineDash([]);
+  hctx.fillStyle = 'rgba(243,234,216,.8)';
+  hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+  hctx.font = 'bold 46px Georgia, serif';
+  hctx.fillText('Twoje karty', 288, 66);
+  hctx.font = '38px Georgia, serif';
+  hctx.fillStyle = 'rgba(240,179,94,.9)';
+  hctx.fillText('lewy grip podnosi', 288, 128);
+  var htex = new THREE.CanvasTexture(hc);
+  htex.colorSpace = THREE.SRGBColorSpace;
+  var handFrame = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.193),
+    new THREE.MeshBasicMaterial({ map:htex, transparent:true, depthWrite:false }));
+  handFrame.rotation.x = -Math.PI / 2;
+  handFrame.position.set(0, TABLE_Y + 0.006, -0.185);
+  handFrame.renderOrder = 1;
+  handFrame.visible = false;
+  scene.add(handFrame);
+  placeholders.handFrame = handFrame;
 
   /* pierścienie podświetlenia celów */
   var ringGeo = new THREE.RingGeometry(0.075, 0.088, 36);
@@ -1159,8 +1190,8 @@ function drawPanel(){
   }
   ctx.font = '25px Georgia, serif';
   ctx.fillStyle = '#9fc3ae';
-  ctx.fillText('Lewa gałka: ruch  •  Prawa: obrót i wysokość  •  Trigger: wybór', 512, 316);
-  ctx.fillText('Y: do stołu  •  X: zasady  •  A: potwierdź/dobierz  •  B: nowa gra', 512, 354);
+  ctx.fillText('Lewy grip: karty w ręce  •  Prawy trigger: przenieś kartę', 512, 316);
+  ctx.fillText('Gałki: ruch / obrót i wysokość  •  Y: stół  •  X: zasady  •  A: dobierz  •  B: nowa', 512, 354);
   panelTex.needsUpdate = true;
 }
 function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
@@ -1224,6 +1255,7 @@ var FLAT_UP_OPP = { x:-Math.PI / 2, y:0, z:Math.PI };
 var FACE_DOWN = { x:Math.PI / 2, y:0, z:0 };
 
 function setTarget(card, x, y, z, rot, scale){
+  if (drag && drag.cardId === card.id) return;  // przenoszona karta podąża za wskaźnikiem
   cardTargets[card.id] = {
     pos:new THREE.Vector3(x, y, z),
     rot:new THREE.Euler(rot.x, rot.y, rot.z),
@@ -1268,7 +1300,7 @@ function layoutCards(snap){
       });
     });
     /* stos do zejścia */
-    var stockX = mine ? 0.545 : -0.545;
+    var stockX = -0.545;  // oba stosy do zejścia po lewej, symetrycznie względem środka stołu
     p.stock.forEach(function(card, idx){
       var isTop = idx === p.stock.length - 1;
       setTarget(card, stockX, TABLE_Y + 0.012 + idx * 0.0009, colZ,
@@ -1279,10 +1311,24 @@ function layoutCards(snap){
     p.hand.forEach(function(card, idx){
       var t = n === 1 ? 0 : (idx / (n - 1) - 0.5);
       if (mine){
-        var sel = state.selected && state.selected.kind === 'hand' && state.selected.index === idx;
-        setTarget(card, t * 0.52, 0.9 - Math.abs(t) * 0.035 + (sel ? 0.045 : 0),
-          0.03 + Math.abs(t) * 0.035 + (sel ? 0.02 : 0),
-          { x:-0.52, y:0, z:-t * 0.34 }, sel ? 1.16 : 1.08);
+        var inVr = !!(renderer && renderer.xr && renderer.xr.isPresenting);
+        var isDragged = !!(drag && drag.cardId === card.id);
+        if (inVr && handHeld){
+          /* Wachlarz podąża za lewym kontrolerem — pozycję ustawia pętla
+             animacji, więc karta nie dostaje stałego celu na stole. */
+        } else if (inVr){
+          /* Odłożone karty: wachlarz koszulkami do góry w ramce przed graczem,
+             awersów nie widać, dopóki lewy grip ich nie podniesie. */
+          if (!isDragged)
+            setTarget(card, t * 0.44, TABLE_Y + 0.02 + idx * 0.0013,
+              -0.185 + Math.abs(t) * 0.02,
+              { x:Math.PI / 2, y:0, z:t * 0.22 }, 1.08);
+        } else if (!isDragged) {
+          var sel = state.selected && state.selected.kind === 'hand' && state.selected.index === idx;
+          setTarget(card, t * 0.52, 0.9 - Math.abs(t) * 0.035 + (sel ? 0.045 : 0),
+            0.03 + Math.abs(t) * 0.035 + (sel ? 0.02 : 0),
+            { x:-0.52, y:0, z:-t * 0.34 }, sel ? 1.16 : 1.08);
+        }
       } else {
         /* Wachlarz nisko nad stołem, w łapkach przed niesporczakiem —
            odsunięty od pyska, żeby nie zasłaniał mu twarzy. */
@@ -1292,7 +1338,7 @@ function layoutCards(snap){
     });
   });
   /* wybrane karty z kolumny/stosu unoszą się */
-  if (state.selected && state.phase === 'play'){
+  if (state.selected && state.phase === 'play' && !drag){
     var selCard = selectedCard();
     if (selCard && state.selected.kind !== 'hand'){
       var t = cardTargets[selCard.id];
@@ -1391,6 +1437,9 @@ function refreshAll(snap){
   if (canDrawNow()) ring(-0.545, TABLE_Z);
   for (; ringIdx < highlightRings.length; ringIdx++) highlightRings[ringIdx].visible = false;
 
+  if (placeholders.handFrame)
+    placeholders.handFrame.visible = !!(renderer && renderer.xr && renderer.xr.isPresenting &&
+      !handHeld && state.players[0].hand.length);
   buildInteractables();
   updateHud();
   drawPanel();
@@ -1476,9 +1525,15 @@ function buildInteractables(){
     interactables.push(b.mesh);
     interactables.push(b.face);
   });
-  /* podświetlenie wybranej karty */
+  if (drag){
+    var dragId = drag.cardId;
+    interactables = interactables.filter(function(o){
+      return !(o.userData.card && o.userData.card.id === dragId);
+    });
+  }
+  /* podświetlenie wybranej karty (przenoszona zostaje w naturalnych kolorach) */
   var selCard = selectedCard();
-  if (selCard && state.phase === 'play'){
+  if (selCard && state.phase === 'play' && !(drag && drag.cardId === selCard.id)){
     var m2 = ensureCardMesh(selCard);
     m2.userData.mat.color.setHex(0xffb45e);
   }
@@ -1508,6 +1563,13 @@ function handleAction(action){
       setStatus('Dobrałeś ' + n + ' kart. Graj dalej — turę kończysz kartą z ręki na kolumnę.');
       refreshAll();
     }
+    return;
+  }
+
+  if (action.type === 'source' && action.kind === 'hand' &&
+      renderer && renderer.xr && renderer.xr.isPresenting && !handHeld){
+    setStatus('Karty leżą koszulkami do góry. Przytrzymaj lewy grip, żeby podnieść je i zobaczyć awersy.');
+    refreshAll();
     return;
   }
 
@@ -1658,7 +1720,7 @@ function handleButton(action){
   }
   if (action === 'rules'){
     if (renderer.xr.isPresenting){
-      setStatus('Zasady: zejdź z 20 kart, środek as→król, joker nie zastępuje asa, turę kończy karta z ręki na kolumnę. Y wraca do stołu.');
+      setStatus('Zasady: zejdź z 20 kart, środek as→król, joker nie zastępuje asa, turę kończy karta z ręki na kolumnę. Lewy grip trzyma karty w ręce, prawym triggerem przenosisz kartę nad cel.');
       refreshAll();
     } else {
       document.getElementById('rules').className = 'open';
@@ -1699,12 +1761,26 @@ function buildControllers(){
       if (e.data && e.data.handedness) this.userData.handedness = e.data.handedness;
     });
     controller.addEventListener('disconnected', function(){
+      if (this.userData.handedness === 'left') setHandHeld(false);
+      if (this.userData.handedness === 'right' && drag) cancelDrag(true);
       this.userData.handedness = null;
     });
     controller.addEventListener('selectstart', function(){
       ensureAudio();
+      if (this.userData.handedness === 'right'){ rightTriggerPress(this); return; }
+      if (drag) return;
       var action = pickFromController(this);
       if (action) handleAction(action);
+    });
+    controller.addEventListener('selectend', function(){
+      if (drag && this.userData.handedness === 'right') endDragFromController(this);
+    });
+    /* Grip (przycisk pod środkowym palcem): lewy trzyma wachlarz kart. */
+    controller.addEventListener('squeezestart', function(){
+      if (this.userData.handedness === 'left'){ ensureAudio(); setHandHeld(true); }
+    });
+    controller.addEventListener('squeezeend', function(){
+      if (this.userData.handedness === 'left') setHandHeld(false);
     });
     rig.add(controller);
     controllers.push(controller);
@@ -1791,6 +1867,186 @@ function controllerForHand(hand){
     if (controllers[i].userData.handedness === hand) return controllers[i];
   return hand === 'right' ? controllers[1] : controllers[0];
 }
+
+/* ============================== KARTY W RĘCE I PRZENOSZENIE (VR) ==============================
+   Lewy grip: wachlarz kart przy lewym kontrolerze, awersami do gracza;
+   puszczenie odkłada karty koszulkami do góry w ramce przed graczem.
+   Prawy trigger: wciśnięty na karcie przykleja ją do wskaźnika — karta
+   unosi się nad miejscem stołu, w które celuje promień, i podąża za nim,
+   dopóki trigger jest trzymany. Puszczenie nad legalnym celem kładzie kartę,
+   poza nim karta wraca na swoje miejsce. Reguły gry sprawdza handleAction,
+   więc nielegalny ruch nigdy nie przechodzi. */
+function leftControllerConnected(){
+  for (var i = 0; i < controllers.length; i++)
+    if (controllers[i].userData.handedness === 'left') return controllers[i];
+  return null;
+}
+function setHandHeld(v){
+  v = !!v;
+  if (handHeld === v) return false;
+  handHeld = v;
+  if (!v && state && state.selected && state.selected.kind === 'hand' && !drag)
+    state.selected = null;  // odłożonych kart nie widać, więc wybór traci sens
+  if (state && state.players[0].hand.length) playSwish();
+  if (v && !gripHintShown){
+    gripHintShown = true;
+    setStatus('Karty masz w lewej ręce. Prawym triggerem chwyć kartę, przenieś ją nad podświetlony cel i puść trigger. Puszczenie lewego gripa odkłada karty koszulkami do góry.');
+  }
+  if (state) refreshAll();
+  return true;
+}
+function cardFromSource(source){
+  if (!state || !source) return null;
+  var p = state.players[0];
+  if (source.kind === 'hand') return p.hand[source.index] || null;
+  if (source.kind === 'column') return top(p.columns[source.index]);
+  if (source.kind === 'stock') return top(p.stock);
+  return null;
+}
+function beginDrag(source, controller){
+  if (!state || state.phase !== 'play' || drag) return false;
+  var card = cardFromSource(source);
+  if (!card) return false;
+  if (source.kind === 'hand' && renderer && renderer.xr && renderer.xr.isPresenting && !handHeld){
+    setStatus('Karty leżą koszulkami do góry. Przytrzymaj lewy grip, żeby podnieść je i zobaczyć awersy.');
+    refreshAll();
+    return false;
+  }
+  drag = { kind:source.kind, index:source.index, cardId:card.id,
+           controller:controller || controllerForHand('right') };
+  state.selected = { kind:source.kind, index:source.index };
+  playClick();
+  setStatus('Trzymasz ' + cardName(card) + '. Przenieś ją nad podświetlony cel i puść trigger — poza legalnym celem karta wróci na swoje miejsce.');
+  refreshAll();
+  return true;
+}
+function cancelDrag(refresh){
+  if (!drag) return false;
+  drag = null;
+  if (state) state.selected = null;
+  if (refresh && state) refreshAll();
+  return true;
+}
+/* Cel upuszczenia z promienia: najpierw trafiony obiekt, potem najbliższy
+   cel w okolicy punktu, w który promień trafia w blat (wybaczające celowanie). */
+function dropTargetFromRay(origin, direction){
+  if (!drag) return null;
+  var action = pickFromRay(origin, direction);
+  if (action){
+    if (action.type === 'center') return { type:'center', index:action.index };
+    if (action.type === 'column' && action.player === 0 && drag.kind === 'hand')
+      return { type:'column', index:action.index };
+    if (action.type === 'source' && action.kind === 'column' && drag.kind === 'hand')
+      return { type:'column', index:action.index };
+    return null;  // przycisk, talia, własny stos itp. — karta wraca
+  }
+  if (direction.y > -0.04) return null;
+  var t = (TABLE_Y + 0.01 - origin.y) / direction.y;
+  if (t < 0.15 || t > 3) return null;
+  var px = origin.x + direction.x * t, pz = origin.z + direction.z * t;
+  var best = null, bestDist = 0.17;
+  state.center.forEach(function(pile, i){
+    var d = Math.hypot(px - CENTER_X[i], pz - TABLE_Z);
+    if (d < bestDist){ bestDist = d; best = { type:'center', index:i }; }
+  });
+  if (drag.kind === 'hand'){
+    state.players[0].columns.forEach(function(col, i){
+      var step = col.length > 6 ? Math.min(0.03, 0.17 / col.length) : 0.03;
+      var topZ = -0.335 + Math.max(0, col.length - 1) * step;
+      var d = Math.min(Math.hypot(px - CENTER_X[i], pz - (-0.335)),
+                       Math.hypot(px - CENTER_X[i], pz - topZ));
+      if (d < bestDist){ bestDist = d; best = { type:'column', index:i }; }
+    });
+  }
+  return best;
+}
+function endDrag(target){
+  if (!drag) return false;
+  var source = drag;
+  drag = null;
+  var card = cardFromSource(source);
+  if (target && target.type === 'center' && card){
+    if (canPlayCenter(card, state.center[target.index])){
+      handleAction({ type:'center', index:target.index });
+      return true;
+    }
+    var need = neededFor(state.center[target.index]);
+    state.selected = null;
+    setStatus((card.value === 0 && need === 1
+      ? 'Joker nie otwiera stosu i nie zastępuje asa. Tu potrzebny jest as.'
+      : 'Tu potrzebna jest karta ' + VALUES[need - 1] + ', a trzymana to ' + cardName(card) + '.') +
+      ' Karta wraca na swoje miejsce.');
+    playTone(196, 0, 0.18, 0.07);
+    refreshAll();
+    return false;
+  }
+  if (target && target.type === 'column' && source.kind === 'hand' && card){
+    handleAction({ type:'column', index:target.index, player:0 });
+    if (state.selected){  // np. pusta kolumna do uzupełnienia — ruch odrzucony
+      state.selected = null;
+      refreshAll();
+      return false;
+    }
+    return true;
+  }
+  state.selected = null;
+  setStatus('Karta wraca na swoje miejsce. Chwyć ją prawym triggerem i przenieś nad podświetlony cel.');
+  refreshAll();
+  return false;
+}
+function endDragFromController(controller){
+  if (!drag || !controller) return false;
+  var origin = new THREE.Vector3(), dir = new THREE.Vector3();
+  controller.getWorldPosition(origin);
+  controller.getWorldDirection(dir);
+  dir.multiplyScalar(-1);
+  return endDrag(dropTargetFromRay(origin, dir));
+}
+/* Prawy trigger: na karcie zaczyna przenoszenie, na reszcie działa jak klik. */
+function rightTriggerPress(controller){
+  if (drag) return;
+  var action = pickFromController(controller);
+  if (!action) return;
+  if (action.type === 'source') beginDrag(action, controller);
+  else handleAction(action);
+}
+/* Pozycja przenoszonej karty: unosi się nad punktem blatu, w który celuje
+   promień prawego kontrolera — widać dokładnie, gdzie karta spadnie. */
+function carryPose(controller, out){
+  var origin = new THREE.Vector3(), dir = new THREE.Vector3();
+  controller.getWorldPosition(origin);
+  controller.getWorldDirection(dir);
+  dir.multiplyScalar(-1);
+  if (dir.y < -0.04){
+    var t = (TABLE_Y + 0.01 - origin.y) / dir.y;
+    if (t > 0.15 && t < 3){
+      out.copy(origin).addScaledVector(dir, t);
+      out.x = clampNum(out.x, -0.82, 0.82);
+      out.z = clampNum(out.z, -1.08, -0.13);
+      out.y = TABLE_Y + 0.21;
+      return out;
+    }
+  }
+  out.copy(origin).addScaledVector(dir, 0.62);
+  out.x = clampNum(out.x, -0.85, 0.85);
+  out.z = clampNum(out.z, -1.1, 0.05);
+  out.y = Math.max(out.y, TABLE_Y + 0.18);
+  return out;
+}
+/* Poza karty w wachlarzu przy lewym kontrolerze: awers do gracza, lekki
+   wachlarz i pochylenie, karty powiększone dla czytelności (skala w pętli). */
+var tmpFanLocal = null, tmpFanQuat = null;
+function heldFanPose(idx, n, controller, outPos, outQuat){
+  if (!tmpFanLocal){ tmpFanLocal = new THREE.Vector3(); tmpFanQuat = new THREE.Quaternion(); }
+  var t = n === 1 ? 0 : (idx / (n - 1) - 0.5);
+  tmpFanLocal.set(t * 0.32, 0.035 - Math.abs(t) * 0.035,
+    -0.075 - Math.abs(t) * 0.025 + idx * 0.0016);
+  controller.updateWorldMatrix(true, false);
+  outPos.copy(tmpFanLocal).applyMatrix4(controller.matrixWorld);
+  controller.getWorldQuaternion(tmpFanQuat);
+  outQuat.setFromEuler(new THREE.Euler(-0.38, 0, -t * 0.36));
+  outQuat.premultiply(tmpFanQuat);
+}
 /* Powrót do pozycji przy stole (start VR i przycisk Y). */
 function recenterVr(silent){
   if (!renderer.xr.isPresenting) return false;
@@ -1854,6 +2110,26 @@ function pollVrInput(dt){
       if (deltaYaw){ rotateRigAroundHead(deltaYaw); playTone(520, 0, 0.07, 0.04); }
       var vy = dzAxis(ay);
       if (vy) rig.position.y = clampNum(rig.position.y - vy * HEIGHT_SPEED * dt, -0.9, 1.6);
+    }
+    if (hand === 'left'){
+      /* grip: poziom przycisku 1 trzyma wachlarz w ręce (zdarzenia squeeze
+         działają równolegle, setHandHeld jest idempotentne) */
+      var gripPressed = !!(gp.buttons[1] && gp.buttons[1].pressed);
+      if (gripPressed !== handHeld){ ensureAudio(); setHandHeld(gripPressed); }
+    } else {
+      /* prawy trigger: zbocza zaczynają/kończą przenoszenie karty;
+         kliknięcia przycisków obsługuje zdarzenie selectstart */
+      var trigPressed = !!(gp.buttons[0] && gp.buttons[0].pressed);
+      var trigWas = !!vrPrevButtons['right:0'];
+      vrPrevButtons['right:0'] = trigPressed;
+      if (trigPressed && !trigWas && !drag){
+        ensureAudio();
+        var trigAction = pickFromController(controllerForHand('right'));
+        if (trigAction && trigAction.type === 'source')
+          beginDrag(trigAction, controllerForHand('right'));
+      } else if (!trigPressed && trigWas && drag){
+        endDragFromController(controllerForHand('right'));
+      }
     }
     /* przyciski A/B/X/Y: akcja tylko na zbocze naciśnięcia */
     for (var b = 4; b <= 5; b++){
@@ -2069,7 +2345,7 @@ function setupHud(){
       .then(startVrSession)
       .then(function(){
         vrMinimalNext = false;
-        setStatus('Jesteś przy stole. Lewa gałka: ruch, prawa: obrót i wysokość, Y: powrót do stołu. Trigger wybiera karty.');
+        setStatus('Jesteś przy stole, karty leżą koszulkami do góry. Przytrzymaj lewy grip, żeby je podnieść; prawym triggerem przenosisz kartę nad cel. Lewa gałka: ruch, prawa: obrót i wysokość, Y: powrót do stołu.');
         refreshAll();
       }).catch(function(err){
         var name = (err && err.name) ? err.name : 'błąd';
@@ -2093,10 +2369,17 @@ function setupHud(){
     vrCalibrateIn = 3;
     vrPrevButtons = {};
     snapState.armed = true;
+    handHeld = false;
+    drag = null;
+    gripHintShown = false;
+    if (state){ state.selected = null; refreshAll(); }
   });
   renderer.xr.addEventListener('sessionend', function(){
     vrCalibrateIn = -1;
     vrPrevButtons = {};
+    handHeld = false;
+    drag = null;
+    if (state) state.selected = null;
     rig.position.set(0, 0, 0);
     rig.rotation.set(0, 0, 0);
     positionFlatCamera();
@@ -2135,6 +2418,34 @@ function animate(){
     var s = m.scale.x + (target.scale - m.scale.x) * 0.22;
     m.scale.setScalar(s);
   });
+  /* karty w lewej ręce i karta przenoszona prawym triggerem (VR) */
+  if (state && renderer.xr.isPresenting){
+    if (handHeld){
+      var leftCtl = leftControllerConnected();
+      if (leftCtl){
+        var handCards = state.players[0].hand;
+        handCards.forEach(function(card, idx){
+          if (drag && drag.cardId === card.id) return;
+          var m = cardMeshes[card.id];
+          if (!m) return;
+          heldFanPose(idx, handCards.length, leftCtl, tmpVecA, tmpQuat);
+          m.position.lerp(tmpVecA, 0.34);
+          m.quaternion.slerp(tmpQuat, 0.34);
+          m.scale.setScalar(m.scale.x + (1.18 - m.scale.x) * 0.3);
+        });
+      }
+    }
+    if (drag && drag.controller){
+      var dragMesh = cardMeshes[drag.cardId];
+      if (dragMesh){
+        carryPose(drag.controller, tmpVecA);
+        dragMesh.position.lerp(tmpVecA, 0.42);
+        tmpQuat.setFromEuler(tmpEuler.set(-1.12, 0, 0));
+        dragMesh.quaternion.slerp(tmpQuat, 0.32);
+        dragMesh.scale.setScalar(dragMesh.scale.x + (1.16 - dragMesh.scale.x) * 0.3);
+      }
+    }
+  }
   /* przeciwnik żyje */
   if (opponent){
     var excited = state && state.phase === 'ai';
@@ -2180,6 +2491,15 @@ window.__stosy = {
   rigPosAfterYaw:rigPosAfterYaw,
   recenterVr:recenterVr,
   pollVrInput:pollVrInput,
+  setHandHeld:setHandHeld,
+  beginDrag:beginDrag,
+  endDrag:endDrag,
+  endDragFromController:endDragFromController,
+  dropTargetFromRay:dropTargetFromRay,
+  refreshAll:refreshAll,
+  get handHeld(){ return handHeld; },
+  get drag(){ return drag; },
+  get cardTargets(){ return cardTargets; },
   VR_HOME:VR_HOME,
   get rig(){ return rig; }
 };
