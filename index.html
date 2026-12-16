@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Stosy VR v1.4</title>
+<title>Stosy VR v1.5</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; height:100%; overflow:hidden; background:#101613; }
@@ -85,7 +85,7 @@
 
 <div class="hud" id="topbar">
   <div id="status"><span id="statusText">Stosy VR</span><div id="counts"></div></div>
-  <div id="versionBadge" aria-label="Wersja gry">v1.4</div>
+  <div id="versionBadge" aria-label="Wersja gry">v1.5</div>
   <div class="controls">
     <button id="vrBtn" class="primary" type="button">Wejdź w VR</button>
   </div>
@@ -117,10 +117,10 @@
       <li>Na środku cztery stosy buduje się od asa do króla. Król zamyka stos, a jego karty wracają do tasowania.</li>
       <li>Ruchy na środek nie są obowiązkowe. Karty na środek można zagrywać z ręki, z kolumn i ze stosu do zejścia.</li>
       <li>Turę kończy położenie jednej karty z ręki na własną kolumnę. Kolory kart nie mają znaczenia, kolumny układasz dowolnie.</li>
-      <li>Wszystkie kolumny muszą być pełne na koniec tury. Uzupełnienie pustej kolumny nie kończy tury — trzeba jeszcze położyć jedną kartę.</li>
+      <li>Wszystkie kolumny muszą być pełne na koniec tury. Przy pustej kolumnie kolejność jest dowolna: możesz najpierw uzupełnić puste miejsce, a potem położyć kartę kończącą, albo odwrotnie — najpierw kartę kończącą na pełną kolumnę, a potem uzupełnić pustą; tura skończy się po uzupełnieniu, bez drugiej karty kończącej.</li>
       <li>Ręka uzupełnia się do pięciu kart dopiero na początku następnej tury. Wyjątek: zagranie wszystkich kart z ręki na środek pozwala dobrać kolejne pięć i grać dalej.</li>
     </ul>
-    <p><b>W goglach:</b> przytrzymaj <b>lewy grip</b>, żeby trzymać wachlarz kart w lewej ręce — puszczenie gripa odkłada wachlarz na stół koszulkami do góry. Kartę zagrywasz na dwa sposoby: <b>prawym gripem</b> chwytasz ją do ręki (obraca się z kontrolerem, rośnie przy zbliżaniu do stołu) i kładziesz z bliska, gdy cel zaświeci na zielono; <b>prawym triggerem</b> grasz na odległość — karta unosi się przed tobą, sięgając maksymalnie do środka stołu, i kładziesz ją na cel bez zbliżania ręki. Gdy w lewej ręce zostanie <b>jedna karta</b>, możesz położyć ją samą lewą ręką. <b>Menu</b> wisi na ścianie po twojej prawej stronie, a Zasady, Aktualizacje, Instrukcja i Opcje wyświetlają się na panelu obok przycisków; panel między oknem a obrazem pokazuje wersję i statystyki. W Opcjach ustawisz dobieranie automatyczne albo manualne i obrót skokowy albo płynny. Lewa gałka porusza tobą, prawa obraca i zmienia wysokość. Przyciski: <b>B</b> — pozycja siedząca przy samej krawędzi stołu, oczy na wysokości oczu Marty; <b>Y</b> — wyższa pozycja do gry triggerem na odległość (oczy na wysokości czubka głowy Marty, oddalenie od stołu takie jak Marty); <b>przytrzymanie X</b> — liczby kart nad stosami i napis „otwiera stos”; <b>A</b> — potwierdź albo dobierz. Domyślnie siedzisz o pół głowy wyżej niż Marta. <b>Bez gogli:</b> klikaj albo dotykaj kart, celów i przycisków menu, kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</p>
+    <p><b>W goglach:</b> przytrzymaj <b>lewy grip</b>, żeby trzymać wachlarz kart w lewej ręce — puszczenie gripa odkłada wachlarz na stół koszulkami do góry. Kartę zagrywasz na dwa sposoby: <b>prawym gripem</b> chwytasz ją do ręki (obraca się z kontrolerem, rośnie przy zbliżaniu do stołu) i kładziesz z bliska, gdy cel zaświeci na zielono; <b>prawym triggerem</b> grasz na odległość — karta unosi się przed tobą, sięgając maksymalnie do środka stołu, i kładziesz ją na cel bez zbliżania ręki. Gdy w lewej ręce zostanie <b>jedna karta</b>, możesz położyć ją samą lewą ręką. <b>Menu</b> wisi na ścianie po twojej prawej stronie, a Zasady, Aktualizacje, Instrukcja i Opcje wyświetlają się na panelu obok przycisków; panel między oknem a obrazem pokazuje wersję i statystyki. W Opcjach ustawisz dobieranie automatyczne albo manualne i obrót skokowy albo płynny. Lewa gałka porusza tobą, prawa obraca i zmienia wysokość. Przyciski: <b>B</b> — pozycja siedząca przy samej krawędzi stołu, oczy na wysokości oczu Marty; <b>Y</b> — wyższa pozycja do gry triggerem na odległość (oczy na wysokości czubka głowy Marty, oddalenie od stołu takie jak Marty); <b>przytrzymanie X</b> — liczby kart nad stosami; <b>A</b> — potwierdź albo dobierz. Domyślnie siedzisz o pół głowy wyżej niż Marta. <b>Bez gogli:</b> klikaj albo dotykaj kart, celów i przycisków menu, kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</p>
     <button id="rulesClose" class="primary" type="button">Gram dalej</button>
   </div>
 </div>
@@ -166,7 +166,7 @@
       <li><b>Lewy grip</b> (przycisk pod środkowym palcem): przytrzymaj, żeby trzymać wachlarz kart w lewej ręce; puszczenie odkłada wachlarz na stół koszulkami do góry. Ostatnią kartę możesz położyć samą lewą ręką — zbliż ją nisko do celu i puść grip.</li>
       <li><b>Prawy grip</b>: chwyta wskazaną kartę do ręki — karta obraca się razem z kontrolerem i rośnie w miarę zbliżania do stołu. Kładziesz ją z bliska: zbliż rękę nisko nad cel, aż obwódka celu zaświeci na zielono, i puść grip.</li>
       <li><b>Prawy trigger</b>: tryb na odległość — karta oddala się przed ciebie, ale sięga maksymalnie do środka stołu, więc nie musisz cofać ręki. Możesz kłaść ją na kolumny i środek stołu bez zbliżania ręki; puść trigger nad celem. Przy zbliżaniu karty do wachlarza karta płynnie maleje do rozmiaru wachlarzowego.</li>
-      <li>Po chwyceniu wachlarza lewy wskaźnik znika, a prawy zostaje bardzo subtelny, żeby precyzyjnie celować w karty. Poza aktywnym obszarem wskaźnik jest prawie przezroczysty, cienki, gradientowo zanika i nie ma kulki na końcu — zielona gałeczka pojawia się dopiero na karcie, przycisku albo celu. Wachlarz w ręku skaluje się z odległością: przy stole jak karty na stole, przy oczach mniejszy. Kolumnę rozwijasz, przytrzymując triggerem albo gripem kartę leżącą pod spodem (nie wierzchnią) — rozsuwa się tylko tyle, żeby zobaczyć figurę, a po puszczeniu zwija się z powrotem. Przytrzymanie przycisku X pokazuje liczby kart nad stosami do zejścia i stosami do wzięcia oraz napis „otwiera stos”. Gdy zabraknie kart do dobierania, kliknij karty do potasowania — przeskoczą wachlarzem na miejsce dobierania i dopiero wtedy je pobierzesz.</li>
+      <li>Po chwyceniu wachlarza lewy wskaźnik znika, a prawy zostaje bardzo subtelny, żeby precyzyjnie celować w karty. Poza aktywnym obszarem wskaźnik jest prawie przezroczysty, cienki, gradientowo zanika i nie ma kulki na końcu — zielona gałeczka pojawia się dopiero na karcie, przycisku albo celu. Wachlarz w ręku skaluje się z odległością: przy stole jak karty na stole, przy oczach mniejszy. Kolumnę rozwijasz, przytrzymując triggerem albo gripem kartę leżącą pod spodem (nie wierzchnią) — rozsuwa się tylko tyle, żeby zobaczyć figurę, a po puszczeniu zwija się z powrotem. Przytrzymanie przycisku X pokazuje liczby kart nad stosami do zejścia i stosami do wzięcia. Twój kubek z kawą chwytasz prawym gripem jak kartę — po mocnym przechyleniu kawa się wyleje, a puszczenie gripa odstawi kubek na podstawkę. Gdy zabraknie kart do dobierania, kliknij karty do potasowania — przeskoczą wachlarzem na miejsce dobierania i dopiero wtedy je pobierzesz.</li>
       <li><b>Menu</b> wisi na ścianie po twojej prawej stronie; treści z menu (Zasady, Aktualizacje, Instrukcja, Opcje) wyświetlają się na panelu obok przycisków. Panel między oknem a obrazem pokazuje wersję i statystyki.</li>
       <li><b>Opcje</b>: dobieranie automatyczne albo manualne (po jednej karcie na kliknięcie stosiku albo wzięcie jej gripem), obrót prawą gałką, miejsce gry (pokój, morze, pustynia, las, góry — każde dzień/noc) i wzór koszulek kart. Poza pokojem plansze informacyjne znikają i zostaje samo menu; duża plansza pojawia się po otwarciu treści i chowa po ponownym kliknięciu przycisku.</li>
       <li><b>Suwaki na suknie</b> w twoim prawym rogu stołu: odstępy kolumn, odległość kart od środka gry i wielkość kart — przesuwasz je triggerem albo gripem (bez gogli myszą). Karta z ręki przykładana do wachlarza pokazuje obwódkę wachlarza, a gdy zbliży się do niego całkiem, obwódka staje się jednolita i cele na stole są nieaktywne — jedynym celem jest wachlarz, więc nie da się przypadkiem odłożyć karty na kolumnę.</li>
@@ -252,7 +252,7 @@ var difficulty = 'normal';
 var options = { drawMode:'manual', turnMode:'snap', backDesign:'foto-kanion', place:'room' };  // domyślnie: manualne dobieranie, pokój, koszulki ze zdjęciem z kanionu
 var deckBackFlip = false;  // losowa orientacja koszulek stosiku do pobrania
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
-var VERSION = 'v1.4';
+var VERSION = 'v1.5';
 /* Historia wersji — dopisywać przy każdej kolejnej wersji (przycisk
    „Aktualizacje” w menu na ścianie pokazuje ją w VR i w trybie płaskim). */
 var VERSION_HISTORY = [
@@ -270,7 +270,8 @@ var VERSION_HISTORY = [
   { v:'v1.1', text:'Jednoznaczny cel karty: gdy karta z ręki zbliży się do wachlarza, cele na stole stają się nieaktywne i jedynym celem jest wachlarz — ramka wachlarza staje się wtedy pełnym wypełnieniem, a obwódka kolumny gaśnie, więc nigdy nie świecą dwa podświetlenia naraz i nie da się przypadkiem odłożyć karty na kolumnę. Suwaki: punkt wyjścia to środkowa wielkość kart, a odstępy kolumn przy najmniejszych kartach da się zmniejszyć znacznie bardziej niż dotąd. Stosy do zejścia na stałe ciut bardziej z boku i ciut niżej niż kolumny. Lewy trigger przy trzymanym wachlarzu nie zaznacza już kart wachlarza. Plansza kanału pod obrazem o połowę mniejsza i kwadratowa, z ikoną kanału (zielony niesporczak) i mniejszymi napisami; jedno kliknięcie otwiera kanał. Laptop za graczem pokazuje prawdziwą stronę Niesporczaki Travelingu ze zdjęciem Virago przy znakach Hutovo/Neum i miniaturkami odcinków, przewijaną triggerem. W lesie więcej muchomorów; góry potężniejsze i dalej, bez migoczących wierzchołków. Przyciski w Opcjach mają napisy w naturalnych proporcjach, bez rozciągania. Poza pokojem plansza informacyjna i duża plansza treści znikają — zostaje samo menu, a plansza pojawia się po otwarciu Opcji, Statystyk itd. i chowa po ponownym kliknięciu. Cel przy kładzeniu karty pokazuje teraz subtelna prostokątna obwódka o cienkim obrysie zamiast dużego okręgu (zielona = właściwa karta, czerwona = niewłaściwa); pomarańczowe podświetlenie wybranej karty zostaje. Domyślne ustawienia: dobieranie manualne, pokój, tryb dzienny i koszulki ze zdjęciem twarzy z kanionu. Z kart zniknęły napisy „walet”, „dama” i „król” — zostają same wartości, figury i kolory. Marta ma normalne usta zamiast „kolczyka”, a filiżanka stoi po jej drugiej stronie, przy dłoni, i przez całą animację picia styka się z ręką oraz dotyka ust.' },
   { v:'v1.2', text:'Czytelniejszy sygnał dobierania: większa, pulsująca obwódka pod stosem do dobierania i wykrzyknik nad nim, gdy próbujesz grać przed dobraniem karty. Obwódka wachlarza dużo mniejsza, w rozmiarze kart i półprzezroczysta — nie zasłania kart w ręku, a przyciąganie do wachlarza działa dopiero po naprawdę mocnym zbliżeniu karty. Stos do dobierania nie obraca się już cały — tylko wierzchnia koszulka losowo zmienia orientację; stos odsunięty od środka, w rzędzie kart do zejścia i lekko przekrzywiony. Zamknięty stos ze środka odkłada się dużo bardziej na bok, w lekkim nieładzie do tasowania. Wachlarz w ręku pochylony o ok. 10° bardziej poziomo i skaluje się z odległością: przy stole jak karty na stole, przy oczach mniejszy, ale o jedną trzecią większy niż dotąd. Plansza kanału otwiera YouTube w nowej zakładce. Ustawienia suwaków zapisują się automatycznie. Na regale ukryta książka z okładką ze zdjęciem — chwyć ją prawym kontrolerem. Pole celu przy kładzeniu karty pokazuje się dopiero naprawdę blisko (odległość o połowę mniejsza). Gramofon ma mały pstryczek góra–dół zamiast wielkiego przycisku. Strona kanału na laptopie w dużej wersji desktopowej, ładniej wpasowana w ekran. Opcje na ścianie jako lista przełączników, opisy po 3 sekundach najechania. Pozycja startowa i Y bliżej stołu, na wysokości głowy Marty, z zapamiętywaniem twojej pozycji; zasięg triggera dopasowany do bliskiej pozycji. Wskaźnik poza aktywnym obszarem prawie przezroczysty, cienki i bez kulki. Marta dużo szczuplejsza, z kobiecą sylwetką. Spokojna animacja karty odsłanianej na stosie do zejścia — bez dziwnego przewracania. Pierwszą kartę przy dobieraniu można wziąć lewym gripem, resztę prawym. Marta kładzie karty spokojnie i w porządku, bez chaotycznego rzucania. Przycisk B nie otwiera już nowej gry — zamiast tego „usiądź przy stole”, bardzo blisko krawędzi i na wysokości głowy Marty.' },
   { v:'v1.3', text:'Wachlarz w ręku zwarty jak klasyczny wachlarz kart: dużo bardziej ściśnięty i mocno wygięty w łuk, a jego obwódka jest zawsze wyjustowana centralnie niezależnie od liczby kart — przy zbliżaniu karty gradientowo przechodzi w pełny, solidny kolor bez zmiany grubości obrysu i bez powiększania, z lekkim prześwitującym pomarańczowym podświetleniem. Stos do dobierania stoi teraz na środku stołu, pomiędzy twoim stosem do zejścia a stosem Marty, lekko przekrzywiony jak odkładane karty, a wykrzyknik nad nim to jedna tarcza tuż nad kartami, ciut mniejsza. Kładzenie karty prawym gripem ma dwukrotnie większą tolerancję pola celu. Plansza menu, gdy nic nie jest otwarte, pokazuje tylko najważniejsze zmiany bieżącej wersji i mały akapit sterowania. Pokój żyje bardziej: kot śpi w kuwecie w rogu, doszły regalik, półeczka i kwiaty, ściany mają pasek tapety, a za gramofonem i lampką stojącą jest ceglana ścianka kończąca się przed obrazami; obrazy z lewej ściany wiszą w kwadracie 2x2. Wyjście z gry jest teraz przez drzwi na ścianie menu zamiast kafelka: najedź na drzwi, a pojawi się napis „Wyjdź z gry” — klik wychodzi z gry. Na planszy kanału pod obrazem „Między seriami” jest twoja oryginalna ikonka kanału — niesporczak na motocyklu na tle pomarańczowego słońca.' },
-  { v:'v1.4', text:'Wachlarz w ręku ułożony kolejno jedna karta na drugiej, zwarty i w jednej linii łuku — bez piramidki i bez wiszenia kart nad sobą; tak samo wachlarz Marty, a pomarańczowa obwódka wachlarza jest trzy razy cieńsza. Pozycje: start pół głowy wyżej niż Marta, B to siedzenie przy samej krawędzi stołu na wysokości jej oczu, Y to wyższa pozycja oddalona od stołu tak jak Marta (gra triggerem na odległość), a przytrzymanie X pokazuje liczby kart nad stosami i napis „otwiera stos” (na co dzień na środku stołu zostały tylko puste miejsca z literką A). Kolumna rozwija się tylko przy przytrzymaniu karty spod spodu i zwija po puszczeniu, rozsuwa się subtelnie do pokazania figury, a karty w kolumnach leżą płasko. Gdy zabraknie kart do dobierania, kliknięcie kart do potasowania uruchamia animację tasowania — karty wachlarzem przeskakują na miejsce dobierania i dopiero wtedy można je pobrać. Kawa to teraz kubek na podstawce jak do piwa z logo kanału (podstawka na stałe w blacie, Marta bierze sam kubek i trzyma go poziomo), wskaźnik na kartach w ręku jest dwa razy mniejszy, a suwaki na suknie są o połowę mniejsze i subtelniejsze, z podpisami wielkimi literami. W pokoju: kot z drapakiem przesunięty w kąt i zwrócony do środka pokoju, drzwi równo z framugą, rośliny bez napuchniętych kul, za to z kwiatkami, wielka tablica treści tuż przy opcjach menu, regalik odsunięty od regału z książkami, a na regaliku cyfrowy zegar z prawdziwą godziną.' }
+  { v:'v1.4', text:'Wachlarz w ręku ułożony kolejno jedna karta na drugiej, zwarty i w jednej linii łuku — bez piramidki i bez wiszenia kart nad sobą; tak samo wachlarz Marty, a pomarańczowa obwódka wachlarza jest trzy razy cieńsza. Pozycje: start pół głowy wyżej niż Marta, B to siedzenie przy samej krawędzi stołu na wysokości jej oczu, Y to wyższa pozycja oddalona od stołu tak jak Marta (gra triggerem na odległość), a przytrzymanie X pokazuje liczby kart nad stosami i napis „otwiera stos” (na co dzień na środku stołu zostały tylko puste miejsca z literką A). Kolumna rozwija się tylko przy przytrzymaniu karty spod spodu i zwija po puszczeniu, rozsuwa się subtelnie do pokazania figury, a karty w kolumnach leżą płasko. Gdy zabraknie kart do dobierania, kliknięcie kart do potasowania uruchamia animację tasowania — karty wachlarzem przeskakują na miejsce dobierania i dopiero wtedy można je pobrać. Kawa to teraz kubek na podstawce jak do piwa z logo kanału (podstawka na stałe w blacie, Marta bierze sam kubek i trzyma go poziomo), wskaźnik na kartach w ręku jest dwa razy mniejszy, a suwaki na suknie są o połowę mniejsze i subtelniejsze, z podpisami wielkimi literami. W pokoju: kot z drapakiem przesunięty w kąt i zwrócony do środka pokoju, drzwi równo z framugą, rośliny bez napuchniętych kul, za to z kwiatkami, wielka tablica treści tuż przy opcjach menu, regalik odsunięty od regału z książkami, a na regaliku cyfrowy zegar z prawdziwą godziną.' },
+  { v:'v1.5', text:'Koszulki kart pod wierzchem twojego stosu do zejścia są teraz zwrócone do ciebie, nie do Marty — po podniesieniu karty do zejścia wzór koszulek pod spodem stoi przodem do gracza. Koniec tury przy pustej kolumnie w dowolnej kolejności: możesz najpierw położyć kartę kończącą na pełną kolumnę, a dopiero potem uzupełnić puste miejsce — tura skończy się sama po uzupełnieniu, bez drugiej karty kończącej (uzupełnienie pustej kolumny nadal jest obowiązkowe). Wachlarz gracza: ostatnia dobrana karta leży na wierzchu wachlarza, a pierwsza trzyma linię łuku z resztą i nie odstaje niżej. Cyfrowy zegar stoi na półce regalika zamiast lewitować nad nią. Twój kubek z kawą chwytasz prawym gripem i trzymasz w ręku jak kartę — obraca się z kontrolerem, a po mocnym przechyleniu kawa wylewa się kroplami na stół i zostawia plamę; puszczenie gripa odstawia kubek z powrotem na podstawkę, a kawa powoli się uzupełnia. Podpowiedzi pod przytrzymanym X pokazują już tylko liczby kart nad stosami — plakietki „otwiera stos” zniknęły. Animacja tasowania bez zmian.' }
 ];
 var animating = 0;
 
@@ -332,6 +333,7 @@ function newGame(){
     phase: 'play', // play | ai | over
     selected: null,
     usedColumn: false,
+    endCardPlaced: false,  // karta kończąca turę już leży, czeka tylko uzupełnienie pustej kolumny (dowolna kolejność)
     needsDraw: false,  // dobieranie manualne: gracz musi dobrać przed turą
     winner: -1,
     statsRecorded: false,
@@ -617,6 +619,7 @@ async function aiTurn(){
   state.turn = 0;
   state.phase = 'play';
   state.usedColumn = false;
+  state.endCardPlaced = false;
   state.turnNumber++;
   scheduleMartaSip();  // Marta odkłada wachlarz i sięga po kawę
   if (state.players[0].hand.length < 5 && !state.draw.length && state.recycle.length){
@@ -1496,6 +1499,15 @@ var menuContentHeight = 0;   // wysokość treści panelu (px) — do suwaka
 var panelDrag = null;        // przeciąganie panelu triggerem {controller,startY,startScroll,moved}
 var steamPuffs = [];           // para znad kawek {mesh, phase, x, y, z, marta}
 var martaCoffee = null;        // filiżanka Marty (podnosi ją podczas tury gracza)
+var playerCoffee = null;       // kubek gracza (chwytany prawym gripem jak karta)
+var playerCoffeeHome = null;   // miejsce kubka na podstawce {x,y,z}
+var coffeeHeld = null;         // kontroler trzymający kubek gracza albo null
+var coffeeReturning = false;   // kubek wraca na podstawkę po puszczeniu gripa
+var coffeeLevel = 1;           // ile kawy w kubku gracza (0..1)
+var coffeeSpillHintShown = false;
+var playerCupOffset = { x:0, y:0, z:0 };  // przesunięcie kubka gracza (para podąża)
+var spillDrops = [];           // krople wylewanej kawy {mesh, vel, active}
+var spillPuddle = null, spillPuddleAge = 99;  // plama kawy na blacie
 var martaSip = null;           // animacja łyka kawy {start} albo null
 var martaCupOffset = { x:0, y:0, z:0 };  // przesunięcie filiżanki Marty (para podąża)
 var vinylRecord = null;        // płyta na gramofonie (obraca się, gdy gra muzyka)
@@ -2973,7 +2985,8 @@ function buildSmallShelfUnit(){
     g.add(bloom);
   });
   /* cyfrowy zegar z prawdziwą, aktualną godziną (odświeżany co sekundę) */
-  var clockBody = box(0.27, 0.13, 0.035, mat(0x1c1c1e, 0.5), 0.2, 1.24, 0.005, g);
+  /* stoi na półce (wierzch deski 1,0775 + pół wysokości korpusu 0,065) */
+  var clockBody = box(0.27, 0.13, 0.035, mat(0x1c1c1e, 0.5), 0.2, 1.1425, 0.005, g);
   clockBody.castShadow = true;
   var clockCanvas = makeCanvas(512, 224);
   digitalClockCtx = clockCanvas.getContext('2d');
@@ -2982,7 +2995,7 @@ function buildSmallShelfUnit(){
   digitalClockTex.anisotropy = 4;
   var clockFace = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 0.11),
     new THREE.MeshBasicMaterial({ map:digitalClockTex }));
-  clockFace.position.set(0.2, 1.24, 0.024);
+  clockFace.position.set(0.2, 1.1425, 0.024);
   g.add(clockFace);
   drawDigitalClock(true);
   makePottedPlant(g, 0.24, 1.58, 0, 0.8, 0xc9a15e);
@@ -4098,7 +4111,9 @@ function buildTable(){
   /* kawki poza obszarem gry: Marty po jej prawej stronie (lewa z perspektywy
      gracza, przy jej dłoni), gracza w lewym dolnym rogu; para w pętli animacji */
   martaCoffee = buildCoffee(-0.52, -1.1, 0, true);  // po drugiej stronie Marty, uchwyt do jej dłoni
-  buildCoffee(-0.72, -0.22, 2.2);
+  playerCoffee = buildCoffee(-0.72, -0.22, 2.2);
+  playerCoffeeHome = { x:-0.72, y:TABLE_Y + 0.012, z:-0.22 };
+  buildSpillFx();
 }
 /* Kubek kawy na podstawce jak do piwa z logo kanału (niesporczak
    na motocyklu). Podstawka leży na stałe w blacie, a kubek podnosi się
@@ -4158,6 +4173,8 @@ function buildCoffee(x, z, handleAngle, isMarta){
     new THREE.MeshBasicMaterial({ color:0x9a6a3c, transparent:true, opacity:0.75 }));
   crema.rotation.x = -Math.PI / 2; crema.position.y = 0.089;
   g.add(crema);
+  g.userData.coffeeSurface = coffee;
+  g.userData.crema = crema;
   var handle = new THREE.Mesh(new THREE.TorusGeometry(0.027, 0.007, 10, 22, Math.PI), porcelain);
   handle.position.set(Math.cos(handleAngle) * 0.045, 0.05, Math.sin(handleAngle) * 0.045);
   handle.rotation.y = -handleAngle;
@@ -4173,9 +4190,159 @@ function buildCoffee(x, z, handleAngle, isMarta){
     puff.renderOrder = 6;
     scene.add(puff);
     steamPuffs.push({ mesh:puff, phase:i / 5 + Math.random() * 0.08, x:x, z:z,
-      drift:Math.random() * Math.PI * 2, marta:!!isMarta });
+      drift:Math.random() * Math.PI * 2, marta:!!isMarta, player:!isMarta });
+  }
+  if (!isMarta){
+    /* kubek gracza da się chwycić prawym gripem jak kartę */
+    g.children.forEach(function(part){ part.userData.action = { type:'coffee' }; });
   }
   return g;
+}
+/* Krople i plama wylewanej kawy z kubka gracza. */
+function buildSpillFx(){
+  var dropGeo = new THREE.SphereGeometry(0.0045, 8, 6);
+  var dropMat = new THREE.MeshBasicMaterial({ color:0x2e1a0e, transparent:true,
+    opacity:0.92, depthWrite:false });
+  for (var i = 0; i < 70; i++){
+    var drop = new THREE.Mesh(dropGeo, dropMat);
+    drop.visible = false;
+    drop.renderOrder = 6;
+    scene.add(drop);
+    spillDrops.push({ mesh:drop, vel:new THREE.Vector3(), active:false });
+  }
+  spillPuddle = new THREE.Mesh(new THREE.CircleGeometry(0.055, 24),
+    new THREE.MeshBasicMaterial({ color:0x2e1a0e, transparent:true, opacity:0,
+      depthWrite:false }));
+  spillPuddle.rotation.x = -Math.PI / 2;
+  spillPuddle.position.set(-0.72, TABLE_Y + 0.0075, -0.22);
+  spillPuddle.scale.setScalar(0.3);
+  spillPuddle.renderOrder = 2;
+  scene.add(spillPuddle);
+}
+function grabCoffee(controller){
+  if (!playerCoffee || coffeeHeld || drag) return false;
+  coffeeHeld = controller || controllerForHand('right');
+  coffeeReturning = false;
+  coffeeSpillHintShown = false;
+  setStatus('Trzymasz kubek z kawą w prawej ręce — obraca się z kontrolerem. Uważaj: po mocnym przechyleniu kawa się wyleje. Puść grip, a kubek wróci na podstawkę.');
+  return true;
+}
+function releaseCoffee(){
+  if (!coffeeHeld) return false;
+  coffeeHeld = null;
+  coffeeReturning = true;
+  setStatus(coffeeLevel < 0.35
+    ? 'Odstawiasz kubek na podstawkę — kawa powoli się uzupełni.'
+    : 'Odstawiasz kubek z powrotem na podstawkę.');
+  return true;
+}
+/* Kubek gracza w ręku / powrót na podstawkę / wylewanie kawy przy
+   przechyleniu. Wywoływane co klatkę z pętli animacji. */
+var coffeeDropAcc = 0;
+function updatePlayerCoffee(dt){
+  if (!playerCoffee || !playerCoffeeHome) return;
+  var up = new THREE.Vector3(0, 1, 0).applyQuaternion(playerCoffee.quaternion);
+  if (coffeeHeld){
+    coffeeHeld.updateWorldMatrix(true, false);
+    tmpVecA.set(0, 0.005, -0.095).applyMatrix4(coffeeHeld.matrixWorld);
+    playerCoffee.position.lerp(tmpVecA, 0.45);
+    coffeeHeld.getWorldQuaternion(tmpQuat);
+    var tiltFix = new THREE.Quaternion()
+      .setFromEuler(new THREE.Euler(-0.35, 0, 0));
+    tmpQuat.multiply(tiltFix);
+    playerCoffee.quaternion.slerp(tmpQuat, 0.4);
+    up.set(0, 1, 0).applyQuaternion(playerCoffee.quaternion);
+    /* przechylenie kubka względem pionu: powyżej ~54° kawa się wylewa */
+    var tilt = Math.acos(Math.max(-1, Math.min(1, up.y)));
+    if (tilt > 0.95 && coffeeLevel > 0){
+      var intensity = Math.min(1, (tilt - 0.95) / 0.7);
+      coffeeLevel = Math.max(0, coffeeLevel - dt * (0.12 + intensity * 0.45));
+      if (!coffeeSpillHintShown){
+        coffeeSpillHintShown = true;
+        setStatus('Kawa się wylewa! Wyprostuj kubek, jeśli chcesz coś zachować.');
+      }
+      coffeeDropAcc += dt * (30 + intensity * 90);
+      var lean = new THREE.Vector3(up.x, 0, up.z);
+      if (lean.lengthSq() < 0.001) lean.set(0, 0, 1);
+      lean.normalize();
+      while (coffeeDropAcc >= 1){
+        coffeeDropAcc -= 1;
+        for (var i = 0; i < spillDrops.length; i++){
+          var d = spillDrops[i];
+          if (d.active) continue;
+          d.active = true;
+          d.mesh.visible = true;
+          d.mesh.position.copy(playerCoffee.position)
+            .addScaledVector(up, 0.088).addScaledVector(lean, 0.04);
+          d.mesh.position.x += (Math.random() - 0.5) * 0.012;
+          d.mesh.position.z += (Math.random() - 0.5) * 0.012;
+          d.vel.copy(lean).multiplyScalar(0.22 + intensity * 0.3);
+          d.vel.y = 0.02;
+          break;
+        }
+      }
+    }
+  } else if (coffeeReturning){
+    tmpVecA.set(playerCoffeeHome.x, playerCoffeeHome.y, playerCoffeeHome.z);
+    playerCoffee.position.lerp(tmpVecA, Math.min(1, dt * 5));
+    tmpQuat.setFromEuler(tmpEuler.set(0, 0, 0));
+    playerCoffee.quaternion.slerp(tmpQuat, Math.min(1, dt * 5));
+    if (playerCoffee.position.distanceTo(tmpVecA) < 0.004){
+      playerCoffee.position.copy(tmpVecA);
+      playerCoffee.rotation.set(0, 0, 0);
+      coffeeReturning = false;
+    }
+  } else if (coffeeLevel < 1){
+    coffeeLevel = Math.min(1, coffeeLevel + dt * 0.07);  // powolna dolewka na podstawce
+  }
+  /* powierzchnia kawy opada i maleje wraz z poziomem */
+  var surf = playerCoffee.userData.coffeeSurface;
+  var crema = playerCoffee.userData.crema;
+  if (surf){
+    surf.visible = coffeeLevel > 0.03;
+    surf.position.y = 0.03 + 0.058 * coffeeLevel;
+    var surfScale = (0.034 + 0.006 * coffeeLevel) / 0.04;
+    surf.scale.setScalar(surfScale);
+    if (crema){
+      crema.visible = surf.visible;
+      crema.position.y = surf.position.y + 0.001;
+      crema.scale.setScalar(surfScale);
+    }
+  }
+  playerCupOffset.x = playerCoffee.position.x - playerCoffeeHome.x;
+  playerCupOffset.y = playerCoffee.position.y - playerCoffeeHome.y;
+  playerCupOffset.z = playerCoffee.position.z - playerCoffeeHome.z;
+  /* krople spadają; na blacie zostawiają rosnącą plamę, która potem znika */
+  var landed = false;
+  spillDrops.forEach(function(d){
+    if (!d.active) return;
+    d.vel.y -= 3.4 * dt;
+    d.mesh.position.addScaledVector(d.vel, dt);
+    var overTable = Math.abs(d.mesh.position.x) < 0.93 &&
+      d.mesh.position.z > TABLE_Z - 0.58 && d.mesh.position.z < TABLE_Z + 0.58;
+    if (overTable && d.mesh.position.y <= TABLE_Y + 0.009){
+      d.active = false;
+      d.mesh.visible = false;
+      if (spillPuddle){
+        spillPuddle.position.x += (d.mesh.position.x - spillPuddle.position.x) * 0.08;
+        spillPuddle.position.z += (d.mesh.position.z - spillPuddle.position.z) * 0.08;
+        spillPuddle.scale.setScalar(Math.min(1.9, spillPuddle.scale.x + 0.012));
+        spillPuddle.material.opacity = 0.55;
+        spillPuddleAge = 0;
+        landed = true;
+      }
+    } else if (d.mesh.position.y <= 0.012){
+      d.active = false;
+      d.mesh.visible = false;
+    }
+  });
+  if (spillPuddle && !landed && spillPuddle.material.opacity > 0){
+    spillPuddleAge += dt;
+    if (spillPuddleAge > 14){
+      spillPuddle.material.opacity = Math.max(0, spillPuddle.material.opacity - dt * 0.05);
+      if (!spillPuddle.material.opacity) spillPuddle.scale.setScalar(0.3);
+    }
+  }
 }
 
 /* Przeciwniczka Marta: spokojna, uproszczona postać — gładka twarz bez
@@ -4503,15 +4670,13 @@ function buildPlaceholders(){
   drawAlert.visible = false;
   scene.add(drawAlert);
 
-  /* Tryb informacyjny (przytrzymanie X): liczby kart nad stosami do
-     zejścia, stosem do dobierania i kartami do potasowania oraz napis
-     „otwiera stos” nad pustymi stosami środkowymi. Sprite'y zawsze
-     przodem do gracza, widoczne tylko przy przytrzymanym X. */
+  /* Tryb informacyjny (przytrzymanie X): same liczby kart nad stosami do
+     zejścia, stosem do dobierania i kartami do potasowania (plakietki
+     „otwiera stos” usunięte w v1.5). Sprite'y zawsze przodem do gracza
+     i obracają się z głową, widoczne tylko przy przytrzymanym X. */
   infoLabels = {
     stock0:makeInfoLabel(0.17, 0.085), stock1:makeInfoLabel(0.17, 0.085),
-    deck:makeInfoLabel(0.17, 0.085), recycle:makeInfoLabel(0.17, 0.085),
-    center:[makeInfoLabel(0.19, 0.095), makeInfoLabel(0.19, 0.095),
-            makeInfoLabel(0.19, 0.095), makeInfoLabel(0.19, 0.095)]
+    deck:makeInfoLabel(0.17, 0.085), recycle:makeInfoLabel(0.17, 0.085)
   };
 }
 function makeInfoLabel(w, h){
@@ -4567,7 +4732,6 @@ function updateInfoLabels(){
   if (!state){
     [infoLabels.stock0, infoLabels.stock1, infoLabels.deck, infoLabels.recycle]
       .forEach(function(l){ l.sprite.visible = false; });
-    infoLabels.center.forEach(function(l){ l.sprite.visible = false; });
     return;
   }
   place(infoLabels.stock0, stockXFor(), TABLE_Y + 0.26, stockZFor(0),
@@ -4578,10 +4742,6 @@ function updateInfoLabels(){
     String(state.draw.length), 'kart do dobrania', true);
   place(infoLabels.recycle, recycleX(), TABLE_Y + 0.26, TABLE_Z,
     String(state.recycle.length), 'kart do potasowania', true);
-  infoLabels.center.forEach(function(label, i){
-    place(label, colX(i), TABLE_Y + 0.2, TABLE_Z,
-      'otwiera stos', '', !state.center[i].length);
-  });
 }
 
 /* Panel statystyk między oknem a obrazem + menu na ścianie po prawej
@@ -4761,14 +4921,14 @@ var MENU_TEXTS = {
     'Na środku cztery stosy buduje się od asa do króla. Król zamyka stos, a jego karty wracają do tasowania.',
     'Ruchy na środek nie są obowiązkowe. Karty na środek można zagrywać z ręki, z kolumn i ze stosu do zejścia.',
     'Turę kończy położenie jednej karty z ręki na własną kolumnę. Kolory kart nie mają znaczenia, kolumny układasz dowolnie.',
-    'Wszystkie kolumny muszą być pełne na koniec tury. Uzupełnienie pustej kolumny nie kończy tury — trzeba jeszcze położyć jedną kartę.',
+    'Wszystkie kolumny muszą być pełne na koniec tury. Przy pustej kolumnie kolejność jest dowolna: możesz najpierw uzupełnić puste miejsce, a potem położyć kartę kończącą, albo odwrotnie — najpierw kartę kończącą na pełną kolumnę, a potem uzupełnić pustą; tura skończy się po uzupełnieniu, bez drugiej karty kończącej.',
     'Ręka uzupełnia się do pięciu kart dopiero na początku następnej tury. Wyjątek: zagranie wszystkich kart z ręki na środek pozwala dobrać kolejne pięć i grać dalej.'
   ]},
   instructions: { title:'Instrukcja', lines:[
     'Lewy grip: przytrzymaj, żeby trzymać wachlarz kart w lewej ręce; puszczenie odkłada wachlarz na stół koszulkami do góry. Ostatnią kartę możesz położyć samą lewą ręką — zbliż ją nisko do celu i puść grip.',
-    'Prawy grip: chwyta wskazaną kartę do ręki — karta obraca się razem z kontrolerem i rośnie w miarę zbliżania do stołu. Kładziesz ją z bliska: zbliż rękę nisko nad cel, aż obwódka celu zaświeci na zielono, i puść grip.',
+    'Prawy grip: chwyta wskazaną kartę do ręki — karta obraca się razem z kontrolerem i rośnie w miarę zbliżania do stołu. Kładziesz ją z bliska: zbliż rękę nisko nad cel, aż obwódka celu zaświeci na zielono, i puść grip. Prawym gripem chwytasz też swój kubek z kawą: trzymasz go w ręku i obracasz z kontrolerem, po mocnym przechyleniu kawa wylewa się na stół, a puszczenie gripa odstawia kubek na podstawkę.',
     'Prawy trigger: tryb na odległość — karta oddala się przed ciebie i możesz kłaść ją na kolumny i środek stołu bez zbliżania ręki. Puść trigger nad celem.',
-    'Po chwyceniu wachlarza lewy wskaźnik znika, a prawy zostaje bardzo subtelny; kropeczka na kartach w ręku jest dwa razy mniejsza niż na opcjach i przedmiotach. Wachlarz jest zwarty, kolejno jedna karta na drugiej i skaluje się z odległością. Kolumnę rozwijasz, przytrzymując kartę spod spodu — po puszczeniu zwija się z powrotem. Przytrzymanie X pokazuje liczby kart nad stosami i napis „otwiera stos”, a gdy zabraknie kart do dobierania, kliknij karty do potasowania, żeby przeskoczyły wachlarzem na miejsce dobierania.',
+    'Po chwyceniu wachlarza lewy wskaźnik znika, a prawy zostaje bardzo subtelny; kropeczka na kartach w ręku jest dwa razy mniejsza niż na opcjach i przedmiotach. Wachlarz jest zwarty, kolejno jedna karta na drugiej i skaluje się z odległością. Kolumnę rozwijasz, przytrzymując kartę spod spodu — po puszczeniu zwija się z powrotem. Przytrzymanie X pokazuje liczby kart nad stosami, a gdy zabraknie kart do dobierania, kliknij karty do potasowania, żeby przeskoczyły wachlarzem na miejsce dobierania.',
     'Menu wisi na tej ścianie po twojej prawej stronie; treści z menu wyświetlają się na tym panelu. Panel między oknem a obrazem pokazuje wersję i statystyki gry.',
     'Opcje: dobieranie automatyczne albo manualne (po jednej karcie na kliknięcie stosiku albo wzięcie jej prawym gripem), obrót prawą gałką, miejsce gry (pokój, morze, pustynia, las, góry — każde dzień/noc) i wzór koszulek kart.',
     'Na suknie w twoim prawym rogu są trzy suwaki układu stołu: odstępy kolumn, odległość kart od środka gry i wielkość kart — przesuwasz je triggerem albo gripem. Karta z ręki przykładana do wachlarza pokazuje obwódkę wachlarza, a gdy zbliży się do niego całkiem, obwódka staje się jednolita i cele na stole są nieaktywne — jedynym celem jest wachlarz, więc nie da się przypadkiem odłożyć karty na kolumnę.',
@@ -4833,11 +4993,11 @@ function drawMenuPanel(){
     ctx.font = '36px Georgia, serif';
     y = 196;
     [
-      'Wachlarz w ręku i u Marty jest ułożony kolejno jedna karta na drugiej, zwarty i w jednej linii łuku — bez piramidki. Pomarańczowa obwódka wachlarza jest trzy razy cieńsza.',
-      'Pozycje: start pół głowy wyżej niż Marta, B siedzi przy samej krawędzi stołu na wysokości jej oczu, Y jest wyżej i dalej jak Marta (gra triggerem). Przytrzymanie X pokazuje liczby kart nad stosami i napis „otwiera stos”.',
-      'Kolumna rozwija się tylko przy przytrzymaniu karty spod spodu i zwija po puszczeniu; karty w kolumnach leżą płasko. Gdy zabraknie kart do dobierania, kliknij karty do potasowania — przeskoczą wachlarzem na miejsce dobierania.',
-      'Kawa to kubek na podstawce z logo kanału, suwaki na suknie są o połowę mniejsze z podpisami wielkimi literami, a kropeczka wskaźnika na kartach w ręku jest dwa razy mniejsza.',
-      'W pokoju kot z drapakiem stoi w kącie zwrócony do środka, drzwi są równo z framugą, rośliny mają kwiatki zamiast kul, tablica treści jest tuż przy opcjach, regalik odsunął się od książek, a zegar na nim jest cyfrowy i pokazuje prawdziwą godzinę.'
+      'Koszulki pod wierzchem twojego stosu do zejścia są zwrócone do ciebie, nie do Marty.',
+      'Koniec tury przy pustej kolumnie w dowolnej kolejności: najpierw karta kończąca na pełną kolumnę, potem uzupełnienie pustej — tura skończy się sama po uzupełnieniu.',
+      'Wachlarz: ostatnia dobrana karta na wierzchu, pierwsza równa z resztą w linii łuku.',
+      'Cyfrowy zegar stoi na półce regalika. Pod przytrzymanym X widać już tylko liczby kart, bez plakietek „otwiera stos”.',
+      'Twój kubek z kawą chwytasz prawym gripem jak kartę i obracasz w ręku — po mocnym przechyleniu kawa wylewa się na stół, a puszczenie gripa odstawia kubek na podstawkę.'
     ].forEach(function(line){
       y = wrapTextLeft(ctx, '•  ' + line, 64, y, 880, 46) + 30;
     });
@@ -5204,8 +5364,13 @@ function layoutCards(snap){
     var stockX = stockXFor();  // oba stosy do zejścia po lewej, ciut z boku kolumn
     p.stock.forEach(function(card, idx){
       var isTop = idx === p.stock.length - 1;
+      /* koszulki pod wierzchem zwrócone do właściciela stosu: u gracza wzór
+         stoi przodem do niego (obrót o PI jak w odłożonym wachlarzu), więc po
+         podniesieniu karty do zejścia koszulki pod spodem nie są odwrócone
+         w stronę Marty; u Marty bez zmian, przodem do niej */
       setTarget(card, stockX, TABLE_Y + 0.012 + idx * 0.0009, stockZFor(pl),
-        isTop ? (mine ? FLAT_UP : FLAT_UP_OPP) : FACE_DOWN, isTop ? 1.06 : 1);
+        isTop ? (mine ? FLAT_UP : FLAT_UP_OPP)
+              : { x:Math.PI / 2, y:0, z:mine ? Math.PI : 0 }, isTop ? 1.06 : 1);
       /* Spokojne odsłonięcie nowej wierzchniej karty stosu: pojawia się
          od razu awersem do góry, bez dziwnego przewracania się przez
          pion (jak we wcześniejszych wersjach). */
@@ -5382,8 +5547,8 @@ function refreshAll(snap){
   state.center.forEach(function(pile, i){
     var need = neededFor(pile);
     /* Na środku stołu nie ma napisów — tylko puste miejsce z obwódką
-       i literką A na pustym stosie. Napis „otwiera stos” i liczby kart
-       pokazuje dopiero przytrzymanie przycisku X (tryb informacyjny). */
+       i literką A na pustym stosie. Liczby kart nad stosami pokazuje
+       dopiero przytrzymanie przycisku X (tryb informacyjny). */
     drawPlaceholder(placeholders.center[i],
       pile.length ? '' : 'A', '',
       valid.indexOf(i) !== -1 && !drag);
@@ -5433,8 +5598,9 @@ function refreshAll(snap){
   if (state.phase === 'play' && sel && !drag){
     valid.forEach(function(i){ ring(colX(i), TABLE_Z); });
     if (state.selected.kind === 'hand'){
-      /* przy pustej kolumnie legalny jest tylko cel uzupełnienia */
-      if (empties.length) empties.forEach(function(i){ ring(colX(i), colZFor(0)); });
+      /* dowolna kolejność: karta kończąca może pójść na pełną kolumnę także
+         przy pustej obok; dopiero po jej położeniu celem jest samo uzupełnienie */
+      if (state.endCardPlaced) empties.forEach(function(i){ ring(colX(i), colZFor(0)); });
       else for (var i = 0; i < 4; i++) ring(colX(i), colZFor(0));
     }
   }
@@ -5559,6 +5725,9 @@ function buildInteractables(){
     laptopHitMeshes.forEach(function(m){ interactables.push(m); });
     if (secretBook) interactables.push(secretBook);
   }
+  if (playerCoffee) playerCoffee.children.forEach(function(part){
+    interactables.push(part);
+  });
   if (drag){
     var dragId = drag.cardId;
     interactables = interactables.filter(function(o){
@@ -5580,6 +5749,12 @@ function handleAction(action){
   if (!action) return;
   ensureAudio();
   if (action.type === 'button'){ handleButton(action.action); return; }
+  if (action.type === 'coffee'){
+    setStatus(renderer && renderer.xr && renderer.xr.isPresenting
+      ? 'To twój kubek z kawą — chwyć go prawym gripem, a będziesz go trzymał w ręku jak kartę. Po mocnym przechyleniu kawa się wyleje.'
+      : 'To twój kubek z kawą. W goglach chwytasz go prawym gripem i trzymasz w ręku jak kartę — po mocnym przechyleniu kawa się wyleje.');
+    return;
+  }
   if (action.type === 'slider'){ setSliderFromPoint(action.key, action.point, false); return; }
   if (action.type === 'secretBook'){
     if (secretBookOut && !secretBookHeld){ releaseSecretBook(); }
@@ -5643,7 +5818,9 @@ function handleAction(action){
           '. Dobierz jeszcze ' + missingCards() + ' — kliknij stosik ponownie albo weź kartę prawym gripem.');
       } else {
         state.needsDraw = false;
-        setStatus(manual
+        setStatus(state.endCardPlaced
+          ? 'Masz karty w ręce. Karta kończąca już leży — uzupełnij pustą kolumnę, a tura skończy się sama.'
+          : manual
           ? 'Masz pięć kart w ręce. Twoja tura — zejdź ze swojego stosu, buduj środek od asa do króla.'
           : 'Dobrałeś ' + n + ' kart. Graj dalej — turę kończysz kartą z ręki na kolumnę.');
       }
@@ -5697,6 +5874,12 @@ function handleAction(action){
   if (action.type === 'center'){
     var sel = selectedCard();
     if (!sel) return;
+    if (state.endCardPlaced){
+      setStatus('Karta kończąca turę już leży — zostało tylko uzupełnić pustą kolumnę kartą z ręki, a tura skończy się sama.');
+      playTone(196, 0, 0.16, 0.035);
+      refreshAll();
+      return;
+    }
     var pile = state.center[action.index];
     if (!canPlayCenter(sel, pile)){
       var need = neededFor(pile);
@@ -5717,7 +5900,7 @@ function handleAction(action){
       setStatus('Zagrałeś wszystkie karty z ręki na środek! Dobierz pięć kolejnych — kliknij stosik do dobrania po lewej stronie stołu.');
     } else if (empties.length){
       setStatus('Zagrywasz ' + cardName(res.card) + (res.closed ? ' i zamykasz stos!' : '.') +
-        ' Kolumna jest pusta — uzupełnij ją kartą z ręki (to nie kończy tury).');
+        ' Kolumna jest pusta — uzupełnij ją kartą z ręki albo najpierw połóż kartę kończącą na pełną kolumnę i uzupełnij pustą potem; kolejność jest dowolna.');
     } else {
       setStatus('Zagrywasz ' + cardName(res.card) + (res.closed ? ' i zamykasz stos!' : '.') +
         ' Graj dalej albo zakończ turę kartą z ręki na kolumnę.');
@@ -5737,39 +5920,64 @@ function handleAction(action){
   }
 }
 
+/* Położenie karty z ręki na kolumnę. Przy pustej kolumnie kolejność jest
+   dowolna (v1.5): najpierw uzupełnienie, potem karta kończąca — albo
+   najpierw karta kończąca na pełną kolumnę (state.endCardPlaced), a potem
+   uzupełnienie pustego miejsca; tura kończy się wtedy sama, bez drugiej
+   karty kończącej. Uzupełnienie pustej kolumny jest obowiązkowe. */
+function finishPlayerTurn(statusText){
+  state.selected = null;
+  state.endCardPlaced = false;
+  setStatus(statusText);
+  state.turn = 1;
+  refreshAll();
+  setTimeout(function(){ aiTurn(); }, 650);
+}
 function placeHandOnColumn(columnIndex){
   var p = state.players[0];
-  var empties = emptyColumns(p);
   var handIndex = state.selected.index;
   if (!p.columns[columnIndex].length){
     var card = refillColumnWith(0, handIndex, columnIndex);
     state.selected = null;
     playSwish();
+    if (state.endCardPlaced && !emptyColumns(p).length){
+      finishPlayerTurn('Uzupełniłeś kolumnę kartą ' + cardName(card) +
+        ' — karta kończąca już leżała, więc tura się kończy. Teraz Marta.');
+      return;
+    }
     if (!p.hand.length){
-      setStatus('Uzupełniłeś kolumnę kartą ' + cardName(card) + ', ale ręka jest pusta — dobierz pięć kart i dopiero potem zakończ turę.');
+      setStatus(state.endCardPlaced
+        ? 'Uzupełniłeś kolumnę kartą ' + cardName(card) + ', ale ręka jest pusta i została pusta kolumna — dobierz pięć kart i uzupełnij ją, a tura skończy się sama.'
+        : 'Uzupełniłeś kolumnę kartą ' + cardName(card) + ', ale ręka jest pusta — dobierz pięć kart i dopiero potem zakończ turę.');
     } else if (emptyColumns(p).length){
-      setStatus('Uzupełniłeś kolumnę kartą ' + cardName(card) + '. Została jeszcze pusta kolumna do uzupełnienia.');
+      setStatus('Uzupełniłeś kolumnę kartą ' + cardName(card) + '. Została jeszcze pusta kolumna do uzupełnienia.' +
+        (state.endCardPlaced ? ' Po jej uzupełnieniu tura skończy się sama.' : ''));
     } else {
       setStatus('Uzupełniłeś kolumnę kartą ' + cardName(card) + '. To nie kończy tury — połóż jeszcze jedną kartę z ręki na kolumnę.');
     }
     refreshAll();
     return;
   }
-  if (empties.length){
-    setStatus('Najpierw uzupełnij pustą kolumnę kartą z ręki — wszystkie kolumny muszą być pełne na koniec tury.');
+  if (state.endCardPlaced){
+    setStatus('Karta kończąca turę już leży na kolumnie — nie kładź drugiej. Uzupełnij pustą kolumnę kartą z ręki, a tura skończy się sama.');
     playTone(196, 0, 0.16, 0.035);
     refreshAll();
     return;
   }
   var placed = endTurnWith(0, handIndex, columnIndex);
-  state.selected = null;
   playSwish();
-  setStatus('Kończysz turę kartą ' + cardName(placed) + ' na kolumnie. Teraz Marta.');
-  state.turn = 1;
-  refreshAll();
-  setTimeout(function(){ aiTurn(); }, 650);
+  if (emptyColumns(p).length){
+    /* karta kończąca najpierw, uzupełnienie potem */
+    state.selected = null;
+    state.endCardPlaced = true;
+    setStatus(!p.hand.length
+      ? 'Położyłeś kartę kończącą ' + cardName(placed) + ' na kolumnie, ale ręka jest pusta — dobierz pięć kart i uzupełnij pustą kolumnę, a tura skończy się sama.'
+      : 'Położyłeś kartę kończącą ' + cardName(placed) + ' na kolumnie. Teraz uzupełnij pustą kolumnę kartą z ręki — tura skończy się sama, bez drugiej karty kończącej.');
+    refreshAll();
+    return;
+  }
+  finishPlayerTurn('Kończysz turę kartą ' + cardName(placed) + ' na kolumnie. Teraz Marta.');
 }
-
 function handleButton(action){
   if (action === 'new'){
     if (!newGameArmed){
@@ -6062,6 +6270,7 @@ function buildControllers(){
     controller.addEventListener('disconnected', function(){
       if (this.userData.handedness === 'left') setHandHeld(false, false);
       if (this.userData.handedness === 'right' && drag) cancelDrag(true);
+      if (this.userData.handedness === 'right' && coffeeHeld) releaseCoffee();
       this.userData.handedness = null;
     });
     controller.addEventListener('selectstart', function(){
@@ -6273,7 +6482,7 @@ function setHandHeld(v, allowPlace){
         setStatus(target.type === 'center'
           ? 'Tu potrzebna jest karta ' + VALUES[neededFor(state.center[target.index]) - 1] +
             ', a w ręce masz ' + cardName(onlyCard) + ' — karta odkłada się na stół.'
-          : 'Najpierw uzupełnij pustą kolumnę. Karta odkłada się na stół.');
+          : 'Karta kończąca już leży — uzupełnij pustą kolumnę. Karta odkłada się na stół.');
         refreshAll();
         return true;
       }
@@ -6388,11 +6597,14 @@ function isLegalDropTarget(target, card, kind){
   card = card || (drag ? cardFromSource(drag) : null);
   kind = kind || (drag ? drag.kind : null);
   if (!card) return false;
-  if (target.type === 'center') return canPlayCenter(card, state.center[target.index]);
+  if (target.type === 'center')
+    return !state.endCardPlaced && canPlayCenter(card, state.center[target.index]);
   if (target.type === 'column'){
     if (kind !== 'hand') return false;
-    var empties = emptyColumns(state.players[0]);
-    return !empties.length || empties.indexOf(target.index) !== -1;
+    /* puste miejsce zawsze wolno uzupełnić; pełna kolumna przyjmuje kartę
+       kończącą także przy pustej kolumnie obok (dowolna kolejność), ale
+       tylko raz — po jej położeniu zostaje samo uzupełnienie */
+    return !state.players[0].columns[target.index].length || !state.endCardPlaced;
   }
   return false;
 }
@@ -6582,6 +6794,7 @@ function rightGripPress(controller){
     return true;
   }
   if (action.type === 'button'){ handleButton(action.action); return true; }
+  if (action.type === 'coffee') return grabCoffee(controller);
   if (action.type === 'secretBook') return grabSecretBook(controller);
   if (action.type === 'deck'){ handleAction(action); return true; }  // grip bierze jedną kartę ze stosiku
   if (!state || state.phase !== 'play' || action.type !== 'source') return false;
@@ -6590,6 +6803,7 @@ function rightGripPress(controller){
 function rightGripRelease(controller){
   if (endColumnSpread('right-grip')) return true;
   if (sliderDrag && sliderDrag.via === 'grip') return endSliderDrag();
+  if (coffeeHeld) return releaseCoffee();
   if (secretBookHeld) return releaseSecretBook();
   if (!drag || drag.via !== 'grip') return false;
   return endDragFromController(controller);
@@ -6739,7 +6953,8 @@ function updatePointerTips(){
       active = true;
       if (hit.action.type === 'button' || hit.action.type === 'source' ||
           hit.action.type === 'deck' || hit.action.type === 'slider' ||
-          hit.action.type === 'secretBook') color = 0x51e07e;
+          hit.action.type === 'secretBook' || hit.action.type === 'coffee')
+        color = 0x51e07e;
       if (hit.object.userData.button && buttonMeshes.indexOf(hit.object.userData.button) !== -1)
         newHovered = hit.object.userData.button;
     }
@@ -6869,8 +7084,14 @@ function fanLocalPose(idx, n){
   var radius = 0.115 * k;
   return {
     x: Math.sin(ang) * radius,
-    y: 0.015 - (1 - Math.cos(ang)) * radius,
-    z: -0.04 + idx * 0.0016,
+    /* płytszy łuk niż dawniej: skrajne karty (zwłaszcza pierwsza) trzymają
+       linię z resztą wachlarza i nie odstają niżej */
+    y: 0.015 - (1 - Math.cos(ang)) * radius * 0.55,
+    /* krok w głąb wyraźnie większy niż dawniej (0,0016): przy pochyleniu
+       wachlarza lewa krawędź kolejnej karty chowała się za poprzednią
+       i ostatnia dobrana karta wyglądała na wsuniętą pod spód. Teraz każda
+       kolejna karta leży w całości na poprzedniej, ostatnia na wierzchu. */
+    z: -0.04 + idx * 0.0046 * k,
     rotZ: -ang
   };
 }
@@ -7023,7 +7244,7 @@ function pollVrInput(dt){
         ensureAudio();
         rightGripPress(controllerForHand('right'));
       } else if (!rGripPressed && rGripWas &&
-                 ((drag && drag.via === 'grip') || secretBookHeld)){
+                 ((drag && drag.via === 'grip') || secretBookHeld || coffeeHeld)){
         rightGripRelease(controllerForHand('right'));
       }
     }
@@ -7563,6 +7784,7 @@ function animate(){
     if (menuContent === 'options') drawMenuPanel();
   }
   updateDropRing();
+  updatePlayerCoffee(dt);
   /* Marta żyje: oddech, mruganie, spojrzenia na karty i na gracza,
      drobne gesty; w swojej turze jest bardziej ożywiona. */
   if (opponent){
@@ -7701,14 +7923,15 @@ function animate(){
   /* para znad kawek: kłębki unoszą się, rosną i znikają w pętli */
   steamPuffs.forEach(function(p){
     var cyc = (t * 0.22 + p.phase) % 1;
-    var off = p.marta ? martaCupOffset : null;
+    var off = p.marta ? martaCupOffset : (p.player ? playerCupOffset : null);
     p.mesh.position.set(
       p.x + (off ? off.x : 0) + Math.sin(p.drift + cyc * 5.2) * 0.012 * cyc,
       TABLE_Y + 0.115 + (off ? off.y : 0) + cyc * 0.17,
       p.z + (off ? off.z : 0) + Math.cos(p.drift + cyc * 4.1) * 0.01 * cyc);
     var sc = 0.5 + cyc * 1.1;
     p.mesh.scale.set(sc, sc * 1.35, sc);
-    p.mesh.material.opacity = Math.sin(cyc * Math.PI) * 0.18;
+    p.mesh.material.opacity = Math.sin(cyc * Math.PI) * 0.18 *
+      (p.player ? Math.max(0.1, coffeeLevel) : 1);
   });
   if (vinylRecord && music.on) vinylRecord.rotation.y -= dt * 1.9;  // płyta kręci się, gdy gra
   /* kot w kącie jest obudzony: oddycha, rozgląda się po pokoju
@@ -7905,6 +8128,14 @@ window.__stosy = {
   get secretBook(){ return secretBook; },
   get secretBookHome(){ return secretBookHome; },
   grabSecretBook:grabSecretBook, releaseSecretBook:releaseSecretBook,
+  grabCoffee:grabCoffee, releaseCoffee:releaseCoffee,
+  updatePlayerCoffee:updatePlayerCoffee,
+  get playerCoffee(){ return playerCoffee; },
+  get coffeeHeld(){ return coffeeHeld; },
+  get coffeeLevel(){ return coffeeLevel; },
+  set coffeeLevel(v){ coffeeLevel = v; },
+  get spillDrops(){ return spillDrops; },
+  get spillPuddle(){ return spillPuddle; },
   get fanScaleFactor(){ return fanScaleFactor; },
   get optionTooltip(){ return optionTooltip; },
   saveLayoutScale:saveLayoutScale,
