@@ -262,7 +262,7 @@ function modeJokers(){ return gameMode === 'turbo' ? 12 : 8; }
 var options = { drawMode:'manual', turnMode:'snap', backDesign:'foto-kanion', place:'room' };  // domyślnie: manualne dobieranie, pokój, koszulki ze zdjęciem z kanionu
 var deckBackFlip = false;  // losowa orientacja koszulek stosiku do pobrania
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
-var VERSION = 'v1.9';
+var VERSION = 'v1.10';
 /* Badge wersji na ekranie startowym bierze numer z VERSION powyżej,
    nie z tekstu wpisanego w HTML — inaczej przy podbiciu wersji badge
    zostaje w tyle (tak było przy v1.8: pokazywał v1.7). */
@@ -293,7 +293,8 @@ var VERSION_HISTORY = [
   { v:'v1.6', text:'Kawa wylana na kota: głośne miauczenie i kot biega po pokoju jak poparzony, a potem wraca do kuwety. Karty w wachlarzu w ręku stykają się ze sobą bez odstępów — nie wiszą już jedna nad drugą z przerwami. Lewy kontroler wyrównany do osi, tak jak prawy: wskaźnik nie ucieka już w lewo, a wachlarz po chwyceniu stoi prosto przed tobą, bez wykrzywiania ręki. Gdy karta kończąca turę już leży, a pusta kolumna nadal czeka na uzupełnienie, po 5 sekundach jej pole zaczyna pulsować tak samo jak stos do dobierania, gdy trzeba dobrać kartę (tylko w tej sytuacji). Rozlana kawa zostawia na suknie trwałą, nieregularną plamę w miejscu rozlania: zostaje do końca gry, z czasem nieco blednie, jakby wsiąkła, a odstawienie kubka i dolewka jej nie usuwają — każde rozlanie dokłada swoją plamę.' },
   { v:'v1.7', text:'Joker ma wartość tylko na czterech stosach na środku stołu — tam pokazuje zastępowaną kartę z gwiazdką. Wszędzie indziej jest zwykłą kartą Jokera ze gwiazdką i napisem JOKER, bez wartości: w ręku po dobraniu, na kolumnie, w stosie do zejścia i po przetasowaniu kart ze środka. Wartość przyjmuje dopiero w momencie położenia na środkowym stosie.' },
   { v:'v1.8', text:'Wachlarz Marty jest przylepiony do jej ręki i nie rozjeżdża się przy ruchach ręki. Kubki kawy trzymają się dłoni: twój kubek podąża za kontrolerem bez opóźnienia, a kubek Marty nie odkleja się od jej dłoni przy piciu. Ustawienia suwaków na suknie zapisują się automatycznie i wracają po ponownym otwarciu gry. Karty mają zaokrąglone rogi jak prawdziwe. Dobieranie kart do pięciu: grip przenosi kartę prosto do wachlarza, a trigger chwyta ją i trzyma w powietrzu — po puszczeniu triggera karta wskakuje do wachlarza. Po skończonej grze Marta reaguje jak w życiu: gdy przegra, wstaje bez słowa, strąca kubek i chodzi po pokoju, a gdy wygra, wstaje i robi rundę honorową wokół stołu z rękami w górze, po czym siada z powrotem.' },
-  { v:'v1.9', text:'Tryb Turbo na tablicy za Martą: szybka gra z dziesięcioma kartami do zejścia i dwunastoma Jokerami, a informacje na tablicy zajmują teraz górną połowę, żeby w dolnej zmieścił się wybór trybu. Zmiana trybu zaczyna nową grę w wybranym trybie, a statystyki liczą Turbo osobno. Dobieranie prawym gripem zawsze przenosi kartę prosto do wachlarza, bez łapania jej w rękę. Marta po przegranej wstaje, strąca kubek, podchodzi do drzwi, wychodzi i trzaska nimi za sobą. Na ekranie startowym w przeglądarce jest przycisk muzyki, którym wyłączysz gramofon także po wyjściu z VR.' }
+  { v:'v1.9', text:'Tryb Turbo na tablicy za Martą: szybka gra z dziesięcioma kartami do zejścia i dwunastoma Jokerami, a informacje na tablicy zajmują teraz górną połowę, żeby w dolnej zmieścił się wybór trybu. Zmiana trybu zaczyna nową grę w wybranym trybie, a statystyki liczą Turbo osobno. Dobieranie prawym gripem zawsze przenosi kartę prosto do wachlarza, bez łapania jej w rękę. Marta po przegranej wstaje, strąca kubek, podchodzi do drzwi, wychodzi i trzaska nimi za sobą. Na ekranie startowym w przeglądarce jest przycisk muzyki, którym wyłączysz gramofon także po wyjściu z VR.' },
+  { v:'v1.10', text:'Dobieranie gripem zawsze prosto do wachlarza: karta lecąca do wachlarza nie przechwytuje już gripa, nawet gdy jest dużo bliżej ręki niż stosik do dobierania. Tablica za Martą wisi wyżej, górną krawędzią równo z górną krawędzią okna. Wiszący kwiatek nad regałem ma liście i kwiatki podciągnięte pod doniczkę, nic nie wisi w powietrzu pod nią. Gra działa płynniej: mniej pracy w każdej klatce, cienie odświeżane co drugą klatkę i szybsze celowanie promieniem w karty.' }
 ];
 /* Plansza „Co nowego” na ścianie bierze treść z tego samego wpisu
    VERSION_HISTORY co „Aktualizacje”: wpisu o numerze VERSION, a gdyby
@@ -1838,6 +1839,7 @@ function colZFor(pl){ return TABLE_Z + (pl === 0 ? 0.25 : -0.25) * layoutScale.d
 var scene, camera, renderer, rig;
 var cardMeshes = {};       // id -> mesh
 var cardTargets = {};      // id -> {pos, rot, scale}
+var cardTargetIds = [];    // id kart z celem (bez Object.keys co klatkę)
 var interactables = [];
 var placeholders = { center:[], columns:[[],[]], stock:[null,null], deck:null };
 var highlightRings = [];
@@ -1938,6 +1940,11 @@ function initScene(){
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  /* Mapa cieni odświeżana co drugą klatkę (animate): pokój stoi
+     w miejscu, a cienie kart i Marty przy połowie częstości wyglądają
+     tak samo, za to połowa kosztu rysowania cieni znika. */
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   renderer.xr.enabled = true;
@@ -3613,16 +3620,18 @@ function buildRoomExtras(){
     var trail = new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.16, 6),
       mat(t % 2 ? 0x3f8250 : 0x2f6b3e, 0.9));
     trail.scale.set(1, 1, 0.35);
-    trail.position.set(2.5 + Math.cos(a) * 0.1, 2.3 - (t % 3) * 0.08,
-      -2.3 + Math.sin(a) * 0.1);
+    /* liście przy samej doniczce (jej spód na y = 2,38) — nic nie wisi
+       w powietrzu daleko pod nią, jak dawniej przy y do 2,14 */
+    trail.position.set(2.5 + Math.cos(a) * 0.085, 2.38 - (t % 3) * 0.035,
+      -2.3 + Math.sin(a) * 0.085);
     trail.rotation.set(Math.PI + Math.sin(a) * 0.5, 0, Math.cos(a) * 0.5);
     scene.add(trail);
     if (t % 2 === 0){
       var bloom = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8),
         mat(t % 4 ? 0xd97a86 : 0xf0b35e, 0.85));
       bloom.scale.y = 0.6;
-      bloom.position.set(2.5 + Math.cos(a) * 0.12, 2.22 - (t % 3) * 0.08,
-        -2.3 + Math.sin(a) * 0.12);
+      bloom.position.set(2.5 + Math.cos(a) * 0.1, 2.33 - (t % 3) * 0.035,
+        -2.3 + Math.sin(a) * 0.1);
       scene.add(bloom);
     }
   }
@@ -5403,19 +5412,21 @@ function buildPanelAndButtons(){
   /* Panel między oknem a obrazem „Między seriami”: węższy, pionowy —
      wersja, tura, czas gry, talia i stosy jedno pod drugim. */
   var frame = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.98, 0.03), mat(0x4a3420, 0.7));
-  frame.position.set(0.08, 1.78, -2.8);
+  /* górna krawędź równo z górną krawędzią okna (1,78 + 0,635 = 2,415):
+     środek tablicy na 2,415 - 0,49 = 1,925 */
+  frame.position.set(0.08, 1.925, -2.8);
   scene.add(frame);
   panelFrame = frame;
   panelMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.92),
     new THREE.MeshBasicMaterial({ map:panelTex }));
-  panelMesh.position.set(0.08, 1.78, -2.782);
+  panelMesh.position.set(0.08, 1.925, -2.782);
   scene.add(panelMesh);
   /* Wybór trybu gry na dolnej połowie tablicy (informacje zajmują
      górną połowę — drawPanel). Przyciski klikalne promieniem
      i kursorem; poza pokojem znikają razem z tablicą. */
   modeButtons = [
-    makeButton3D('Zwykła gra', -0.09, 1.55, -2.762, 'modeNormal', 0, 0.32, 0.115),
-    makeButton3D('Turbo', 0.25, 1.55, -2.762, 'modeTurbo', 0, 0.32, 0.115)
+    makeButton3D('Zwykła gra', -0.09, 1.695, -2.762, 'modeNormal', 0, 0.32, 0.115),
+    makeButton3D('Turbo', 0.25, 1.695, -2.762, 'modeTurbo', 0, 0.32, 0.115)
   ];
   modeButtons.forEach(function(b){ b.roomOnly = true; });
   updateModeButtons();
@@ -5948,6 +5959,29 @@ function makeCardGeometry(){
   uv.needsUpdate = true;
   return geo;
 }
+/* Celowanie promieniem w kartę liczone na jej prostopadłościanie
+   zamiast na trójkątach zaokrąglonej geometrii: promień jest rzucany
+   kilka razy w każdej klatce (wskaźniki obu rąk i podświetlenie),
+   a test trójkątów każdej karty w zasięgu kosztował najwięcej
+   z całej obsługi promienia. Trafienie w sam zaokrąglony róg karty
+   liczy się jak trafienie w kartę — przy celowaniu to tylko pomaga. */
+var tmpCardRay = null, tmpCardInv = null, tmpCardPoint = null;
+function cardRaycast(raycaster, intersects){
+  if (!tmpCardRay){
+    tmpCardRay = new THREE.Ray();
+    tmpCardInv = new THREE.Matrix4();
+    tmpCardPoint = new THREE.Vector3();
+  }
+  if (!cardGeo.boundingBox) cardGeo.computeBoundingBox();
+  tmpCardInv.copy(this.matrixWorld).invert();
+  tmpCardRay.copy(raycaster.ray).applyMatrix4(tmpCardInv);
+  var hitPoint = tmpCardRay.intersectBox(cardGeo.boundingBox, tmpCardPoint);
+  if (!hitPoint) return;
+  var worldPoint = hitPoint.clone().applyMatrix4(this.matrixWorld);
+  var distance = raycaster.ray.origin.distanceTo(worldPoint);
+  if (distance < raycaster.near || distance > raycaster.far) return;
+  intersects.push({ distance:distance, point:worldPoint, object:this });
+}
 function ensureCardMesh(card){
   if (cardMeshes[card.id]) return cardMeshes[card.id];
   if (!cardGeo) cardGeo = makeCardGeometry();
@@ -5958,6 +5992,7 @@ function ensureCardMesh(card){
      czystej bieli, żeby nie raziły w ciemnym pokoju. */
   var material = new THREE.MeshBasicMaterial({ map:atlas, color:0xf2ead9, toneMapped:false });
   var m = new THREE.Mesh(cardGeo, material);
+  m.raycast = cardRaycast;
   m.castShadow = true;
   m.userData.card = card;
   m.userData.mat = material;
@@ -5982,6 +6017,7 @@ var FACE_DOWN = { x:Math.PI / 2, y:0, z:0 };
 
 function setTarget(card, x, y, z, rot, scale){
   if (drag && drag.cardId === card.id) return;  // przenoszona karta podąża za wskaźnikiem
+  if (!cardTargets[card.id]) cardTargetIds.push(card.id);
   cardTargets[card.id] = {
     pos:new THREE.Vector3(x, y, z),
     rot:new THREE.Euler(rot.x, rot.y, rot.z, rot.order || 'XYZ'),
@@ -5993,6 +6029,7 @@ function setTarget(card, x, y, z, rot, scale){
 function layoutCards(snap){
   if (!state) return;
   cardTargets = {};
+  cardTargetIds = [];
   var i, j;
   /* talia dobierania: cały stos stoi nieruchomo, lekko przekrzywiony;
      tylko wierzchnia karta losowo zmienia orientację koszulki przy
@@ -6230,6 +6267,7 @@ function updateShuffleAnim(nowMs){
 
 function refreshAll(snap){
   if (!state) return;
+  clearPickCache();  // układ kart się zmienia — trafienia promienia od nowa
   /* początek sekwencji dobierania: pierwszą kartę wolno dobrać lewym
      gripem, resztę prawym gripem albo triggerem jak dotąd */
   var canDraw = canDrawNow();
@@ -7158,24 +7196,39 @@ var LEFT_YAW_FIX = -0.15;  // rad: korekta lewego kontrolera (patrz niżej)
    lekko ukosem i trzeba było wykrzywiać rękę. Korekta obraca promień,
    linię wskaźnika i wachlarz lewej ręki o ten sam kąt wokół pionowej osi
    kontrolera, wyrównując je do osi chwytu tak jak w prawej ręce. */
+var tmpRayAxis = null, tmpRayQuat = null;
 function controllerRayDir(controller, out){
   controller.getWorldDirection(out);
   out.multiplyScalar(-1);
   if (controller.userData.handedness === 'left'){
-    var axis = new THREE.Vector3(0, 1, 0);
-    var q = new THREE.Quaternion();
-    controller.getWorldQuaternion(q);
-    axis.applyQuaternion(q);
-    out.applyAxisAngle(axis, LEFT_YAW_FIX);
+    if (!tmpRayAxis){ tmpRayAxis = new THREE.Vector3(); tmpRayQuat = new THREE.Quaternion(); }
+    tmpRayAxis.set(0, 1, 0);
+    controller.getWorldQuaternion(tmpRayQuat);
+    tmpRayAxis.applyQuaternion(tmpRayQuat);
+    out.applyAxisAngle(tmpRayAxis, LEFT_YAW_FIX);
   }
   return out;
 }
+/* Trafienie promienia kontrolera liczone raz na klatkę i współdzielone
+   przez wskaźnik, podświetlenie karty i wciśnięcia przycisków —
+   dawniej ten sam promień był rzucany trzy razy w każdej klatce.
+   Cache czyszczony przy każdym refreshAll (zmiana układu kart). */
+var pickFrameSeq = 0;
+var tmpPickOrigin = null, tmpPickDir = null;
 function pickHitFromController(controller){
   if (!controller) return null;
-  var origin = new THREE.Vector3(), dir = new THREE.Vector3();
-  controller.getWorldPosition(origin);
-  controllerRayDir(controller, dir);
-  return pickHitFromRay(origin, dir);
+  var ud = controller.userData;
+  if (ud.pickCacheFrame === pickFrameSeq) return ud.pickCacheHit;
+  if (!tmpPickOrigin){ tmpPickOrigin = new THREE.Vector3(); tmpPickDir = new THREE.Vector3(); }
+  controller.getWorldPosition(tmpPickOrigin);
+  controllerRayDir(controller, tmpPickDir);
+  var hit = pickHitFromRay(tmpPickOrigin, tmpPickDir);
+  ud.pickCacheFrame = pickFrameSeq;
+  ud.pickCacheHit = hit;
+  return hit;
+}
+function clearPickCache(){
+  controllers.forEach(function(c){ c.userData.pickCacheFrame = -1; });
 }
 function pickFromController(controller){
   var hit = pickHitFromController(controller);
@@ -7540,39 +7593,60 @@ function endPanelDrag(){
   }
   return true;
 }
-/* Czy promień kontrolera trafia w stosik do dobierania (placeholder
-   albo wierzchnią kartę talii) i w jakiej odległości. Przy dobieraniu
-   grip i trigger mają zawsze trafić w stosik, nawet gdy dobrana przed
-   chwilą karta leci do wachlarza i przecina promień — inaczej grip
-   czasem łapał tę kartę w rękę zamiast dobrać następną. */
+/* Czy promień kontrolera celuje w stosik do dobierania i w jakiej
+   odległości. Przy dobieraniu grip i trigger mają zawsze trafić
+   w stosik, nawet gdy dobrana przed chwilą karta leci do wachlarza
+   i przecina promień — inaczej grip czasem łapał tę kartę w rękę
+   zamiast dobrać następną. Liczy się trafienie w placeholder albo
+   wierzchnią kartę talii, a także celowanie tuż obok stosiku
+   (promień przechodzi do 11 cm od jego środka), bo lecąca karta
+   potrafi zasłonić sam stosik przed promieniem. */
+var tmpDeckOrigin = null, tmpDeckDir = null, tmpDeckVec = null;
 function deckHitDistance(controller){
   if (!controller || !state || !canDrawNow() || !state.draw.length) return null;
-  var origin = new THREE.Vector3(), dir = new THREE.Vector3();
-  controller.getWorldPosition(origin);
-  controllerRayDir(controller, dir);
-  raycaster.set(origin, dir);
+  if (!tmpDeckOrigin){
+    tmpDeckOrigin = new THREE.Vector3();
+    tmpDeckDir = new THREE.Vector3();
+    tmpDeckVec = new THREE.Vector3();
+  }
+  controller.getWorldPosition(tmpDeckOrigin);
+  controllerRayDir(controller, tmpDeckDir);
+  raycaster.set(tmpDeckOrigin, tmpDeckDir);
   var targets = [];
   if (placeholders.deck) targets.push(placeholders.deck);
   var dt = top(state.draw);
   if (dt && cardMeshes[dt.id]) targets.push(cardMeshes[dt.id]);
-  if (!targets.length) return null;
-  var hits = raycaster.intersectObjects(targets, false);
-  return hits.length ? hits[0].distance : null;
+  if (targets.length){
+    var hits = raycaster.intersectObjects(targets, false);
+    if (hits.length) return hits[0].distance;
+  }
+  tmpDeckVec.set(deckX(), TABLE_Y + 0.03, deckZ()).sub(tmpDeckOrigin);
+  var along = tmpDeckVec.dot(tmpDeckDir);
+  if (along <= 0) return null;
+  var perp2 = tmpDeckVec.lengthSq() - along * along;
+  return perp2 <= 0.11 * 0.11 ? along : null;
 }
 function drawAimWins(controller, hit){
   var dd = deckHitDistance(controller);
   if (dd == null) return false;
   if (!hit) return true;
   if (hit.action.type === 'deck') return true;
-  /* karta w locie do wachlarza przed stosikiem nie przechwytuje gripa */
-  return hit.action.type === 'source' && dd <= hit.distance + 0.45;
+  if (hit.action.type !== 'source') return false;
+  /* Karta z ręki — także ta lecąca do wachlarza po dobraniu — nigdy
+     nie przechwytuje gripa ani triggera, gdy celujesz w stosik:
+     przy dobieraniu do pięciu zagranie z ręki i tak jest zablokowane,
+     a lecąca karta bywa dużo bliżej ręki niż stosik, więc dawny
+     warunek „stosik co najwyżej 0,45 m dalej” czasem przegrywał
+     i grip łapał kartę w rękę zamiast dobrać następną do wachlarza. */
+  if (hit.action.kind === 'hand') return true;
+  return dd <= hit.distance + 0.45;
 }
 /* Prawy trigger: na karcie zaczyna przenoszenie, na reszcie działa jak klik. */
 function rightTriggerPress(controller){
   if (drag) return;
-  if (beginColumnSpreadFromController(controller, 'right-trigger')) return;
   var hit = pickHitFromController(controller);
   if (drawAimWins(controller, hit)){ drawWithTriggerHold(controller); return; }
+  if (beginColumnSpreadFromController(controller, 'right-trigger')) return;
   if (!hit) return;
   var action = hit.action;
   if (action.type === 'slider') beginSliderDrag(controller, action.key, hit.point, 'trigger');
@@ -7615,10 +7689,12 @@ function drawWithTriggerHold(controller){
    Grip na czymś innym niż karta nic nie robi. */
 function rightGripPress(controller){
   if (drag) return false;
-  if (beginColumnSpreadFromController(controller, 'right-grip')) return true;
   var hit = pickHitFromController(controller);
-  /* dobieranie gripem: karta zawsze prosto do wachlarza, nigdy w rękę */
+  /* dobieranie gripem: karta zawsze prosto do wachlarza, nigdy w rękę —
+     sprawdzane przed rozwijaniem kolumny, żeby promień celujący
+     w stosik nie został przechwycony przez kartę kolumny po drodze */
   if (drawAimWins(controller, hit)){ handleAction({ type:'deck' }); return true; }
+  if (beginColumnSpreadFromController(controller, 'right-grip')) return true;
   if (!hit) return false;
   var action = hit.action;
   if (action.type === 'slider'){
@@ -8539,6 +8615,9 @@ var lastFrameMs = 0;
 var tmpQuat = new THREE.Quaternion();
 var tmpEuler = new THREE.Euler();
 function animate(){
+  pickFrameSeq++;
+  if (renderer.shadowMap && (pickFrameSeq % 2 === 0))
+    renderer.shadowMap.needsUpdate = true;
   var nowMs = performance.now();
   var t = (nowMs - clockStart) / 1000;
   var dt = lastFrameMs ? Math.min(0.05, (nowMs - lastFrameMs) / 1000) : 0.016;
@@ -8549,12 +8628,15 @@ function animate(){
   } else {
     pollFlatKeys(dt);
   }
-  /* karty płyną do swoich miejsc */
-  Object.keys(cardTargets).forEach(function(id){
-    if (martaMove && String(martaMove.cardId) === id) return;  // karta Marty płynie własnym torem
-    if (shuffleAnim && shuffleAnim.ids.indexOf(Number(id)) !== -1) return;  // karta w animacji tasowania
+  /* karty płyną do swoich miejsc; karta, która już osiadła na miejscu,
+     nie kosztuje nic w kolejnych klatkach (większość talii leży
+     nieruchomo przez całą rozgrywkę) */
+  for (var cti = 0; cti < cardTargetIds.length; cti++){
+    var id = cardTargetIds[cti];
+    if (martaMove && martaMove.cardId === id) continue;  // karta Marty płynie własnym torem
+    if (shuffleAnim && shuffleAnim.ids.indexOf(id) !== -1) continue;  // karta w animacji tasowania
     var m = cardMeshes[id], target = cardTargets[id];
-    if (!m || !target) return;
+    if (!m || !target || target.settled) continue;
     var dist = m.position.distanceTo(target.pos);
     var k = dist > 0.25 ? 0.16 : 0.24;
     m.position.lerp(target.pos, k);
@@ -8564,7 +8646,14 @@ function animate(){
     m.quaternion.slerp(tmpQuat, 0.22);
     var s = m.scale.x + (target.scale - m.scale.x) * 0.22;
     m.scale.setScalar(s);
-  });
+    if (dist < 0.0012 && Math.abs(target.scale - s) < 0.002 &&
+        m.quaternion.angleTo(tmpQuat) < 0.01){
+      m.position.copy(target.pos);
+      m.quaternion.copy(tmpQuat);
+      m.scale.setScalar(target.scale);
+      target.settled = true;
+    }
+  }
   /* karty w lewej ręce i karta przenoszona prawym triggerem (VR) */
   if (state && renderer.xr.isPresenting){
     if (handHeld){
