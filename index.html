@@ -102,7 +102,6 @@
     <button type="button" data-menu-action="stats">Statystyki</button>
     <button type="button" data-menu-action="environment">Miejsce: pokój</button>
     <button type="button" data-menu-action="daynight">Pora: dzień</button>
-    <button type="button" data-menu-action="spotify">Spotify</button>
     <button type="button" data-menu-action="exit">Wyjdź z gry</button>
     <button type="button" class="primary" data-menu-action="refresh" title="Przeładuj stronę i pobierz najnowszą wersję gry">Odśwież</button>
   </div>
@@ -172,7 +171,7 @@
       <li><b>Opcje</b>: dobieranie automatyczne albo manualne (po jednej karcie na kliknięcie stosiku albo wzięcie jej gripem), obrót prawą gałką, miejsce gry (pokój, morze, pustynia, las, góry — każde dzień/noc) i wzór koszulek kart. Poza pokojem plansze informacyjne znikają i zostaje samo menu; duża plansza pojawia się po otwarciu treści i chowa po ponownym kliknięciu przycisku.</li>
       <li><b>Suwaki na suknie</b> w twoim prawym rogu stołu: odstępy kolumn, odległość kart od środka gry i wielkość kart — przesuwasz je triggerem albo gripem (bez gogli myszą). Karta z ręki przykładana do wachlarza pokazuje obwódkę wachlarza, a gdy zbliży się do niego całkiem, obwódka staje się jednolita i cele na stole są nieaktywne — jedynym celem jest wachlarz, więc nie da się przypadkiem odłożyć karty na kolumnę.</li>
       <li><b>W pokoju:</b> pod obrazem „Między seriami” wisi mała kwadratowa plansza kanału YouTube z twoją oryginalną ikoną kanału — niesporczakiem na motocyklu (klik otwiera kanał w nowej zakładce, gra zostaje otwarta), przy gramofonie stoi lampka-słupek i ceglana ścianka, w kącie kot w kuwecie rozgląda się po pokoju, a za tobą stoliczek z laptopem — prawdziwą stronę kanału przewijasz, przytrzymując ekran triggerem i przeciągając. <b>Wyjście z gry</b> jest przez drzwi na ścianie menu: najedź na nie, a pojawi się napis „Wyjdź z gry”.</li>
-      <li><b>Panel menu</b> na prawej ścianie przewijasz, przytrzymując go triggerem i przeciągając; krótkie kliknięcie panelu zamyka treść. <b>Gramofon</b> w kąciku ma mały pstryczek góra–dół — włącza wbudowaną muzykę i kręcącą się płytę; w trybie płaskim przycisk <b>Spotify</b> w menu otwiera twoją playlistę w nowej karcie.</li>
+      <li><b>Panel menu</b> na prawej ścianie przewijasz, przytrzymując go triggerem i przeciągając; krótkie kliknięcie panelu zamyka treść. <b>Gramofon</b> w kąciku ma mały pstryczek góra–dół — włącza wbudowaną muzykę i kręcącą się płytę.</li>
       <li>Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca, a w przód/tył zmienia wysokość. Przyciski: <b>B</b> — siedzenie przy samej krawędzi stołu na wysokości oczu Marty, <b>Y</b> — wyżej i dalej, jak Marta (gra triggerem na odległość), <b>przytrzymanie X</b> — liczby kart nad stosami, <b>A</b> — potwierdź albo dobierz. Domyślna pozycja jest o pół głowy wyżej niż Marta. Bez gogli liczby kart pokazuje przytrzymanie klawisza X.</li>
       <li><b>Bez gogli:</b> klikaj albo dotykaj kart, celów i przycisków menu; kamerę przesuwasz klawiszami WASD lub strzałkami (Q/E — wysokość).</li>
     </ul>
@@ -1001,8 +1000,8 @@ function playMeow(loud, delay){
 /* Muzyka z gramofonu: wbudowany, generowany na żywo podkład instrumentalny
    (WebAudio) — spokojna progresja Em–C–G–D w klimacie klasycznego rocka /
    ambientu: miękki pad, bas, delikatne arpeggio i szum winylu. Prawdziwe
-   okienko Spotify nie może działać wewnątrz sesji VR, więc w goglach gra
-   ten podkład, a w trybie płaskim przycisk Spotify otwiera playlistę. */
+   okienko z zewnętrznym serwisem muzycznym nie może działać wewnątrz
+   sesji VR, więc w goglach gra ten podkład. */
 var music = { on:false, timer:null, master:null, bar:0, nextBarAt:0, sources:[] };
 var MUSIC_CHORDS = [
   { bass:82.41,  tones:[164.81, 196.00, 246.94, 329.63] },  // Em
@@ -5238,7 +5237,7 @@ var MENU_TEXTS = {
     'Na suknie w twoim prawym rogu są trzy suwaki układu stołu: odstępy kolumn, odległość kart od środka gry i wielkość kart — przesuwasz je triggerem albo gripem. Karta z ręki przykładana do wachlarza pokazuje obwódkę wachlarza, a gdy zbliży się do niego całkiem, obwódka staje się jednolita i cele na stole są nieaktywne — jedynym celem jest wachlarz, więc nie da się przypadkiem odłożyć karty na kolumnę.',
     'W pokoju: pod obrazem „Między seriami” wisi mała kwadratowa plansza kanału YouTube z twoją oryginalną ikoną kanału — niesporczakiem na motocyklu (klik otwiera kanał w nowej zakładce, gra zostaje otwarta), a za tobą stoi stoliczek z laptopem — prawdziwą stronę kanału przewijasz, przytrzymując ekran triggerem i przeciągając. Wyjście z gry jest przez drzwi na ścianie menu: najedź na nie promieniem, a pojawi się napis „Wyjdź z gry” — kliknij drzwi dwa razy, żeby wyjść. W kącie pokoju kot w kuwecie rozgląda się po pokoju (nie wylewaj na niego kawy — miauczy i biega jak poparzony), a na regaliku cyfrowy zegar pokazuje prawdziwą godzinę.',
     'Lewa gałka porusza tobą po pokoju, prawa gałka w bok obraca, a w przód/tył zmienia wysokość. Przyciski: B — siedzenie przy samej krawędzi stołu na wysokości oczu Marty, Y — wyżej i dalej jak Marta (gra triggerem na odległość), przytrzymanie X — liczby kart nad stosami, A — potwierdź albo dobierz. Domyślnie siedzisz o pół głowy wyżej niż Marta.',
-    'Ten panel przewijasz, przytrzymując go triggerem i przeciągając; krótkie kliknięcie zamyka treść. Gramofon w kąciku pokoju ma mały pstryczek góra–dół na froncie — włącza wbudowaną muzykę i kręcącą się płytę. W trybie płaskim przycisk Spotify w menu otwiera twoją playlistę w nowej karcie.'
+    'Ten panel przewijasz, przytrzymując go triggerem i przeciągając; krótkie kliknięcie zamyka treść. Gramofon w kąciku pokoju ma mały pstryczek góra–dół na froncie — włącza wbudowaną muzykę i kręcącą się płytę.'
   ]},
   options: { title:'Opcje', lines:[
     'Dobieranie: automatyczne albo manualne (przed swoją turą sam dobierasz do pięciu, po jednej karcie na kliknięcie stosiku albo wzięcie jej prawym gripem).',
@@ -6384,12 +6383,6 @@ function handleButton(action){
   if (action === 'updates'){ toggleUpdates(); return; }
   if (action === 'environment'){ cyclePlace(); return; }
   if (action === 'gramophone'){ toggleMusic(); return; }
-  if (action === 'spotify'){
-    /* tylko tryb płaski: playlista użytkownika w nowej karcie */
-    window.open('https://open.spotify.com/playlist/37i9dQZEVXcHGelsOLiX5R', '_blank', 'noopener');
-    setStatus('Spotify otwarty w nowej karcie — wybierz swoją playlistę i włącz ją tam. W goglach gramofon gra wbudowaną muzykę pstryczkiem na froncie.');
-    return;
-  }
   if (action === 'exit'){ exitGame(); return; }
   if (action === 'refresh'){ location.reload(); return; }
 }
