@@ -253,8 +253,12 @@ var options = { drawMode:'manual', turnMode:'snap', backDesign:'foto-kanion', pl
 var deckBackFlip = false;  // losowa orientacja koszulek stosiku do pobrania
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
 var VERSION = 'v1.7';
-/* Historia wersji — dopisywać przy każdej kolejnej wersji (przycisk
-   „Aktualizacje” w menu na ścianie pokazuje ją w VR i w trybie płaskim). */
+/* Historia wersji — JEDYNE źródło zmian gry. Przy kolejnej wersji
+   wystarczy dopisać tu wpis i podbić VERSION powyżej: przycisk
+   „Aktualizacje” pokazuje całą tę listę (w VR i w trybie płaskim),
+   a plansza ścienna „Co nowego w …” sama bierze z niej wpis bieżącej
+   wersji (currentVersionBoardLines niżej). Nie wpisywać zmian nigdzie
+   indziej, żeby plansza i Aktualizacje nie rozjechały się jak przy v1.7. */
 var VERSION_HISTORY = [
   { v:'v0.1', text:'Pierwsza wersja: Stosy przy wirtualnym stole w VR, przeciwnik niesporczak, celowanie promieniem i triggerem, trzy poziomy trudności, tryb płaski na telefon i komputer.' },
   { v:'v0.2', text:'Swobodne poruszanie się: lewa gałka — ruch, prawa — obrót co 30° i wysokość, przyciski A/B/X/Y, pozycja startowa odsunięta od stołu.' },
@@ -275,6 +279,27 @@ var VERSION_HISTORY = [
   { v:'v1.6', text:'Kawa wylana na kota: głośne miauczenie i kot biega po pokoju jak poparzony, a potem wraca do kuwety. Karty w wachlarzu w ręku stykają się ze sobą bez odstępów — nie wiszą już jedna nad drugą z przerwami. Lewy kontroler wyrównany do osi, tak jak prawy: wskaźnik nie ucieka już w lewo, a wachlarz po chwyceniu stoi prosto przed tobą, bez wykrzywiania ręki. Gdy karta kończąca turę już leży, a pusta kolumna nadal czeka na uzupełnienie, po 5 sekundach jej pole zaczyna pulsować tak samo jak stos do dobierania, gdy trzeba dobrać kartę (tylko w tej sytuacji). Rozlana kawa zostawia na suknie trwałą, nieregularną plamę w miejscu rozlania: zostaje do końca gry, z czasem nieco blednie, jakby wsiąkła, a odstawienie kubka i dolewka jej nie usuwają — każde rozlanie dokłada swoją plamę.' },
   { v:'v1.7', text:'Joker ma wartość tylko na czterech stosach na środku stołu — tam pokazuje zastępowaną kartę z gwiazdką. Wszędzie indziej jest zwykłą kartą Jokera ze gwiazdką i napisem JOKER, bez wartości: w ręku po dobraniu, na kolumnie, w stosie do zejścia i po przetasowaniu kart ze środka. Wartość przyjmuje dopiero w momencie położenia na środkowym stosie.' }
 ];
+/* Plansza „Co nowego” na ścianie bierze treść z tego samego wpisu
+   VERSION_HISTORY co „Aktualizacje”: wpisu o numerze VERSION, a gdyby
+   go brakowało — ostatniego wpisu. Tekst wpisu dzieli na zdania-punkty,
+   więc plansza zawsze pokazuje nowości bieżącej wersji bez osobnej,
+   ręcznie aktualizowanej listy. */
+function currentVersionEntry(){
+  for (var i = 0; i < VERSION_HISTORY.length; i++)
+    if (VERSION_HISTORY[i].v === VERSION) return VERSION_HISTORY[i];
+  return VERSION_HISTORY[VERSION_HISTORY.length - 1] || null;
+}
+function currentVersionBoardLines(){
+  var entry = currentVersionEntry();
+  if (!entry || !entry.text) return [];
+  /* podział na zdania: kropka + wielka litera — skróty typu „ok. 10°”
+     i liczby z kropką nie rozbijają punktu na kawałki */
+  return entry.text.split(/\.\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ„])/).map(function(part){
+    part = part.replace(/^\s+|\s+$/g, '');
+    if (part && !/[.!?]$/.test(part)) part += '.';
+    return part;
+  }).filter(function(part){ return !!part; });
+}
 var animating = 0;
 
 function buildDeck(){
@@ -5260,8 +5285,9 @@ function drawMenuPanel(){
   ctx.translate(0, -menuScroll);
   var y = 92;
   if (!menuContent){
-    /* Gdy nic nie jest otwarte: tylko najważniejsze zmiany bieżącej
-       wersji (nie kopia Aktualizacji) i mały akapit sterowania. */
+    /* Gdy nic nie jest otwarte: zmiany bieżącej wersji prosto z wpisu
+       VERSION_HISTORY (to samo źródło co „Aktualizacje”) i mały akapit
+       sterowania. */
     ctx.textAlign = 'center';
     ctx.fillStyle = '#f0b35e';
     ctx.font = 'bold 52px Georgia, serif';
@@ -5270,13 +5296,7 @@ function drawMenuPanel(){
     ctx.fillStyle = '#f3ead8';
     ctx.font = '36px Georgia, serif';
     y = 196;
-    [
-      'Kawa na kota: głośne miauczenie i kot biega po pokoju jak poparzony.',
-      'Wachlarz w ręku bez odstępów — karty stykają się ze sobą.',
-      'Lewy kontroler prosto jak prawy: wskaźnik i wachlarz nie uciekają już w lewo.',
-      'Karta kończąca położona, a pusta kolumna czeka? Po 5 sekundach jej pole pulsuje jak stos do dobierania.',
-      'Rozlana kawa zostawia na suknie trwałą, nieregularną plamę do końca gry.'
-    ].forEach(function(line){
+    currentVersionBoardLines().forEach(function(line){
       y = wrapTextLeft(ctx, '•  ' + line, 64, y, 880, 46) + 30;
     });
     ctx.fillStyle = '#bcd2c2';
