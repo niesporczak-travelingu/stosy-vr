@@ -85,7 +85,7 @@
 
 <div class="hud" id="topbar">
   <div id="status"><span id="statusText">Stosy VR</span><div id="counts"></div></div>
-  <div id="versionBadge" aria-label="Wersja gry">v1.7</div>
+  <div id="versionBadge" aria-label="Wersja gry"></div>
   <div class="controls">
     <button id="vrBtn" class="primary" type="button">Wejdź w VR</button>
   </div>
@@ -253,6 +253,10 @@ var options = { drawMode:'manual', turnMode:'snap', backDesign:'foto-kanion', pl
 var deckBackFlip = false;  // losowa orientacja koszulek stosiku do pobrania
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
 var VERSION = 'v1.8';
+/* Badge wersji na ekranie startowym bierze numer z VERSION powyżej,
+   nie z tekstu wpisanego w HTML — inaczej przy podbiciu wersji badge
+   zostaje w tyle (tak było przy v1.8: pokazywał v1.7). */
+document.getElementById('versionBadge').textContent = VERSION;
 /* Historia wersji — JEDYNE źródło zmian gry. Przy kolejnej wersji
    wystarczy dopisać tu wpis i podbić VERSION powyżej: przycisk
    „Aktualizacje” pokazuje całą tę listę (w VR i w trybie płaskim),
