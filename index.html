@@ -7793,8 +7793,42 @@ function setupHud(){
   document.getElementById('rulesClose').addEventListener('click', function(){
     document.getElementById('rules').className = '';
   });
-  document.getElementById('rules').addEventListener('click', function(e){
-    if (e.target === this) this.className = '';
+  /* Kliknięcie w samo wyskakujące okienko zamyka je — nie trzeba
+     zjeżdżać kontrolerem na sam dół długiej listy do przycisku
+     „Zamknij”. Przyciski, suwaki i inne elementy sterujące wewnątrz
+     działają jak dotąd, a przeciąganie/przewijanie treści (także
+     paskiem przewijania) nie jest traktowane jako kliknięcie. */
+  ['rules','vrHelp','exitScreen','updates','instructions','options','stats'].forEach(function(id){
+    var dialog = document.getElementById(id);
+    if (!dialog) return;
+    var press = null;
+    dialog.addEventListener('pointerdown', function(e){
+      var card = dialog.querySelector('.card');
+      press = {
+        x:e.clientX,
+        y:e.clientY,
+        scrollTop:card ? card.scrollTop : 0,
+        scrollLeft:card ? card.scrollLeft : 0,
+        onScrollbar:!!(card && e.target === card &&
+          card.scrollHeight > card.clientHeight &&
+          e.clientX >= card.getBoundingClientRect().right - 20)
+      };
+    });
+    dialog.addEventListener('click', function(e){
+      var card = dialog.querySelector('.card');
+      var dragged = !!(press && (
+        Math.abs(e.clientX - press.x) > 8 ||
+        Math.abs(e.clientY - press.y) > 8 ||
+        (card && (card.scrollTop !== press.scrollTop ||
+                  card.scrollLeft !== press.scrollLeft))));
+      var onScrollbar = !!(press && press.onScrollbar);
+      press = null;
+      if (dragged || onScrollbar) return;
+      if (e.target.closest &&
+          e.target.closest('button, input, select, textarea, a, label')) return;
+      if (id === 'exitScreen') document.getElementById('exitResume').click();
+      else dialog.className = '';
+    });
   });
   document.getElementById('updatesClose').addEventListener('click', function(){
     document.getElementById('updates').className = '';
@@ -7802,14 +7836,8 @@ function setupHud(){
   document.getElementById('instructionsClose').addEventListener('click', function(){
     document.getElementById('instructions').className = '';
   });
-  document.getElementById('instructions').addEventListener('click', function(e){
-    if (e.target === this) this.className = '';
-  });
   document.getElementById('optionsClose').addEventListener('click', function(){
     document.getElementById('options').className = '';
-  });
-  document.getElementById('options').addEventListener('click', function(e){
-    if (e.target === this) this.className = '';
   });
   document.getElementById('optDrawBtn').addEventListener('click', function(){
     ensureAudio(); toggleDrawMode();
@@ -7819,9 +7847,6 @@ function setupHud(){
   });
   document.getElementById('statsClose').addEventListener('click', function(){
     document.getElementById('stats').className = '';
-  });
-  document.getElementById('stats').addEventListener('click', function(e){
-    if (e.target === this) this.className = '';
   });
   document.getElementById('optStatsBtn').addEventListener('click', function(){
     ensureAudio();
@@ -7842,9 +7867,6 @@ function setupHud(){
     if (el) el.addEventListener('input', function(){
       setLayoutScale(pair[1], parseFloat(el.value), false);
     });
-  });
-  document.getElementById('updates').addEventListener('click', function(e){
-    if (e.target === this) this.className = '';
   });
   document.getElementById('exitResume').addEventListener('click', function(){
     document.getElementById('exitScreen').className = '';
@@ -7926,9 +7948,6 @@ function setupHud(){
   }
   document.getElementById('vrHelpClose').addEventListener('click', function(){
     document.getElementById('vrHelp').className = '';
-  });
-  document.getElementById('vrHelp').addEventListener('click', function(e){
-    if (e.target === this) this.className = '';
   });
   document.getElementById('vrOpenTop').addEventListener('click', function(){
     /* Wyjście z ramki: ta sama gra jako samodzielna karta przeglądarki. */
