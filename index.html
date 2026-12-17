@@ -252,7 +252,7 @@ var difficulty = 'normal';
 var options = { drawMode:'manual', turnMode:'snap', backDesign:'foto-kanion', place:'room' };  // domyślnie: manualne dobieranie, pokój, koszulki ze zdjęciem z kanionu
 var deckBackFlip = false;  // losowa orientacja koszulek stosiku do pobrania
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
-var VERSION = 'v1.7';
+var VERSION = 'v1.8';
 /* Historia wersji — JEDYNE źródło zmian gry. Przy kolejnej wersji
    wystarczy dopisać tu wpis i podbić VERSION powyżej: przycisk
    „Aktualizacje” pokazuje całą tę listę (w VR i w trybie płaskim),
@@ -277,7 +277,8 @@ var VERSION_HISTORY = [
   { v:'v1.4', text:'Wachlarz w ręku ułożony kolejno jedna karta na drugiej, zwarty i w jednej linii łuku — bez piramidki i bez wiszenia kart nad sobą; tak samo wachlarz Marty, a pomarańczowa obwódka wachlarza jest trzy razy cieńsza. Pozycje: start pół głowy wyżej niż Marta, B to siedzenie przy samej krawędzi stołu na wysokości jej oczu, Y to wyższa pozycja oddalona od stołu tak jak Marta (gra triggerem na odległość), a przytrzymanie X pokazuje liczby kart nad stosami i napis „otwiera stos” (na co dzień na środku stołu zostały tylko puste miejsca z literką A). Kolumna rozwija się tylko przy przytrzymaniu karty spod spodu i zwija po puszczeniu, rozsuwa się subtelnie do pokazania figury, a karty w kolumnach leżą płasko. Gdy zabraknie kart do dobierania, kliknięcie kart do potasowania uruchamia animację tasowania — karty wachlarzem przeskakują na miejsce dobierania i dopiero wtedy można je pobrać. Kawa to teraz kubek na podstawce jak do piwa z logo kanału (podstawka na stałe w blacie, Marta bierze sam kubek i trzyma go poziomo), wskaźnik na kartach w ręku jest dwa razy mniejszy, a suwaki na suknie są o połowę mniejsze i subtelniejsze, z podpisami wielkimi literami. W pokoju: kot z drapakiem przesunięty w kąt i zwrócony do środka pokoju, drzwi równo z framugą, rośliny bez napuchniętych kul, za to z kwiatkami, wielka tablica treści tuż przy opcjach menu, regalik odsunięty od regału z książkami, a na regaliku cyfrowy zegar z prawdziwą godziną.' },
   { v:'v1.5', text:'Koszulki kart pod wierzchem twojego stosu do zejścia są teraz zwrócone do ciebie, nie do Marty — po podniesieniu karty do zejścia wzór koszulek pod spodem stoi przodem do gracza. Koniec tury przy pustej kolumnie w dowolnej kolejności: możesz najpierw położyć kartę kończącą na pełną kolumnę, a dopiero potem uzupełnić puste miejsce — tura skończy się sama po uzupełnieniu, bez drugiej karty kończącej (uzupełnienie pustej kolumny nadal jest obowiązkowe). Wachlarz gracza: ostatnia dobrana karta leży na wierzchu wachlarza, a pierwsza trzyma linię łuku z resztą i nie odstaje niżej. Cyfrowy zegar stoi na półce regalika zamiast lewitować nad nią. Twój kubek z kawą chwytasz prawym gripem i trzymasz w ręku jak kartę — obraca się z kontrolerem, a po mocnym przechyleniu kawa wylewa się kroplami na stół i zostawia plamę; puszczenie gripa odstawia kubek z powrotem na podstawkę, a kawa powoli się uzupełnia. Podpowiedzi pod przytrzymanym X pokazują już tylko liczby kart nad stosami — plakietki „otwiera stos” zniknęły. Animacja tasowania bez zmian.' },
   { v:'v1.6', text:'Kawa wylana na kota: głośne miauczenie i kot biega po pokoju jak poparzony, a potem wraca do kuwety. Karty w wachlarzu w ręku stykają się ze sobą bez odstępów — nie wiszą już jedna nad drugą z przerwami. Lewy kontroler wyrównany do osi, tak jak prawy: wskaźnik nie ucieka już w lewo, a wachlarz po chwyceniu stoi prosto przed tobą, bez wykrzywiania ręki. Gdy karta kończąca turę już leży, a pusta kolumna nadal czeka na uzupełnienie, po 5 sekundach jej pole zaczyna pulsować tak samo jak stos do dobierania, gdy trzeba dobrać kartę (tylko w tej sytuacji). Rozlana kawa zostawia na suknie trwałą, nieregularną plamę w miejscu rozlania: zostaje do końca gry, z czasem nieco blednie, jakby wsiąkła, a odstawienie kubka i dolewka jej nie usuwają — każde rozlanie dokłada swoją plamę.' },
-  { v:'v1.7', text:'Joker ma wartość tylko na czterech stosach na środku stołu — tam pokazuje zastępowaną kartę z gwiazdką. Wszędzie indziej jest zwykłą kartą Jokera ze gwiazdką i napisem JOKER, bez wartości: w ręku po dobraniu, na kolumnie, w stosie do zejścia i po przetasowaniu kart ze środka. Wartość przyjmuje dopiero w momencie położenia na środkowym stosie.' }
+  { v:'v1.7', text:'Joker ma wartość tylko na czterech stosach na środku stołu — tam pokazuje zastępowaną kartę z gwiazdką. Wszędzie indziej jest zwykłą kartą Jokera ze gwiazdką i napisem JOKER, bez wartości: w ręku po dobraniu, na kolumnie, w stosie do zejścia i po przetasowaniu kart ze środka. Wartość przyjmuje dopiero w momencie położenia na środkowym stosie.' },
+  { v:'v1.8', text:'Wachlarz Marty jest przylepiony do jej ręki i nie rozjeżdża się przy ruchach ręki. Kubki kawy trzymają się dłoni: twój kubek podąża za kontrolerem bez opóźnienia, a kubek Marty nie odkleja się od jej dłoni przy piciu. Ustawienia suwaków na suknie zapisują się automatycznie i wracają po ponownym otwarciu gry. Karty mają zaokrąglone rogi jak prawdziwe. Dobieranie kart do pięciu: grip przenosi kartę prosto do wachlarza, a trigger chwyta ją i trzyma w powietrzu — po puszczeniu triggera karta wskakuje do wachlarza. Po skończonej grze Marta reaguje jak w życiu: gdy przegra, wstaje bez słowa, strąca kubek i chodzi po pokoju, a gdy wygra, wstaje i robi rundę honorową wokół stołu z rękami w górze, po czym siada z powrotem.' }
 ];
 /* Plansza „Co nowego” na ścianie bierze treść z tego samego wpisu
    VERSION_HISTORY co „Aktualizacje”: wpisu o numerze VERSION, a gdyby
@@ -336,6 +337,7 @@ function canPlayCenter(card, pile){
 }
 
 function newGame(){
+  resetMartaEndAnim();  // Marta wraca na krzesło, kubek na podstawkę
   clearCoffeeStains();  // plamy po kawie zostają do końca gry — nowa partia, czyste sukno
   drag = null;
   martaMove = null;
@@ -767,8 +769,9 @@ function finishGame(winner){
   state.winner = winner;
   state.selected = null;
   recordGameResult(winner);
-  if (winner === 0){ setStatus('Wygrana! Zszedłeś ze swojego stosu. Marta kłania się z uznaniem.'); playWin(); }
-  else if (winner === 1){ setStatus('Marta zeszła ze swojego stosu i wygrywa tę partię. Rewanż?'); playLose(); }
+  startMartaEndAnim(winner);
+  if (winner === 0){ setStatus('Wygrana! Zszedłeś ze swojego stosu. Marta bez słowa wstaje, strąca kubek i chodzi po pokoju.'); playWin(); }
+  else if (winner === 1){ setStatus('Marta zeszła ze swojego stosu i wygrywa tę partię — wstaje i robi rundę honorową wokół stołu. Rewanż?'); playLose(); }
   else {
     setStatus('Gra nierozegrana — zabrakło kart do dobierania i nikt nie zszedł ze stosu. ' +
       'Na miejscu stosiku do pobrania masz przycisk „Zacznij od nowa”.');
@@ -841,6 +844,7 @@ function smooth01(v){ v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v
 function lerpNum(a, b, f){ return a + (b - a) * f; }
 function updateMartaSip(nowMs){
   var rest = { x:-0.52, y:TABLE_Y + 0.012, z:-1.1 };  // kubek na podstawce
+  if (martaEndAnim && martaEndAnim.cupKnocked) return null;  // kubek leży strącony
   if (!state || state.phase !== 'play'){
     martaSip = null;
     if (martaCoffee){
@@ -905,6 +909,201 @@ function updateMartaSip(nowMs){
   pose.cupF = cupF;  // 0 = kubek na podstawce, 1 = przy ustach; kotwiczenie do dłoni w animate
   pose.cupTilt = cupTilt;  // przy podnoszeniu kubek trzyma orientację poziomą
   return pose;
+}
+
+/* Reakcja Marty po skończonej grze, jak w życiu:
+   - przegrała (winner 0): wstaje bez słowa, strąca kubek na stół
+     (z plamą kawy) i chodzi po pokoju w kółko, aż zaczniesz nową grę;
+   - wygrała (winner 1): wstaje i robi rundę honorową wokół stołu
+     z rękami w górze, potem siada z powrotem na krześle;
+   - remis (winner -1): wstaje, przeciąga się i siada z powrotem.
+   Nogi prostują się przy wstawaniu (applyMartaLegPose), kroki to
+   wymachy ud i łydek, ręce machają przeciwnie do nóg. */
+var MARTA_WALK_PATH = [
+  [-1.15, -1.78], [-1.65, -0.7], [-1.35, 0.55], [-0.2, 1.05],
+  [1.05, 0.95], [1.65, -0.2], [1.35, -1.55], [0.55, -1.95]
+];
+function applyMartaLegPose(standF, walkPhase, walkAmp){
+  if (!opponent || !opponent.userData.legs) return;
+  opponent.userData.legs.forEach(function(leg){
+    var swing = Math.sin(walkPhase + (leg.side > 0 ? Math.PI : 0)) * walkAmp;
+    leg.thigh.position.set(leg.side * 0.09,
+      lerpNum(0.02, -0.17, standF), lerpNum(0.16, 0.01, standF));
+    leg.thigh.rotation.x = lerpNum(Math.PI / 2 - 0.12, 0.04, standF) + swing * 0.55;
+    leg.shin.position.set(leg.side * 0.1,
+      lerpNum(-0.26, -0.5, standF) + Math.max(0, -swing) * 0.05,
+      lerpNum(0.33, 0.01, standF) + swing * 0.17);
+    leg.shin.rotation.x = swing * 0.35;
+    leg.shoe.position.set(leg.side * 0.1,
+      lerpNum(-0.45, -0.72, standF) + Math.max(0, Math.cos(
+        walkPhase + (leg.side > 0 ? Math.PI : 0))) * 0.055 * walkAmp,
+      lerpNum(0.4, 0.05, standF) + swing * 0.3);
+  });
+}
+function startMartaEndAnim(winner){
+  martaEndAnim = {
+    winner:winner, start:performance.now(), stage:'rise',
+    pos:{ x:0, z:-1.5 }, yaw:0, wp:0, walkPhase:0,
+    cupKnocked:false, cupKnockAt:0, sitStart:0
+  };
+}
+function resetMartaEndAnim(){
+  martaEndAnim = null;
+  if (opponent){
+    opponent.position.set(0, 0.48, -1.5);
+    opponent.rotation.set(0, 0, 0);
+    applyMartaLegPose(0, 0, 0);
+  }
+  if (martaCoffee){
+    martaCoffee.position.set(-0.52, TABLE_Y + 0.012, -1.1);
+    martaCoffee.rotation.set(0, 0, 0);
+  }
+  martaCupOffset.x = martaCupOffset.y = martaCupOffset.z = 0;
+}
+function updateMartaEndAnim(nowMs, dt){
+  var a = martaEndAnim;
+  if (!a || !opponent) return false;
+  var el = (nowMs - a.start) / 1000;
+  var lose = a.winner === 0, win = a.winner === 1;
+  var riseDur = lose ? 1.8 : 1.3;
+  var standF = 1, walkAmp = 0, bob = 0;
+  if (a.stage === 'rise'){
+    standF = smooth01(el / riseDur);
+    a.pos.x = 0;
+    a.pos.z = lerpNum(-1.5, -1.68, standF);  // odsuwa krzesło i wstaje
+    a.yaw = 0;
+    if (el >= riseDur) a.stage = (win || lose) ? 'walk' : 'stretch';
+  } else if (a.stage === 'stretch'){
+    standF = 1;
+    if (el >= riseDur + 1.9){ a.stage = 'sit'; a.sitStart = el; }
+  } else if (a.stage === 'walk'){
+    standF = 1;
+    walkAmp = 1;
+    var speed = lose ? 0.5 : 0.68;
+    a.walkPhase += dt * (lose ? 6.4 : 8.2);
+    bob = Math.abs(Math.sin(a.walkPhase)) * 0.028;
+    var target = a.wp < MARTA_WALK_PATH.length
+      ? MARTA_WALK_PATH[a.wp] : [0, -1.68];  // wygrana: powrót do krzesła
+    var dx = target[0] - a.pos.x, dz = target[1] - a.pos.z;
+    var dist = Math.hypot(dx, dz);
+    var step = speed * dt;
+    if (dist <= Math.max(step, 0.03)){
+      a.pos.x = target[0]; a.pos.z = target[1];
+      a.wp++;
+      if (win && a.wp > MARTA_WALK_PATH.length){
+        a.stage = 'sit'; a.sitStart = el;
+      } else if (lose && a.wp >= MARTA_WALK_PATH.length) a.wp = 0;
+    } else {
+      a.pos.x += dx / dist * step;
+      a.pos.z += dz / dist * step;
+      var targetYaw = Math.atan2(dx, dz);
+      var dyaw = targetYaw - a.yaw;
+      while (dyaw > Math.PI) dyaw -= Math.PI * 2;
+      while (dyaw < -Math.PI) dyaw += Math.PI * 2;
+      a.yaw += dyaw * Math.min(1, dt * 5);
+    }
+  } else if (a.stage === 'sit'){
+    var sf = smooth01((el - a.sitStart) / 1.3);
+    standF = 1 - sf;
+    a.pos.x = lerpNum(a.pos.x, 0, sf * 0.2 + 0.02);
+    a.pos.z = lerpNum(-1.68, -1.5, sf);
+    a.yaw = lerpNum(a.yaw, 0, Math.min(1, dt * 4));
+    if (sf >= 1) a.stage = 'done';
+  } else {
+    standF = 0;
+    a.pos.x = 0; a.pos.z = -1.5; a.yaw = 0;
+  }
+  opponent.position.set(a.pos.x, lerpNum(0.48, 0.75, standF) + bob, a.pos.z);
+  opponent.rotation.set(0, a.yaw, 0);
+  applyMartaLegPose(standF, a.walkPhase, walkAmp * standF);
+  /* ręce i głowa zależnie od wyniku */
+  var armSwing = Math.sin(a.walkPhase) * 0.42 * walkAmp;
+  if (lose){
+    if (opponentArmL){
+      /* przy wstawaniu ręka zgarnia kubek ze stołu */
+      var sweep = (el > 0.95 && el < 1.65)
+        ? Math.sin((el - 0.95) / 0.7 * Math.PI) : 0;
+      opponentArmL.rotation.x = -0.3 - sweep * 0.55 + armSwing;
+      opponentArmL.rotation.y = 0;
+      opponentArmL.rotation.z = -0.18 - sweep * 1.15;
+    }
+    if (opponentArmR){
+      opponentArmR.rotation.x = -0.25 - armSwing;
+      opponentArmR.rotation.z = 0.18;
+    }
+    if (opponent.userData.elbowL) opponent.userData.elbowL.rotation.x = -0.35;
+    if (opponent.userData.elbowR) opponent.userData.elbowR.rotation.x = -0.35;
+    if (opponentHead){
+      opponentHead.rotation.x = 0.42;  // głowa opuszczona, bez słowa
+      opponentHead.rotation.y = Math.sin(el * 0.5) * 0.12;
+    }
+  } else if (win){
+    var armsUp = a.stage === 'done' ? 0 : standF;
+    if (opponentArmL){
+      opponentArmL.rotation.x = lerpNum(-0.62, -2.75, armsUp) +
+        Math.sin(el * 6) * 0.14 * armsUp;
+      opponentArmL.rotation.y = 0;
+      opponentArmL.rotation.z = lerpNum(-0.18, -0.4, armsUp);
+    }
+    if (opponentArmR){
+      opponentArmR.rotation.x = lerpNum(-0.48, -2.75, armsUp) +
+        Math.cos(el * 6) * 0.14 * armsUp;
+      opponentArmR.rotation.z = lerpNum(0.18, 0.4, armsUp);
+    }
+    if (opponent.userData.elbowL)
+      opponent.userData.elbowL.rotation.x = lerpNum(-1.05, -0.25, armsUp);
+    if (opponent.userData.elbowR)
+      opponent.userData.elbowR.rotation.x = lerpNum(-1.5, -0.25, armsUp);
+    if (opponentHead){
+      opponentHead.rotation.x = -0.12;
+      opponentHead.rotation.y = Math.sin(el * 1.4) * 0.25;
+    }
+  } else {
+    /* remis: przeciąganie się z rękami w górze */
+    var stretch = a.stage === 'stretch' ? 1 : standF;
+    if (opponentArmL){
+      opponentArmL.rotation.x = lerpNum(-0.62, -2.9, stretch);
+      opponentArmL.rotation.y = 0;
+      opponentArmL.rotation.z = lerpNum(-0.18, -0.22, stretch);
+    }
+    if (opponentArmR){
+      opponentArmR.rotation.x = lerpNum(-0.48, -2.9, stretch);
+      opponentArmR.rotation.z = lerpNum(0.18, 0.22, stretch);
+    }
+    if (opponent.userData.elbowL)
+      opponent.userData.elbowL.rotation.x = lerpNum(-1.05, -0.15, stretch);
+    if (opponent.userData.elbowR)
+      opponent.userData.elbowR.rotation.x = lerpNum(-1.5, -0.15, stretch);
+    if (opponentHead){
+      opponentHead.rotation.x = -0.2 * stretch;
+      opponentHead.rotation.y = 0;
+    }
+  }
+  /* strącony kubek: przewraca się na stole i zostawia plamę kawy */
+  if (lose && el >= 1.25 && !a.cupKnocked){
+    a.cupKnocked = true;
+    a.cupKnockAt = el;
+    playTone(196, 0, 0.16, 0.05);       // stukot kubka
+    playTone(147, 0.07, 0.22, 0.04);
+    var stain = makeCoffeeStain(-0.6, -1.06);
+    if (stain){
+      stain.mesh.scale.setScalar(1.15);
+      stain.material.opacity = 0.5;
+    }
+  }
+  if (a.cupKnocked && martaCoffee){
+    var ct = smooth01(Math.min(1, (el - a.cupKnockAt) / 0.65));
+    martaCoffee.position.set(
+      lerpNum(-0.52, -0.67, ct),
+      lerpNum(TABLE_Y + 0.012, TABLE_Y + 0.046, ct) +
+        Math.sin(ct * Math.PI) * 0.02,
+      lerpNum(-1.1, -1.03, ct));
+    martaCoffee.rotation.set(ct * 0.35, 0, ct * 1.85);  // leży na boku
+    martaCupOffset.x = martaCoffee.position.x + 0.52;
+    martaCupOffset.y = martaCoffee.position.y - (TABLE_Y + 0.012);
+    martaCupOffset.z = martaCoffee.position.z + 1.1;
+  }
+  return true;
 }
 
 /* ============================== DŹWIĘK ============================== */
@@ -1518,6 +1717,12 @@ function saveLayoutScale(){
   try { window.localStorage.setItem(LAYOUT_KEY, JSON.stringify(layoutScale)); }
   catch (e) { /* zapis zablokowany — sesja pamięta */ }
 }
+/* Zapis także przy zamykaniu/chowaniu strony — ostatnie ustawienie
+   suwaków ma przetrwać restart niezależnie od tego, jak gra się kończy. */
+window.addEventListener('pagehide', saveLayoutScale);
+document.addEventListener('visibilitychange', function(){
+  if (document.visibilityState === 'hidden') saveLayoutScale();
+});
 /* Efektywny odstęp kolumn: suwak schodzi znacznie niżej niż dawniej, żeby
    przy najmniejszych kartach kolumny dały się naprawdę zbliżyć (dawniej
    zakres był skalibrowany pod największe karty i przy małych odstępy
@@ -1578,6 +1783,7 @@ var coffeeStains = [];         // trwałe plamy kawy na suknie {mesh, material, 
 var activeStain = null;        // plama, którą dokarmiają bieżące krople
 var lastStainDropAt = 0;       // czas ostatniej kropli na suknie
 var martaSip = null;           // animacja łyka kawy {start} albo null
+var martaEndAnim = null;       // reakcja Marty po skończonej grze (wstaje i chodzi)
 var martaCupOffset = { x:0, y:0, z:0 };  // przesunięcie filiżanki Marty (para podąża)
 var vinylRecord = null;        // płyta na gramofonie (obraca się, gdy gra muzyka)
 var gramoTonearm = null;       // ramię gramofonu (opada na płytę przy graniu)
@@ -4200,6 +4406,7 @@ function updateSliderDrag(){
 function endSliderDrag(){
   if (!sliderDrag) return false;
   sliderDrag = null;
+  saveLayoutScale();  // ostatnie ustawienie suwaka zapisane na stałe
   playSwish(0.6);
   if (state) refreshAll();
   return true;
@@ -4530,12 +4737,14 @@ function updatePlayerCoffee(dt){
   if (coffeeHeld){
     coffeeHeld.updateWorldMatrix(true, false);
     tmpVecA.set(0, 0.005, -0.095).applyMatrix4(coffeeHeld.matrixWorld);
-    playerCoffee.position.lerp(tmpVecA, 0.45);
+    /* kubek przylepiony do ręki: podąża za kontrolerem prawie bez
+       opóźnienia, jak prawdziwy kubek trzymany w dłoni */
+    playerCoffee.position.lerp(tmpVecA, 0.85);
     coffeeHeld.getWorldQuaternion(tmpQuat);
     var tiltFix = new THREE.Quaternion()
       .setFromEuler(new THREE.Euler(-0.35, 0, 0));
     tmpQuat.multiply(tiltFix);
-    playerCoffee.quaternion.slerp(tmpQuat, 0.4);
+    playerCoffee.quaternion.slerp(tmpQuat, 0.8);
     up.set(0, 1, 0).applyQuaternion(playerCoffee.quaternion);
     /* przechylenie kubka względem pionu: powyżej ~54° kawa się wylewa */
     var tilt = Math.acos(Math.max(-1, Math.min(1, up.y)));
@@ -4790,8 +4999,12 @@ function buildOpponent(){
   opponent.userData.elbowL = armL.elbow;
   opponent.userData.elbowR = armR.elbow;
   opponent.userData.handL = armL.hand;  // dłoń trzymająca filiżankę przy piciu
+  opponent.userData.handR = armR.hand;  // dłoń trzymająca wachlarz (kotwica wachlarza)
 
-  /* nogi siedzące: uda do przodu, łydki w dół, buty */
+  /* nogi siedzące: uda do przodu, łydki w dół, buty; referencje zostają
+     w userData.legs, bo po skończonej grze Marta wstaje i chodzi
+     (applyMartaLegPose prostuje nogi i animuje kroki) */
+  opponent.userData.legs = [];
   [-1, 1].forEach(function(side){
     var thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.24, 4, 12), trousers);
     thigh.position.set(side * 0.09, 0.02, 0.16);
@@ -4805,6 +5018,7 @@ function buildOpponent(){
     shoe.scale.set(0.9, 0.55, 1.7);
     shoe.position.set(side * 0.1, -0.45, 0.4);
     opponent.add(shoe);
+    opponent.userData.legs.push({ side:side, thigh:thigh, shin:shin, shoe:shoe });
   });
 }
 
@@ -5534,18 +5748,35 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
 /* ============================== KARTY 3D ============================== */
 var cardGeo = null;
 function makeCardGeometry(){
-  var geo = new THREE.BoxGeometry(CARD_W, CARD_H, 0.0018);
-  /* BoxGeometry: ściany px,nx,py,ny,pz(awers),nz(rewers), po 4 wierzchołki.
-     Awers mapujemy na lewą połowę atlasu, rewers na prawą, krawędzie na jasny piksel. */
+  /* Karta jak prawdziwa: prostokąt z zaokrąglonymi rogami, wyciągnięty
+     na grubość karty. Awers mapujemy na lewą połowę atlasu, rewers na
+     prawą (lustrzanie, jak dawniej w BoxGeometry), krawędzie na jasny
+     piksel atlasu. */
+  var r = 0.009, hw = CARD_W / 2, hh = CARD_H / 2;
+  var shape = new THREE.Shape();
+  shape.moveTo(-hw + r, -hh);
+  shape.lineTo(hw - r, -hh);
+  shape.quadraticCurveTo(hw, -hh, hw, -hh + r);
+  shape.lineTo(hw, hh - r);
+  shape.quadraticCurveTo(hw, hh, hw - r, hh);
+  shape.lineTo(-hw + r, hh);
+  shape.quadraticCurveTo(-hw, hh, -hw, hh - r);
+  shape.lineTo(-hw, -hh + r);
+  shape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+  var geo = new THREE.ExtrudeGeometry(shape, {
+    depth:0.0018, bevelEnabled:false, curveSegments:7
+  });
+  geo.translate(0, 0, -0.0009);
+  var pos = geo.attributes.position;
+  var nor = geo.attributes.normal;
   var uv = geo.attributes.uv;
-  for (var face = 0; face < 6; face++){
-    for (var v = 0; v < 4; v++){
-      var i = face * 4 + v;
-      var u = uv.getX(i), w = uv.getY(i);
-      if (face === 4) uv.setXY(i, u * 0.5, w);
-      else if (face === 5) uv.setXY(i, 0.5 + u * 0.5, w);
-      else uv.setXY(i, 0.499, 0.995);
-    }
+  for (var i = 0; i < pos.count; i++){
+    var nz = nor.getZ(i);
+    var u = Math.max(0, Math.min(1, pos.getX(i) / CARD_W + 0.5));
+    var w = Math.max(0, Math.min(1, pos.getY(i) / CARD_H + 0.5));
+    if (nz > 0.5) uv.setXY(i, u * 0.5, w);                    // awers
+    else if (nz < -0.5) uv.setXY(i, 0.5 + (1 - u) * 0.5, w);  // rewers
+    else uv.setXY(i, 0.499, 0.995);                           // krawędź
   }
   uv.needsUpdate = true;
   return geo;
@@ -6975,6 +7206,15 @@ function endDrag(target){
   }
   state.selected = null;
   playSwish(0.6);
+  if (source.drawHold){
+    /* karta dobrana triggerem po puszczeniu wskakuje do wachlarza */
+    setStatus(state.needsDraw
+      ? 'Karta wskoczyła do wachlarza. Dobierz jeszcze ' + missingCards() +
+        ' — gripem prosto do wachlarza albo triggerem w powietrze.'
+      : 'Karta wskoczyła do wachlarza. Masz pięć kart — twoja tura.');
+    refreshAll();
+    return false;
+  }
   setStatus(wasFanLock && source.kind === 'hand'
     ? 'Karta wróciła do wachlarza. Przy wachlarzu cele na stole są nieaktywne, więc nie dało się jej przypadkiem odłożyć na kolumnę.'
     : source.via === 'trigger'
@@ -7112,7 +7352,33 @@ function rightTriggerPress(controller){
     beginPanelDrag(controller, hit.point, 'laptop');
   else if (action.type === 'secretBook') grabSecretBook(controller);
   else if (action.type === 'source') beginDrag(action, controller, 'trigger');
+  else if (action.type === 'deck') drawWithTriggerHold(controller);
   else handleAction(action);
+}
+/* Dobieranie triggerem: karta jest dobrana, ale trigger chwyta ją
+   i trzyma w powietrzu przed graczem — dopiero puszczenie triggera
+   wrzuca ją do wachlarza. Grip robi odwrotnie: karta leci prosto
+   do wachlarza, bez trzymania w powietrzu (rightGripPress). */
+function drawWithTriggerHold(controller){
+  var manual = options.drawMode === 'manual' || (state && state.needsDraw);
+  if (!state || !manual || !canDrawNow() || !state.draw.length){
+    handleAction({ type:'deck' });
+    return false;
+  }
+  var before = state.players[0].hand.length;
+  handleAction({ type:'deck' });
+  var hand = state.players[0].hand;
+  if (hand.length <= before) return false;
+  var card = hand[hand.length - 1];
+  drag = { kind:'hand', index:hand.length - 1, cardId:card.id,
+           controller:controller || controllerForHand('right'),
+           via:'trigger', drawHold:true };
+  state.selected = { kind:'hand', index:hand.length - 1 };
+  setStatus('Trzymasz dobraną kartę ' + cardName(card) +
+    ' w powietrzu. Puść trigger, a wskoczy do wachlarza' +
+    (state.needsDraw ? ' — potem dobierz jeszcze ' + missingCards() + '.' : '.'));
+  refreshAll();
+  return true;
 }
 /* Prawy grip: chwyta wskazaną (podświetloną) kartę do prawej ręki;
    puszczenie gripa kładzie ją nad celem albo zwraca na miejsce.
@@ -7130,7 +7396,7 @@ function rightGripPress(controller){
   if (action.type === 'button'){ handleButton(action.action); return true; }
   if (action.type === 'coffee') return grabCoffee(controller);
   if (action.type === 'secretBook') return grabSecretBook(controller);
-  if (action.type === 'deck'){ handleAction(action); return true; }  // grip bierze jedną kartę ze stosiku
+  if (action.type === 'deck'){ handleAction(action); return true; }  // grip: karta leci prosto do wachlarza
   if (!state || state.phase !== 'play' || action.type !== 'source') return false;
   return beginDrag(action, controller, 'grip');
 }
@@ -8268,7 +8534,7 @@ function animate(){
       var cupF = sipPose.cupF || 0;
       if (cupF > 0){
         opponent.userData.handL.getWorldPosition(tmpVecA);
-        var blend = smooth01(Math.min(1, cupF * 1.6));
+        var blend = smooth01(Math.min(1, cupF * 2.4));  // szybko przylepia się do dłoni i dalej idzie z nią na sztywno
         martaCoffee.position.set(
           lerpNum(cupRest.x, tmpVecA.x + 0.03, blend),
           lerpNum(cupRest.y, tmpVecA.y + 0.005, blend) + Math.sin(cupF * Math.PI) * 0.02,
@@ -8282,7 +8548,34 @@ function animate(){
       martaCupOffset.y = martaCoffee.position.y - cupRest.y;
       martaCupOffset.z = martaCoffee.position.z - cupRest.z;
     }
-    if (state && state.phase === 'over'){
+    /* Wachlarz Marty przylepiony do jej dłoni: w jej turze karty
+       wachlarza liczą się co klatkę od prawdziwego położenia dłoni
+       (oddech, kołysanie ręki, pochylenie nad stołem), więc wachlarz
+       idzie za ręką jak przyklejony i nie rozjeżdża się z nią. */
+    if (state && state.phase === 'ai' && opponent.userData.handR){
+      opponent.userData.handR.getWorldPosition(tmpVecA);
+      var fanCardsM = state.players[1].hand.filter(function(card){
+        return !(martaMove && martaMove.cardId === card.id);
+      });
+      var nM = fanCardsM.length;
+      fanCardsM.forEach(function(card, idx){
+        var m = cardMeshes[card.id];
+        if (!m) return;
+        var moff = idx - (nM - 1) / 2;
+        var mang = moff * 0.16;
+        tmpVecB.set(
+          tmpVecA.x + 0.01 - Math.sin(mang) * 0.115,
+          tmpVecA.y + 0.06 - (1 - Math.cos(mang)) * 0.115,
+          tmpVecA.z + 0.035 + idx * 0.0016);
+        m.position.lerp(tmpVecB, 0.55);
+        tmpQuat.setFromEuler(tmpEuler.set(-0.38, Math.PI, -mang, 'YXZ'));
+        m.quaternion.slerp(tmpQuat, 0.55);
+        m.scale.setScalar(m.scale.x +
+          (0.82 * layoutScale.card - m.scale.x) * 0.3);
+      });
+    }
+    if (martaEndAnim) updateMartaEndAnim(nowMs, dt);
+    else if (state && state.phase === 'over'){
       opponent.rotation.z = state.winner === 1 ? Math.sin(t * 4.5) * 0.045 : 0.03;
       if (opponentHead) opponentHead.rotation.x = state.winner === 1 ? -0.08 : 0.3;
     } else opponent.rotation.z = Math.sin(t * 0.5) * 0.012;
@@ -8534,7 +8827,13 @@ window.__stosy = {
   statsLines:statsLines,
   maybeStalemate:maybeStalemate,
   anyCenterMove:anyCenterMove,
-  finishGame:finishGame
+  finishGame:finishGame,
+  drawWithTriggerHold:drawWithTriggerHold,
+  makeCardGeometry:makeCardGeometry,
+  get martaEndAnim(){ return martaEndAnim; },
+  updateMartaEndAnim:updateMartaEndAnim,
+  resetMartaEndAnim:resetMartaEndAnim,
+  get opponent(){ return opponent; }
 };
 })();
 </script>
