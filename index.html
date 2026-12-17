@@ -104,6 +104,7 @@
     <button type="button" data-menu-action="daynight">Pora: dzień</button>
     <button type="button" data-menu-action="spotify">Spotify</button>
     <button type="button" data-menu-action="exit">Wyjdź z gry</button>
+    <button type="button" class="primary" data-menu-action="refresh" title="Przeładuj stronę i pobierz najnowszą wersję gry">Odśwież</button>
   </div>
   <div id="hint">Menu wisi na ścianie po twojej prawej stronie, a obok przycisków jest panel z treściami (bez gogli działają przyciski powyżej). W Opcjach zmienisz miejsce gry (pokój, morze, pustynia, las, góry), porę dnia i koszulki kart, a suwakami na suknie w prawym rogu stołu dopasujesz układ kart — ustawienia zapisują się automatycznie. Panel między oknem a obrazem pokazuje wersję i statystyki gry.</div>
 </div>
@@ -5458,7 +5459,8 @@ function toggleUpdates(){
   } else {
     var list = document.getElementById('updatesList');
     if (list && !list.children.length){
-      VERSION_HISTORY.forEach(function(entry){
+      /* od najnowszej wersji na górze, jak na panelu w VR */
+      VERSION_HISTORY.slice().reverse().forEach(function(entry){
         var li = document.createElement('li');
         var b = document.createElement('b');
         b.textContent = entry.v + ' — ';
@@ -6389,6 +6391,7 @@ function handleButton(action){
     return;
   }
   if (action === 'exit'){ exitGame(); return; }
+  if (action === 'refresh'){ location.reload(); return; }
 }
 
 function refreshOptionLabels(){
