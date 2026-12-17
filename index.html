@@ -103,6 +103,7 @@
     <button type="button" data-menu-action="environment">Miejsce: pokój</button>
     <button type="button" data-menu-action="daynight">Pora: dzień</button>
     <button type="button" data-menu-action="exit">Wyjdź z gry</button>
+    <button type="button" data-menu-action="music" title="Włącz albo wyłącz muzykę gramofonu">♪ Muzyka: wyłączona</button>
     <button type="button" class="primary" data-menu-action="refresh" title="Przeładuj stronę i pobierz najnowszą wersję gry">Odśwież</button>
   </div>
   <div id="hint">Menu wisi na ścianie po twojej prawej stronie, a obok przycisków jest panel z treściami (bez gogli działają przyciski powyżej). W Opcjach zmienisz miejsce gry (pokój, morze, pustynia, las, góry), porę dnia i koszulki kart, a suwakami na suknie w prawym rogu stołu dopasujesz układ kart — ustawienia zapisują się automatycznie. Panel między oknem a obrazem pokazuje wersję i statystyki gry.</div>
@@ -113,7 +114,7 @@
     <h2>Zasady gry Stosy</h2>
     <ul>
       <li>Dwie pełne talie as–król plus 8 jokerów. Joker zastępuje każdą kartę oprócz asa i nie otwiera stosu środkowego.</li>
-      <li>Każdy gracz ma 20 kart do zejścia, cztery własne kolumny i 5 kart w ręce. Wygrywa ten, kto pierwszy zejdzie ze swojego stosu.</li>
+      <li>Każdy gracz ma 20 kart do zejścia, cztery własne kolumny i 5 kart w ręce. Wygrywa ten, kto pierwszy zejdzie ze swojego stosu. Tryb Turbo (przyciski na tablicy za Martą) to szybka gra: 10 kart do zejścia i 12 jokerów w talii.</li>
       <li>Na środku cztery stosy buduje się od asa do króla. Król zamyka stos, a jego karty wracają do tasowania.</li>
       <li>Ruchy na środek nie są obowiązkowe. Karty na środek można zagrywać z ręki, z kolumn i ze stosu do zejścia.</li>
       <li>Turę kończy położenie jednej karty z ręki na własną kolumnę. Kolory kart nie mają znaczenia, kolumny układasz dowolnie.</li>
@@ -245,6 +246,15 @@ var VALUES = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 var SUITS = ['\u2660','\u2665','\u2666','\u2663']; // pik kier karo trefl
 var state = null;
 var difficulty = 'normal';
+/* Tryb gry: 'normal' = zwykła gra (20 kart do zejścia, 8 Jokerów),
+   'turbo' = szybka gra (10 kart do zejścia, 12 Jokerów). Wybór na
+   tablicy za Martą, zapisywany w przeglądarce jak suwaki. */
+var gameMode = 'normal';
+try {
+  if (window.localStorage.getItem('stosy-vr-tryb') === 'turbo') gameMode = 'turbo';
+} catch (e) { /* brak dostępu do localStorage — tryb tylko w sesji */ }
+function modeStockSize(){ return gameMode === 'turbo' ? 10 : 20; }
+function modeJokers(){ return gameMode === 'turbo' ? 12 : 8; }
 /* Opcje gry (menu „Opcje”, trzymane w sesji strony):
    drawMode 'auto' = ręka uzupełnia się sama na początku tury,
             'manual' = gracz sam dobiera, klikając stosik do dobrania;
@@ -252,7 +262,7 @@ var difficulty = 'normal';
 var options = { drawMode:'manual', turnMode:'snap', backDesign:'foto-kanion', place:'room' };  // domyślnie: manualne dobieranie, pokój, koszulki ze zdjęciem z kanionu
 var deckBackFlip = false;  // losowa orientacja koszulek stosiku do pobrania
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
-var VERSION = 'v1.8';
+var VERSION = 'v1.9';
 /* Badge wersji na ekranie startowym bierze numer z VERSION powyżej,
    nie z tekstu wpisanego w HTML — inaczej przy podbiciu wersji badge
    zostaje w tyle (tak było przy v1.8: pokazywał v1.7). */
@@ -282,7 +292,8 @@ var VERSION_HISTORY = [
   { v:'v1.5', text:'Koszulki kart pod wierzchem twojego stosu do zejścia są teraz zwrócone do ciebie, nie do Marty — po podniesieniu karty do zejścia wzór koszulek pod spodem stoi przodem do gracza. Koniec tury przy pustej kolumnie w dowolnej kolejności: możesz najpierw położyć kartę kończącą na pełną kolumnę, a dopiero potem uzupełnić puste miejsce — tura skończy się sama po uzupełnieniu, bez drugiej karty kończącej (uzupełnienie pustej kolumny nadal jest obowiązkowe). Wachlarz gracza: ostatnia dobrana karta leży na wierzchu wachlarza, a pierwsza trzyma linię łuku z resztą i nie odstaje niżej. Cyfrowy zegar stoi na półce regalika zamiast lewitować nad nią. Twój kubek z kawą chwytasz prawym gripem i trzymasz w ręku jak kartę — obraca się z kontrolerem, a po mocnym przechyleniu kawa wylewa się kroplami na stół i zostawia plamę; puszczenie gripa odstawia kubek z powrotem na podstawkę, a kawa powoli się uzupełnia. Podpowiedzi pod przytrzymanym X pokazują już tylko liczby kart nad stosami — plakietki „otwiera stos” zniknęły. Animacja tasowania bez zmian.' },
   { v:'v1.6', text:'Kawa wylana na kota: głośne miauczenie i kot biega po pokoju jak poparzony, a potem wraca do kuwety. Karty w wachlarzu w ręku stykają się ze sobą bez odstępów — nie wiszą już jedna nad drugą z przerwami. Lewy kontroler wyrównany do osi, tak jak prawy: wskaźnik nie ucieka już w lewo, a wachlarz po chwyceniu stoi prosto przed tobą, bez wykrzywiania ręki. Gdy karta kończąca turę już leży, a pusta kolumna nadal czeka na uzupełnienie, po 5 sekundach jej pole zaczyna pulsować tak samo jak stos do dobierania, gdy trzeba dobrać kartę (tylko w tej sytuacji). Rozlana kawa zostawia na suknie trwałą, nieregularną plamę w miejscu rozlania: zostaje do końca gry, z czasem nieco blednie, jakby wsiąkła, a odstawienie kubka i dolewka jej nie usuwają — każde rozlanie dokłada swoją plamę.' },
   { v:'v1.7', text:'Joker ma wartość tylko na czterech stosach na środku stołu — tam pokazuje zastępowaną kartę z gwiazdką. Wszędzie indziej jest zwykłą kartą Jokera ze gwiazdką i napisem JOKER, bez wartości: w ręku po dobraniu, na kolumnie, w stosie do zejścia i po przetasowaniu kart ze środka. Wartość przyjmuje dopiero w momencie położenia na środkowym stosie.' },
-  { v:'v1.8', text:'Wachlarz Marty jest przylepiony do jej ręki i nie rozjeżdża się przy ruchach ręki. Kubki kawy trzymają się dłoni: twój kubek podąża za kontrolerem bez opóźnienia, a kubek Marty nie odkleja się od jej dłoni przy piciu. Ustawienia suwaków na suknie zapisują się automatycznie i wracają po ponownym otwarciu gry. Karty mają zaokrąglone rogi jak prawdziwe. Dobieranie kart do pięciu: grip przenosi kartę prosto do wachlarza, a trigger chwyta ją i trzyma w powietrzu — po puszczeniu triggera karta wskakuje do wachlarza. Po skończonej grze Marta reaguje jak w życiu: gdy przegra, wstaje bez słowa, strąca kubek i chodzi po pokoju, a gdy wygra, wstaje i robi rundę honorową wokół stołu z rękami w górze, po czym siada z powrotem.' }
+  { v:'v1.8', text:'Wachlarz Marty jest przylepiony do jej ręki i nie rozjeżdża się przy ruchach ręki. Kubki kawy trzymają się dłoni: twój kubek podąża za kontrolerem bez opóźnienia, a kubek Marty nie odkleja się od jej dłoni przy piciu. Ustawienia suwaków na suknie zapisują się automatycznie i wracają po ponownym otwarciu gry. Karty mają zaokrąglone rogi jak prawdziwe. Dobieranie kart do pięciu: grip przenosi kartę prosto do wachlarza, a trigger chwyta ją i trzyma w powietrzu — po puszczeniu triggera karta wskakuje do wachlarza. Po skończonej grze Marta reaguje jak w życiu: gdy przegra, wstaje bez słowa, strąca kubek i chodzi po pokoju, a gdy wygra, wstaje i robi rundę honorową wokół stołu z rękami w górze, po czym siada z powrotem.' },
+  { v:'v1.9', text:'Tryb Turbo na tablicy za Martą: szybka gra z dziesięcioma kartami do zejścia i dwunastoma Jokerami, a informacje na tablicy zajmują teraz górną połowę, żeby w dolnej zmieścił się wybór trybu. Zmiana trybu zaczyna nową grę w wybranym trybie, a statystyki liczą Turbo osobno. Dobieranie prawym gripem zawsze przenosi kartę prosto do wachlarza, bez łapania jej w rękę. Marta po przegranej wstaje, strąca kubek, podchodzi do drzwi, wychodzi i trzaska nimi za sobą. Na ekranie startowym w przeglądarce jest przycisk muzyki, którym wyłączysz gramofon także po wyjściu z VR.' }
 ];
 /* Plansza „Co nowego” na ścianie bierze treść z tego samego wpisu
    VERSION_HISTORY co „Aktualizacje”: wpisu o numerze VERSION, a gdyby
@@ -313,7 +324,7 @@ function buildDeck(){
     for (s = 0; s < 4; s++)
       for (v = 1; v <= 13; v++)
         cards.push({ id:id++, value:v, suit:s, represents:0 });
-  for (j = 0; j < 8; j++) cards.push({ id:id++, value:0, suit:-1, represents:0 });
+  for (j = 0; j < modeJokers(); j++) cards.push({ id:id++, value:0, suit:-1, represents:0 });
   return cards;
 }
 function shuffle(a){
@@ -355,7 +366,7 @@ function newGame(){
     { stock:[], columns:[[],[],[],[]], hand:[] }
   ];
   var i, c;
-  for (i = 0; i < 20; i++){ players[0].stock.push(deck.pop()); players[1].stock.push(deck.pop()); }
+  for (i = 0; i < modeStockSize(); i++){ players[0].stock.push(deck.pop()); players[1].stock.push(deck.pop()); }
   for (c = 0; c < 4; c++){ players[0].columns[c].push(deck.pop()); players[1].columns[c].push(deck.pop()); }
   for (i = 0; i < 5; i++){ players[0].hand.push(deck.pop()); players[1].hand.push(deck.pop()); }
   state = {
@@ -372,13 +383,17 @@ function newGame(){
     winner: -1,
     statsRecorded: false,
     difficultyAtStart: difficulty,
+    modeAtStart: gameMode,
     moves: 0,
     turnNumber: 1  // bieżąca tura gry (rośnie po turze Marty)
   };
   gameStartedAt = Date.now();
   scheduleMartaSip();
-  setStatus('Twoja tura. Zejdź ze swojego stosu (po lewej) — buduj środek od asa do króla.' +
+  setStatus((gameMode === 'turbo'
+      ? 'Tryb Turbo: dziesięć kart do zejścia i dwanaście Jokerów w talii. ' : '') +
+    'Twoja tura. Zejdź ze swojego stosu (po lewej) — buduj środek od asa do króla.' +
     (renderer && renderer.xr && renderer.xr.isPresenting ? ' Przytrzymaj lewy grip, żeby podnieść karty.' : ''));
+  updateModeButtons();
   refreshAll(true);
 }
 
@@ -683,6 +698,7 @@ var STATS_KEY = 'stosy-vr-stats-v1';
 function emptyStats(){
   return { games:0, wins:0, losses:0, draws:0,
     byDifficulty:{ easy:{w:0,l:0,d:0}, normal:{w:0,l:0,d:0}, hard:{w:0,l:0,d:0} },
+    byMode:{ normal:{w:0,l:0,d:0}, turbo:{w:0,l:0,d:0} },
     streakType:null, streakCount:0, bestWinStreak:0,
     totalTimeSec:0, totalTurns:0, shortest:null, longest:null };
 }
@@ -695,6 +711,13 @@ try {
       gameStats = parsedStats;
       ['easy','normal','hard'].forEach(function(k){
         if (!gameStats.byDifficulty[k]) gameStats.byDifficulty[k] = { w:0, l:0, d:0 };
+      });
+      /* gry sprzed v1.9 były wszystkie zwykłe — zalicz je do trybu zwykłego */
+      if (!gameStats.byMode)
+        gameStats.byMode = { normal:{ w:gameStats.wins || 0, l:gameStats.losses || 0,
+          d:gameStats.draws || 0 }, turbo:{ w:0, l:0, d:0 } };
+      ['normal','turbo'].forEach(function(k){
+        if (!gameStats.byMode[k]) gameStats.byMode[k] = { w:0, l:0, d:0 };
       });
     }
   }
@@ -716,6 +739,10 @@ function recordGameResult(winner){
   else gameStats.draws++;
   var bd = gameStats.byDifficulty[diff] || gameStats.byDifficulty.normal;
   if (type === 'win') bd.w++; else if (type === 'loss') bd.l++; else bd.d++;
+  if (!gameStats.byMode)
+    gameStats.byMode = { normal:{w:0,l:0,d:0}, turbo:{w:0,l:0,d:0} };
+  var bm = gameStats.byMode[state.modeAtStart === 'turbo' ? 'turbo' : 'normal'];
+  if (type === 'win') bm.w++; else if (type === 'loss') bm.l++; else bm.d++;
   if (gameStats.streakType === type) gameStats.streakCount++;
   else { gameStats.streakType = type; gameStats.streakCount = 1; }
   if (type === 'win')
@@ -751,6 +778,14 @@ function statsLines(){
     lines.push('Poziom ' + diffNames[k] + ': ' + total + ' gier' +
       (total ? ' (wygrane ' + b.w + ', przegrane ' + b.l + ', remisy ' + b.d + ')' : ''));
   });
+  if (st.byMode){
+    var mn = st.byMode.normal, mt = st.byMode.turbo;
+    var tn = mn.w + mn.l + mn.d, tt = mt.w + mt.l + mt.d;
+    lines.push('Tryb zwykły: ' + tn + ' gier' +
+      (tn ? ' (wygrane ' + mn.w + ', przegrane ' + mn.l + ', remisy ' + mn.d + ')' : ''));
+    lines.push('Tryb Turbo: ' + tt + ' gier' +
+      (tt ? ' (wygrane ' + mt.w + ', przegrane ' + mt.l + ', remisy ' + mt.d + ')' : ''));
+  }
   var streakNames = { win:'wygranych', loss:'przegranych', draw:'remisów' };
   lines.push('Aktualna seria: ' + st.streakCount + ' ' +
     (streakNames[st.streakType] || '') + ' z rzędu' +
@@ -774,7 +809,7 @@ function finishGame(winner){
   state.selected = null;
   recordGameResult(winner);
   startMartaEndAnim(winner);
-  if (winner === 0){ setStatus('Wygrana! Zszedłeś ze swojego stosu. Marta bez słowa wstaje, strąca kubek i chodzi po pokoju.'); playWin(); }
+  if (winner === 0){ setStatus('Wygrana! Zszedłeś ze swojego stosu. Marta bez słowa wstaje, strąca kubek, wychodzi i trzaska drzwiami.'); playWin(); }
   else if (winner === 1){ setStatus('Marta zeszła ze swojego stosu i wygrywa tę partię — wstaje i robi rundę honorową wokół stołu. Rewanż?'); playLose(); }
   else {
     setStatus('Gra nierozegrana — zabrakło kart do dobierania i nikt nie zszedł ze stosu. ' +
@@ -917,7 +952,8 @@ function updateMartaSip(nowMs){
 
 /* Reakcja Marty po skończonej grze, jak w życiu:
    - przegrała (winner 0): wstaje bez słowa, strąca kubek na stół
-     (z plamą kawy) i chodzi po pokoju w kółko, aż zaczniesz nową grę;
+     (z plamą kawy), podchodzi do drzwi, otwiera je, wychodzi
+     i trzaska nimi za sobą — wraca dopiero na nową grę;
    - wygrała (winner 1): wstaje i robi rundę honorową wokół stołu
      z rękami w górze, potem siada z powrotem na krześle;
    - remis (winner -1): wstaje, przeciąga się i siada z powrotem.
@@ -926,6 +962,11 @@ function updateMartaSip(nowMs){
 var MARTA_WALK_PATH = [
   [-1.15, -1.78], [-1.65, -0.7], [-1.35, 0.55], [-0.2, 1.05],
   [1.05, 0.95], [1.65, -0.2], [1.35, -1.55], [0.55, -1.95]
+];
+/* Droga Marty do drzwi wyjściowych (ściana menu, drzwi przy z = 1,85):
+   zza stołu wzdłuż prawej ściany, omijając stół i regalik. */
+var MARTA_EXIT_PATH = [
+  [1.3, -1.6], [1.95, -0.55], [2.25, 0.75], [2.42, 1.55]
 ];
 function applyMartaLegPose(standF, walkPhase, walkAmp){
   if (!opponent || !opponent.userData.legs) return;
@@ -948,12 +989,15 @@ function startMartaEndAnim(winner){
   martaEndAnim = {
     winner:winner, start:performance.now(), stage:'rise',
     pos:{ x:0, z:-1.5 }, yaw:0, wp:0, walkPhase:0,
-    cupKnocked:false, cupKnockAt:0, sitStart:0
+    cupKnocked:false, cupKnockAt:0, sitStart:0, stageStart:0,
+    doorSlammed:false
   };
 }
 function resetMartaEndAnim(){
   martaEndAnim = null;
+  setDoorAngle(0);  // drzwi zamknięte na nową grę
   if (opponent){
+    opponent.visible = true;  // Marta wraca zza drzwi
     opponent.position.set(0, 0.48, -1.5);
     opponent.rotation.set(0, 0, 0);
     applyMartaLegPose(0, 0, 0);
@@ -983,11 +1027,12 @@ function updateMartaEndAnim(nowMs, dt){
   } else if (a.stage === 'walk'){
     standF = 1;
     walkAmp = 1;
-    var speed = lose ? 0.5 : 0.68;
-    a.walkPhase += dt * (lose ? 6.4 : 8.2);
+    var speed = lose ? 0.65 : 0.68;  // po przegranej wychodzi żwawym krokiem
+    a.walkPhase += dt * (lose ? 7.8 : 8.2);
     bob = Math.abs(Math.sin(a.walkPhase)) * 0.028;
-    var target = a.wp < MARTA_WALK_PATH.length
-      ? MARTA_WALK_PATH[a.wp] : [0, -1.68];  // wygrana: powrót do krzesła
+    var path = lose ? MARTA_EXIT_PATH : MARTA_WALK_PATH;
+    var target = a.wp < path.length
+      ? path[a.wp] : [0, -1.68];  // wygrana: powrót do krzesła
     var dx = target[0] - a.pos.x, dz = target[1] - a.pos.z;
     var dist = Math.hypot(dx, dz);
     var step = speed * dt;
@@ -996,7 +1041,9 @@ function updateMartaEndAnim(nowMs, dt){
       a.wp++;
       if (win && a.wp > MARTA_WALK_PATH.length){
         a.stage = 'sit'; a.sitStart = el;
-      } else if (lose && a.wp >= MARTA_WALK_PATH.length) a.wp = 0;
+      } else if (lose && a.wp >= MARTA_EXIT_PATH.length){
+        a.stage = 'doorOpen'; a.stageStart = el;  // jest przy drzwiach
+      }
     } else {
       a.pos.x += dx / dist * step;
       a.pos.z += dz / dist * step;
@@ -1006,6 +1053,37 @@ function updateMartaEndAnim(nowMs, dt){
       while (dyaw < -Math.PI) dyaw += Math.PI * 2;
       a.yaw += dyaw * Math.min(1, dt * 5);
     }
+  } else if (a.stage === 'doorOpen'){
+    /* Marta otwiera drzwi na zewnątrz i obraca się twarzą do wyjścia */
+    standF = 1; walkAmp = 0;
+    setDoorAngle(-1.85 * smooth01((el - a.stageStart) / 0.95));
+    a.yaw = lerpNum(a.yaw, Math.PI / 2, Math.min(1, dt * 4));
+    if (el - a.stageStart >= 1.05){ a.stage = 'exitWalk'; a.stageStart = el; }
+  } else if (a.stage === 'exitWalk'){
+    /* wychodzi przez drzwi w ciemność za nimi */
+    standF = 1; walkAmp = 1;
+    a.walkPhase += dt * 7.8;
+    bob = Math.abs(Math.sin(a.walkPhase)) * 0.028;
+    a.pos.x += 0.55 * dt;
+    a.pos.z = lerpNum(a.pos.z, 1.85, Math.min(1, dt * 3));
+    a.yaw = lerpNum(a.yaw, Math.PI / 2, Math.min(1, dt * 4));
+    if (a.pos.x >= 3.3){
+      opponent.visible = false;  // zniknęła za drzwiami
+      a.stage = 'slam'; a.stageStart = el;
+    }
+  } else if (a.stage === 'slam'){
+    /* drzwi trzaskają za nią: przyspieszają i zamykają się z hukiem */
+    standF = 1; walkAmp = 0;
+    var slamF = Math.min(1, (el - a.stageStart) / 0.26);
+    setDoorAngle(-1.85 * (1 - slamF * slamF));
+    if (slamF >= 1 && !a.doorSlammed){
+      a.doorSlammed = true;
+      setDoorAngle(0);
+      playDoorSlam();
+      a.stage = 'gone'; a.stageStart = el;
+    }
+  } else if (a.stage === 'gone'){
+    standF = 1; walkAmp = 0;  // Marty nie ma — wraca na nową grę
   } else if (a.stage === 'sit'){
     var sf = smooth01((el - a.sitStart) / 1.3);
     standF = 1 - sf;
@@ -1032,8 +1110,11 @@ function updateMartaEndAnim(nowMs, dt){
       opponentArmL.rotation.z = -0.18 - sweep * 1.15;
     }
     if (opponentArmR){
-      opponentArmR.rotation.x = -0.25 - armSwing;
-      opponentArmR.rotation.z = 0.18;
+      /* przy drzwiach prawa ręka sięga do klamki i pcha skrzydło */
+      var reach = a.stage === 'doorOpen'
+        ? smooth01((el - a.stageStart) / 0.5) : 0;
+      opponentArmR.rotation.x = lerpNum(-0.25 - armSwing, -1.25, reach);
+      opponentArmR.rotation.z = lerpNum(0.18, 0.05, reach);
     }
     if (opponent.userData.elbowL) opponent.userData.elbowL.rotation.x = -0.35;
     if (opponent.userData.elbowR) opponent.userData.elbowR.rotation.x = -0.35;
@@ -1316,6 +1397,10 @@ function toggleMusic(){
     if (gramoLampMat) gramoLampMat.color.setHex(0xffc98a);
     setStatus('Gramofon gra — spokojny podkład z winylu. Pstryczkiem na gramofonie wyłączysz muzykę.');
   }
+  /* napis przycisku muzyki na ekranie startowym zgodny ze stanem,
+     także gdy muzykę włączono pstryczkiem gramofonu w VR */
+  setButtonLabel('music', '♪ Muzyka: ' + (music.on ? 'włączona' : 'wyłączona'),
+    music.on);
   playSwish(0.6);
   refreshAll();
   return music.on;
@@ -1759,6 +1844,7 @@ var highlightRings = [];
 var fillAlertRings = [];       // obwódki pustych kolumn (pulsowanie po 5 s przy kończeniu tury)
 var fillWaitSince = 0;         // od kiedy karta kończąca leży, a pusta kolumna czeka
 var panelMesh, panelFrame, panelCanvas, panelCtx, panelTex;
+var modeButtons = [];  // przyciski trybu gry na tablicy za Martą
 var buttonMeshes = [];
 var opponent, opponentEyes = [], opponentArmL, opponentArmR;
 var opponentHead, opponentTorso, opponentLids = [], opponentBrows = [];
@@ -2918,6 +3004,7 @@ var catRun = { active:false, returning:false, timeLeft:0, wp:0, phase:0,
 var CAT_ROUTE = [[2.55,1.2],[2.2,-0.6],[1.55,-2.05],[0.2,-2.35],
   [-1.6,-2.25],[-2.55,-1.1],[-2.6,0.7],[-1.7,2.15],[-0.2,2.75],[1.3,2.8]];
 var doorSignCtx = null, doorSignTex = null;
+var doorPivot = null, doorAngle = 0;  // skrzydło drzwi na zawiasach (Marta)
 function wallpaperTexture(){
   var c = makeCanvas(256, 256), ctx = c.getContext('2d');
   ctx.fillStyle = '#f4efe3'; ctx.fillRect(0, 0, 256, 256);
@@ -3039,32 +3126,44 @@ function makePottedPlant(parent, x, y, z, sc, potColor){
 function buildExitDoor(){
   var frameMat = mat(0x4a3420, 0.7);
   var doorTex = woodTexture('#7a5636', '#5d3f24', '#966f45');
-  /* skrzydło równo z framugą: ta sama płaszczyzna od strony pokoju
-     (x = 2,955) i górna krawędź skrzydła dokładnie pod nadprożem,
-     bez odstępu */
+  /* ciemne wnętrze za drzwiami — widać je, gdy Marta wychodzi;
+     na co dzień zakryte zamkniętym skrzydłem */
+  var dark = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 2.06),
+    new THREE.MeshBasicMaterial({ color:0x0b0d0c }));
+  dark.position.set(3.012, 1.03, 1.85);
+  dark.rotation.y = -Math.PI / 2;
+  scene.add(dark);
+  /* Skrzydło na zawiasach (oś obrotu przy z = 2,30, klamka przy
+     z = 1,50): na co dzień kąt 0 — skrzydło równo z framugą, ta sama
+     płaszczyzna od strony pokoju (x = 2,955), górna krawędź dokładnie
+     pod nadprożem. Po przegranej Marta otwiera drzwi na zewnątrz
+     (kąt ujemny) i trzaska nimi (updateMartaEndAnim). */
+  doorPivot = new THREE.Group();
+  doorPivot.position.set(2.98, 0, 2.3);
+  scene.add(doorPivot);
   var slab = box(0.05, 2.04, 0.9,
     new THREE.MeshStandardMaterial({ map:doorTex, roughness:0.65 }),
-    2.98, 1.02, 1.85);
+    0, 1.02, -0.45, doorPivot);
   slab.castShadow = true; slab.receiveShadow = true;
   box(0.07, 2.14, 0.09, frameMat, 2.99, 1.07, 1.355);
   box(0.07, 2.14, 0.09, frameMat, 2.99, 1.07, 2.345);
   box(0.07, 0.1, 1.08, frameMat, 2.99, 2.09, 1.85);
   var panelMat = mat(0x6b4a2c, 0.7);
-  box(0.02, 0.72, 0.6, panelMat, 2.95, 1.56, 1.85);
-  box(0.02, 0.86, 0.6, panelMat, 2.95, 0.56, 1.85);
-  box(0.015, 0.6, 0.48, mat(0x7d5a38, 0.7), 2.943, 1.56, 1.85);
-  box(0.015, 0.74, 0.48, mat(0x7d5a38, 0.7), 2.943, 0.56, 1.85);
+  box(0.02, 0.72, 0.6, panelMat, -0.03, 1.56, -0.45, doorPivot);
+  box(0.02, 0.86, 0.6, panelMat, -0.03, 0.56, -0.45, doorPivot);
+  box(0.015, 0.6, 0.48, mat(0x7d5a38, 0.7), -0.037, 1.56, -0.45, doorPivot);
+  box(0.015, 0.74, 0.48, mat(0x7d5a38, 0.7), -0.037, 0.56, -0.45, doorPivot);
   /* klamka z szyldem i zawiasy */
   var brass = mat(0xc9a15e, 0.35, 0.7);
-  box(0.02, 0.24, 0.055, brass, 2.943, 1.02, 1.5);
+  box(0.02, 0.24, 0.055, brass, -0.037, 1.02, -0.8, doorPivot);
   var lever = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.14, 10), brass);
   lever.rotation.x = Math.PI / 2;
-  lever.position.set(2.913, 1.07, 1.56);
-  scene.add(lever);
+  lever.position.set(-0.067, 1.07, -0.74);
+  doorPivot.add(lever);
   var leverBase = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.035, 12), brass);
   leverBase.rotation.z = Math.PI / 2;
-  leverBase.position.set(2.933, 1.07, 1.5);
-  scene.add(leverBase);
+  leverBase.position.set(-0.047, 1.07, -0.8);
+  doorPivot.add(leverBase);
   box(0.03, 0.12, 0.04, brass, 2.965, 0.42, 2.28);
   box(0.03, 0.12, 0.04, brass, 2.965, 1.68, 2.28);
   /* smuga światła pod drzwiami */
@@ -3081,11 +3180,11 @@ function buildExitDoor(){
   var sign = new THREE.Mesh(new THREE.PlaneGeometry(0.64, 0.2),
     new THREE.MeshBasicMaterial({ map:doorSignTex, transparent:true,
       depthWrite:false }));
-  sign.position.set(2.928, 1.66, 1.85);
+  sign.position.set(-0.052, 1.66, -0.45);
   sign.rotation.y = -Math.PI / 2;
   sign.renderOrder = 6;
   sign.visible = false;
-  scene.add(sign);
+  doorPivot.add(sign);  // napis jedzie razem ze skrzydłem
   var btn = { mesh:slab, face:sign, action:'exit', label:'Wyjdź z gry',
     armed:false, baseX:2.98, baseY:1.02, baseZ:1.85, lift:0, nx:-1, nz:0,
     rotY:-Math.PI / 2, roomOnly:true, customFace:true, noLift:true,
@@ -3094,6 +3193,34 @@ function buildExitDoor(){
   sign.userData.button = btn;
   buttonMeshes.push(btn);
   return btn;
+}
+function setDoorAngle(a){
+  doorAngle = a;
+  if (doorPivot) doorPivot.rotation.y = a;
+}
+/* Trzaśnięcie drzwi: krótki huk filtrowanego szumu + niski stuk. */
+function playDoorSlam(){
+  if (!audioCtx) return;
+  var t = audioCtx.currentTime;
+  var len = Math.floor(audioCtx.sampleRate * 0.28);
+  var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  var data = buf.getChannelData(0);
+  var last = 0;
+  for (var i = 0; i < len; i++){
+    var white = Math.random() * 2 - 1;
+    last = last * 0.72 + white * 0.28;
+    data[i] = last * Math.pow(1 - i / len, 1.6);
+  }
+  var src = audioCtx.createBufferSource(); src.buffer = buf;
+  var filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass'; filter.frequency.value = 420;
+  var gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(0.5, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+  src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+  src.start(t);
+  playTone(64, 0, 0.32, 0.22);
+  playTone(118, 0.01, 0.18, 0.1);
 }
 /* Kot w kuwecie w samym kącie pokoju, zwrócony głową do środka
    pokoju (w stronę stołu), obok drapaka — drapak nie zasłania drzwi.
@@ -5283,6 +5410,15 @@ function buildPanelAndButtons(){
     new THREE.MeshBasicMaterial({ map:panelTex }));
   panelMesh.position.set(0.08, 1.78, -2.782);
   scene.add(panelMesh);
+  /* Wybór trybu gry na dolnej połowie tablicy (informacje zajmują
+     górną połowę — drawPanel). Przyciski klikalne promieniem
+     i kursorem; poza pokojem znikają razem z tablicą. */
+  modeButtons = [
+    makeButton3D('Zwykła gra', -0.09, 1.55, -2.762, 'modeNormal', 0, 0.32, 0.115),
+    makeButton3D('Turbo', 0.25, 1.55, -2.762, 'modeTurbo', 0, 0.32, 0.115)
+  ];
+  modeButtons.forEach(function(b){ b.roomOnly = true; });
+  updateModeButtons();
 
   /* Menu na ścianie po prawej stronie gracza (x = +3,02), bezpośrednio obok
      niego. Przyciski w kolumnie przy z = 0,5, a wielka tablica treści
@@ -5416,6 +5552,17 @@ function drawButton(btn){
   ctx.fillText(btn.label, cw / 2, ch / 2 + 2);
   btn.tex.needsUpdate = true;
 }
+/* Przyciski trybu na tablicy za Martą: aktywny tryb ma pomarańczowe
+   tło i ptaszek przed nazwą. */
+function updateModeButtons(){
+  modeButtons.forEach(function(b){
+    var active = (b.action === 'modeTurbo') === (gameMode === 'turbo');
+    b.label = (active ? '✓ ' : '') +
+      (b.action === 'modeTurbo' ? 'Turbo' : 'Zwykła gra');
+    b.armed = active;
+    if (b.canvas) drawButton(b);
+  });
+}
 function setButtonLabel(action, label, armed){
   buttonMeshes.forEach(function(b){
     if (b.action === action){
@@ -5438,7 +5585,7 @@ function setButtonLabel(action, label, armed){
 var MENU_TEXTS = {
   rules: { title:'Zasady gry Stosy', lines:[
     'Dwie pełne talie as–król plus 8 jokerów. Joker zastępuje każdą kartę oprócz asa i nie otwiera stosu środkowego.',
-    'Każdy gracz ma 20 kart do zejścia, cztery własne kolumny i 5 kart w ręce. Wygrywa ten, kto pierwszy zejdzie ze swojego stosu.',
+    'Każdy gracz ma 20 kart do zejścia, cztery własne kolumny i 5 kart w ręce. Wygrywa ten, kto pierwszy zejdzie ze swojego stosu. Tryb Turbo (przyciski na tablicy za Martą) to szybka gra: 10 kart do zejścia i 12 jokerów w talii.',
     'Na środku cztery stosy buduje się od asa do króla. Król zamyka stos, a jego karty wracają do tasowania.',
     'Ruchy na środek nie są obowiązkowe. Karty na środek można zagrywać z ręki, z kolumn i ze stosu do zejścia.',
     'Turę kończy położenie jednej karty z ręki na własną kolumnę. Kolory kart nie mają znaczenia, kolumny układasz dowolnie.',
@@ -5630,6 +5777,11 @@ function updatePanelVisibility(){
   var inRoom = scenePlace === 'room';
   if (panelMesh) panelMesh.visible = inRoom;
   if (panelFrame) panelFrame.visible = inRoom;
+  modeButtons.forEach(function(b){
+    b.mesh.visible = inRoom;
+    b.face.visible = inRoom;
+    if (!inRoom && hoveredButton === b) hoveredButton = null;
+  });
   var showMenu = inRoom || !!menuContent;
   if (menuPanel) menuPanel.visible = showMenu;
   if (menuPanelFrame) menuPanelFrame.visible = showMenu;
@@ -5711,31 +5863,42 @@ function drawPanel(){
   ctx.strokeStyle = 'rgba(240,179,94,.65)'; ctx.lineWidth = 5;
   ctx.strokeRect(10, 10, 620, 780);
   ctx.textAlign = 'center';
+  /* Górna połowa tablicy: informacje o grze, ściśnięte do połowy
+     wysokości, żeby dolna połowa mogła pokazać wybór trybu gry.
+     Bez liczników kart w ręce — to widać na stole. */
   ctx.fillStyle = '#f0b35e';
-  ctx.font = 'bold 58px Georgia, serif';
-  ctx.fillText('STOSY', 320, 92);
-  ctx.font = 'bold 44px Georgia, serif';
-  ctx.fillText(VERSION, 320, 152);
+  ctx.font = 'bold 54px Georgia, serif';
+  ctx.fillText('STOSY ' + VERSION, 320, 78);
   ctx.strokeStyle = 'rgba(240,179,94,.4)'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(90, 186); ctx.lineTo(550, 186); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(90, 108); ctx.lineTo(550, 108); ctx.stroke();
   if (state){
-    /* Bez liczników kart w ręce — to widać na stole. Informacje w pionie:
-       czyja tura, numer tury, czas gry, talia i stosy do zejścia. */
     ctx.fillStyle = state.phase === 'play' ? '#7ee2a0' : '#f3ead8';
-    ctx.font = 'bold 62px Georgia, serif';
+    ctx.font = 'bold 56px Georgia, serif';
     ctx.fillText(state.phase === 'play' ? 'Twoja tura'
       : state.phase === 'ai' ? 'Tura Marty'
-      : state.winner === -1 ? 'Gra nierozegrana' : 'Koniec gry', 320, 272);
+      : state.winner === -1 ? 'Gra nierozegrana' : 'Koniec gry', 320, 188);
     ctx.fillStyle = '#f3ead8';
-    ctx.font = '46px Georgia, serif';
-    ctx.fillText('Tura nr ' + (state.turnNumber || 1), 320, 356);
-    ctx.fillText('Czas gry: ' + gameTimeText(), 320, 436);
+    ctx.font = '40px Georgia, serif';
+    ctx.fillText('Tura nr ' + (state.turnNumber || 1) +
+      '  •  Czas gry: ' + gameTimeText(), 320, 262);
     ctx.fillStyle = '#bcd2c2';
-    ctx.font = '44px Georgia, serif';
-    ctx.fillText('Talia: ' + state.draw.length, 320, 528);
-    ctx.fillText('Twój stos: ' + state.players[0].stock.length, 320, 612);
-    ctx.fillText('Stos Marty: ' + state.players[1].stock.length, 320, 696);
+    ctx.font = '38px Georgia, serif';
+    ctx.fillText('Talia: ' + state.draw.length +
+      '  •  Ty: ' + state.players[0].stock.length +
+      '  •  Marta: ' + state.players[1].stock.length, 320, 336);
   }
+  /* Dolna połowa: tryb gry. Same przyciski to obiekty 3D wiszące na
+     tablicy w miejscu canvas y ok. 550-650 (buildPanelAndButtons),
+     tu rysujemy nagłówek i opis pod nimi. */
+  ctx.strokeStyle = 'rgba(240,179,94,.4)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(90, 408); ctx.lineTo(550, 408); ctx.stroke();
+  ctx.fillStyle = '#f0b35e';
+  ctx.font = 'bold 50px Georgia, serif';
+  ctx.fillText('Tryb gry', 320, 478);
+  ctx.fillStyle = '#bcd2c2';
+  ctx.font = '36px Georgia, serif';
+  ctx.fillText('Turbo: 10 kart, 12 Jokerów', 320, 712);
+  ctx.fillText('Zwykła gra: 20 kart, 8 Jokerów', 320, 758);
   panelTex.needsUpdate = true;
 }
 function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
@@ -6525,6 +6688,38 @@ function placeHandOnColumn(columnIndex){
   }
   finishPlayerTurn('Kończysz turę kartą ' + cardName(placed) + ' na kolumnie. Teraz Marta.');
 }
+/* Zmiana trybu gry przyciskami na tablicy za Martą: zaczyna nową grę
+   w wybranym trybie. W trakcie rozgrywki pierwsze kliknięcie tylko
+   uzbraja zmianę (jak „Nowa gra”), żeby nie stracić partii przez
+   przypadkowe kliknięcie; po skończonej grze działa od razu. */
+var modeArm = null, modeArmTimer = null;
+function setGameMode(mode){
+  if (mode === gameMode){
+    setStatus(mode === 'turbo'
+      ? 'Tryb Turbo jest już włączony — dziesięć kart do zejścia i dwanaście Jokerów.'
+      : 'Zwykła gra jest już włączona — dwadzieścia kart do zejścia i osiem Jokerów.');
+    refreshAll();
+    return gameMode;
+  }
+  var inProgress = state && state.phase !== 'over' && state.moves > 0;
+  if (inProgress && modeArm !== mode){
+    modeArm = mode;
+    setStatus('Zmiana trybu zacznie nową grę. Kliknij jeszcze raz „' +
+      (mode === 'turbo' ? 'Turbo' : 'Zwykła gra') + '”, żeby potwierdzić.');
+    clearTimeout(modeArmTimer);
+    modeArmTimer = setTimeout(function(){ modeArm = null; }, 4000);
+    refreshAll();
+    return gameMode;
+  }
+  modeArm = null;
+  gameMode = mode;
+  try { window.localStorage.setItem('stosy-vr-tryb', gameMode); }
+  catch (e) { /* zapis zablokowany — tryb tylko w sesji */ }
+  updateModeButtons();
+  playSwish(0.7);
+  newGame();
+  return gameMode;
+}
 function handleButton(action){
   if (action === 'new'){
     if (!newGameArmed){
@@ -6617,6 +6812,9 @@ function handleButton(action){
   if (action === 'panelClose'){ setMenuContent(null); playSwish(0.6); refreshAll(); return; }
   if (action === 'updates'){ toggleUpdates(); return; }
   if (action === 'environment'){ cyclePlace(); return; }
+  if (action === 'modeNormal'){ setGameMode('normal'); return; }
+  if (action === 'modeTurbo'){ setGameMode('turbo'); return; }
+  if (action === 'music'){ toggleMusic(); return; }
   if (action === 'gramophone'){ toggleMusic(); return; }
   if (action === 'exit'){ exitGame(); return; }
   if (action === 'refresh'){ location.reload(); return; }
@@ -7342,11 +7540,39 @@ function endPanelDrag(){
   }
   return true;
 }
+/* Czy promień kontrolera trafia w stosik do dobierania (placeholder
+   albo wierzchnią kartę talii) i w jakiej odległości. Przy dobieraniu
+   grip i trigger mają zawsze trafić w stosik, nawet gdy dobrana przed
+   chwilą karta leci do wachlarza i przecina promień — inaczej grip
+   czasem łapał tę kartę w rękę zamiast dobrać następną. */
+function deckHitDistance(controller){
+  if (!controller || !state || !canDrawNow() || !state.draw.length) return null;
+  var origin = new THREE.Vector3(), dir = new THREE.Vector3();
+  controller.getWorldPosition(origin);
+  controllerRayDir(controller, dir);
+  raycaster.set(origin, dir);
+  var targets = [];
+  if (placeholders.deck) targets.push(placeholders.deck);
+  var dt = top(state.draw);
+  if (dt && cardMeshes[dt.id]) targets.push(cardMeshes[dt.id]);
+  if (!targets.length) return null;
+  var hits = raycaster.intersectObjects(targets, false);
+  return hits.length ? hits[0].distance : null;
+}
+function drawAimWins(controller, hit){
+  var dd = deckHitDistance(controller);
+  if (dd == null) return false;
+  if (!hit) return true;
+  if (hit.action.type === 'deck') return true;
+  /* karta w locie do wachlarza przed stosikiem nie przechwytuje gripa */
+  return hit.action.type === 'source' && dd <= hit.distance + 0.45;
+}
 /* Prawy trigger: na karcie zaczyna przenoszenie, na reszcie działa jak klik. */
 function rightTriggerPress(controller){
   if (drag) return;
   if (beginColumnSpreadFromController(controller, 'right-trigger')) return;
   var hit = pickHitFromController(controller);
+  if (drawAimWins(controller, hit)){ drawWithTriggerHold(controller); return; }
   if (!hit) return;
   var action = hit.action;
   if (action.type === 'slider') beginSliderDrag(controller, action.key, hit.point, 'trigger');
@@ -7391,6 +7617,8 @@ function rightGripPress(controller){
   if (drag) return false;
   if (beginColumnSpreadFromController(controller, 'right-grip')) return true;
   var hit = pickHitFromController(controller);
+  /* dobieranie gripem: karta zawsze prosto do wachlarza, nigdy w rękę */
+  if (drawAimWins(controller, hit)){ handleAction({ type:'deck' }); return true; }
   if (!hit) return false;
   var action = hit.action;
   if (action.type === 'slider'){
@@ -8837,6 +9065,14 @@ window.__stosy = {
   get martaEndAnim(){ return martaEndAnim; },
   updateMartaEndAnim:updateMartaEndAnim,
   resetMartaEndAnim:resetMartaEndAnim,
+  get gameMode(){ return gameMode; },
+  setGameMode:setGameMode,
+  buildDeck:buildDeck,
+  modeStockSize:modeStockSize,
+  modeJokers:modeJokers,
+  get doorAngle(){ return doorAngle; },
+  deckHitDistance:deckHitDistance,
+  rightTriggerPress:rightTriggerPress,
   get opponent(){ return opponent; }
 };
 })();
