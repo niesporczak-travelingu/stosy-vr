@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Stosy VR v1.6</title>
+<title>Stosy VR v1.7</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin:0; height:100%; overflow:hidden; background:#101613; }
@@ -85,7 +85,7 @@
 
 <div class="hud" id="topbar">
   <div id="status"><span id="statusText">Stosy VR</span><div id="counts"></div></div>
-  <div id="versionBadge" aria-label="Wersja gry">v1.6</div>
+  <div id="versionBadge" aria-label="Wersja gry">v1.7</div>
   <div class="controls">
     <button id="vrBtn" class="primary" type="button">Wejdź w VR</button>
   </div>
@@ -252,7 +252,7 @@ var difficulty = 'normal';
 var options = { drawMode:'manual', turnMode:'snap', backDesign:'foto-kanion', place:'room' };  // domyślnie: manualne dobieranie, pokój, koszulki ze zdjęciem z kanionu
 var deckBackFlip = false;  // losowa orientacja koszulek stosiku do pobrania
 var gameStartedAt = Date.now();  // do licznika czasu gry na panelu statystyk
-var VERSION = 'v1.6';
+var VERSION = 'v1.7';
 /* Historia wersji — dopisywać przy każdej kolejnej wersji (przycisk
    „Aktualizacje” w menu na ścianie pokazuje ją w VR i w trybie płaskim). */
 var VERSION_HISTORY = [
@@ -272,7 +272,8 @@ var VERSION_HISTORY = [
   { v:'v1.3', text:'Wachlarz w ręku zwarty jak klasyczny wachlarz kart: dużo bardziej ściśnięty i mocno wygięty w łuk, a jego obwódka jest zawsze wyjustowana centralnie niezależnie od liczby kart — przy zbliżaniu karty gradientowo przechodzi w pełny, solidny kolor bez zmiany grubości obrysu i bez powiększania, z lekkim prześwitującym pomarańczowym podświetleniem. Stos do dobierania stoi teraz na środku stołu, pomiędzy twoim stosem do zejścia a stosem Marty, lekko przekrzywiony jak odkładane karty, a wykrzyknik nad nim to jedna tarcza tuż nad kartami, ciut mniejsza. Kładzenie karty prawym gripem ma dwukrotnie większą tolerancję pola celu. Plansza menu, gdy nic nie jest otwarte, pokazuje tylko najważniejsze zmiany bieżącej wersji i mały akapit sterowania. Pokój żyje bardziej: kot śpi w kuwecie w rogu, doszły regalik, półeczka i kwiaty, ściany mają pasek tapety, a za gramofonem i lampką stojącą jest ceglana ścianka kończąca się przed obrazami; obrazy z lewej ściany wiszą w kwadracie 2x2. Wyjście z gry jest teraz przez drzwi na ścianie menu zamiast kafelka: najedź na drzwi, a pojawi się napis „Wyjdź z gry” — klik wychodzi z gry. Na planszy kanału pod obrazem „Między seriami” jest twoja oryginalna ikonka kanału — niesporczak na motocyklu na tle pomarańczowego słońca.' },
   { v:'v1.4', text:'Wachlarz w ręku ułożony kolejno jedna karta na drugiej, zwarty i w jednej linii łuku — bez piramidki i bez wiszenia kart nad sobą; tak samo wachlarz Marty, a pomarańczowa obwódka wachlarza jest trzy razy cieńsza. Pozycje: start pół głowy wyżej niż Marta, B to siedzenie przy samej krawędzi stołu na wysokości jej oczu, Y to wyższa pozycja oddalona od stołu tak jak Marta (gra triggerem na odległość), a przytrzymanie X pokazuje liczby kart nad stosami i napis „otwiera stos” (na co dzień na środku stołu zostały tylko puste miejsca z literką A). Kolumna rozwija się tylko przy przytrzymaniu karty spod spodu i zwija po puszczeniu, rozsuwa się subtelnie do pokazania figury, a karty w kolumnach leżą płasko. Gdy zabraknie kart do dobierania, kliknięcie kart do potasowania uruchamia animację tasowania — karty wachlarzem przeskakują na miejsce dobierania i dopiero wtedy można je pobrać. Kawa to teraz kubek na podstawce jak do piwa z logo kanału (podstawka na stałe w blacie, Marta bierze sam kubek i trzyma go poziomo), wskaźnik na kartach w ręku jest dwa razy mniejszy, a suwaki na suknie są o połowę mniejsze i subtelniejsze, z podpisami wielkimi literami. W pokoju: kot z drapakiem przesunięty w kąt i zwrócony do środka pokoju, drzwi równo z framugą, rośliny bez napuchniętych kul, za to z kwiatkami, wielka tablica treści tuż przy opcjach menu, regalik odsunięty od regału z książkami, a na regaliku cyfrowy zegar z prawdziwą godziną.' },
   { v:'v1.5', text:'Koszulki kart pod wierzchem twojego stosu do zejścia są teraz zwrócone do ciebie, nie do Marty — po podniesieniu karty do zejścia wzór koszulek pod spodem stoi przodem do gracza. Koniec tury przy pustej kolumnie w dowolnej kolejności: możesz najpierw położyć kartę kończącą na pełną kolumnę, a dopiero potem uzupełnić puste miejsce — tura skończy się sama po uzupełnieniu, bez drugiej karty kończącej (uzupełnienie pustej kolumny nadal jest obowiązkowe). Wachlarz gracza: ostatnia dobrana karta leży na wierzchu wachlarza, a pierwsza trzyma linię łuku z resztą i nie odstaje niżej. Cyfrowy zegar stoi na półce regalika zamiast lewitować nad nią. Twój kubek z kawą chwytasz prawym gripem i trzymasz w ręku jak kartę — obraca się z kontrolerem, a po mocnym przechyleniu kawa wylewa się kroplami na stół i zostawia plamę; puszczenie gripa odstawia kubek z powrotem na podstawkę, a kawa powoli się uzupełnia. Podpowiedzi pod przytrzymanym X pokazują już tylko liczby kart nad stosami — plakietki „otwiera stos” zniknęły. Animacja tasowania bez zmian.' },
-  { v:'v1.6', text:'Kawa wylana na kota: głośne miauczenie i kot biega po pokoju jak poparzony, a potem wraca do kuwety. Karty w wachlarzu w ręku stykają się ze sobą bez odstępów — nie wiszą już jedna nad drugą z przerwami. Lewy kontroler wyrównany do osi, tak jak prawy: wskaźnik nie ucieka już w lewo, a wachlarz po chwyceniu stoi prosto przed tobą, bez wykrzywiania ręki. Gdy karta kończąca turę już leży, a pusta kolumna nadal czeka na uzupełnienie, po 5 sekundach jej pole zaczyna pulsować tak samo jak stos do dobierania, gdy trzeba dobrać kartę (tylko w tej sytuacji). Rozlana kawa zostawia na suknie trwałą, nieregularną plamę w miejscu rozlania: zostaje do końca gry, z czasem nieco blednie, jakby wsiąkła, a odstawienie kubka i dolewka jej nie usuwają — każde rozlanie dokłada swoją plamę.' }
+  { v:'v1.6', text:'Kawa wylana na kota: głośne miauczenie i kot biega po pokoju jak poparzony, a potem wraca do kuwety. Karty w wachlarzu w ręku stykają się ze sobą bez odstępów — nie wiszą już jedna nad drugą z przerwami. Lewy kontroler wyrównany do osi, tak jak prawy: wskaźnik nie ucieka już w lewo, a wachlarz po chwyceniu stoi prosto przed tobą, bez wykrzywiania ręki. Gdy karta kończąca turę już leży, a pusta kolumna nadal czeka na uzupełnienie, po 5 sekundach jej pole zaczyna pulsować tak samo jak stos do dobierania, gdy trzeba dobrać kartę (tylko w tej sytuacji). Rozlana kawa zostawia na suknie trwałą, nieregularną plamę w miejscu rozlania: zostaje do końca gry, z czasem nieco blednie, jakby wsiąkła, a odstawienie kubka i dolewka jej nie usuwają — każde rozlanie dokłada swoją plamę.' },
+  { v:'v1.7', text:'Joker ma wartość tylko na czterech stosach na środku stołu — tam pokazuje zastępowaną kartę z gwiazdką. Wszędzie indziej jest zwykłą kartą Jokera ze gwiazdką i napisem JOKER, bez wartości: w ręku po dobraniu, na kolumnie, w stosie do zejścia i po przetasowaniu kart ze środka. Wartość przyjmuje dopiero w momencie położenia na środkowym stosie.' }
 ];
 var animating = 0;
 
@@ -400,6 +401,7 @@ function endTurnWith(playerIdx, handIndex, columnIndex){
   var p = state.players[playerIdx];
   if (!p.hand[handIndex]) return null;
   var card = p.hand.splice(handIndex, 1)[0];
+  card.represents = 0;  // wartość Jokera istnieje tylko na środku stołu
   p.columns[columnIndex].push(card);
   state.moves++;
   return card;
@@ -408,6 +410,7 @@ function refillColumnWith(playerIdx, handIndex, columnIndex){
   var p = state.players[playerIdx];
   if (!p.hand[handIndex]) return null;
   var card = p.hand.splice(handIndex, 1)[0];
+  card.represents = 0;  // wartość Jokera istnieje tylko na środku stołu
   p.columns[columnIndex].push(card);
   state.moves++;
   return card;
@@ -5548,8 +5551,10 @@ function ensureCardMesh(card){
 function refreshCardFace(card){
   var m = ensureCardMesh(card);
   var atlas = cardAtlasTexture(card);
-  m.userData.mat.map = atlas;
-  m.userData.mat.needsUpdate = true;
+  if (m.userData.mat.map !== atlas){
+    m.userData.mat.map = atlas;
+    m.userData.mat.needsUpdate = true;
+  }
 }
 
 var FLAT_UP = { x:-Math.PI / 2, y:0, z:0 };
@@ -5812,8 +5817,19 @@ function refreshAll(snap){
   if (canDraw && !wasCanDraw) leftDrawAllowed = true;
   wasCanDraw = canDraw;
   positionPlaceholders();
-  /* twarze jokerów na środku */
+  /* twarze jokerów we wszystkich strefach: wartość tylko na środku stołu,
+     wszędzie indziej zwykły Joker bez wartości — po zamknięciu stosu,
+     przetasowaniu i dobraniu twarz karty wraca do Jokera */
   state.center.forEach(function(pile){ pile.forEach(refreshCardFace); });
+  state.draw.forEach(function(card){ if (card.value === 0) refreshCardFace(card); });
+  state.recycle.forEach(function(card){ if (card.value === 0) refreshCardFace(card); });
+  state.players.forEach(function(p){
+    p.stock.forEach(function(card){ if (card.value === 0) refreshCardFace(card); });
+    p.hand.forEach(function(card){ if (card.value === 0) refreshCardFace(card); });
+    p.columns.forEach(function(col){
+      col.forEach(function(card){ if (card.value === 0) refreshCardFace(card); });
+    });
+  });
   layoutCards(snap);
   /* etykiety miejsc; podczas przenoszenia karty cele NIE podświetlają się
      z daleka — aktywny cel pokazuje dopiero obwódka w bliskiej strefie */
